@@ -1,0 +1,45 @@
+
+programs/copy.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <loop-0xc>:
+   0:	00000313          	addi	x6,x0,0
+   4:	00001137          	lui	x2,0x1
+   8:	00a00f93          	addi	x31,x0,10
+
+0000000c <loop>:
+   c:	03f301b3          	mul	x3,x6,x31
+  10:	00312023          	sw	x3,0(x2) # 1000 <data>
+  14:	00012203          	lw	x4,0(x2)
+  18:	10412023          	sw	x4,256(x2)
+  1c:	00810113          	addi	x2,x2,8
+  20:	00130313          	addi	x6,x6,1
+  24:	01032293          	slti	x5,x6,16
+  28:	fe0292e3          	bne	x5,x0,c <loop>
+  2c:	10500073          	wfi
+	...
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	2b41                	.insn	2, 0x2b41
+   2:	0000                	.insn	2, 0x
+   4:	7200                	.insn	2, 0x7200
+   6:	7369                	.insn	2, 0x7369
+   8:	01007663          	bgeu	x0,x16,14 <loop+0x8>
+   c:	0021                	.insn	2, 0x0021
+   e:	0000                	.insn	2, 0x
+  10:	7205                	.insn	2, 0x7205
+  12:	3376                	.insn	2, 0x3376
+  14:	6932                	.insn	2, 0x6932
+  16:	7032                	.insn	2, 0x7032
+  18:	5f31                	.insn	2, 0x5f31
+  1a:	326d                	.insn	2, 0x326d
+  1c:	3070                	.insn	2, 0x3070
+  1e:	7a5f 6d6d 6c75      	.insn	6, 0x6c756d6d7a5f
+  24:	7031                	.insn	2, 0x7031
+  26:	0030                	.insn	2, 0x0030
+  28:	0108                	.insn	2, 0x0108
+  2a:	0b0a                	.insn	2, 0x0b0a

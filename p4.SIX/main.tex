@@ -1,0 +1,1336 @@
+% =====================================================================
+% EECS 4340 Final Project Report
+% Drop this file into Overleaf with the default `pdflatex' compiler.
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{verbatim}
+\usepackage{amsmath}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% --- code listing style -----------------------------------------------
+\definecolor{codegray}{rgb}{0.96,0.96,0.96}
+\definecolor{commentgreen}{rgb}{0.10,0.45,0.10}
+\definecolor{keywordblue}{rgb}{0.10,0.10,0.55}
+
+\lstdefinestyle{sv}{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\footnotesize,
+    commentstyle=\color{commentgreen},
+    keywordstyle=\color{keywordblue}\bfseries,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny,
+    numbersep=6pt,
+    frame=single,
+    framesep=4pt,
+    morekeywords={always_ff, always_comb, logic, module, endmodule,
+                  input, output, parameter, localparam, generate, endgenerate,
+                  assign, begin, end, case, endcase, posedge, negedge, typedef,
+                  packed, struct, enum},
+}
+\lstset{style=sv}
+
+% =====================================================================
+\title{\bfseries A Two-Way Superscalar Out-of-Order RISC-V Processor with
+       Non-Blocking D-Cache and RAS\\[2pt]
+       \large EECS 4340 Final Project Report}
+\author{    Linxiao Wu (lw3227), Hailin He (hh3185), Mingyuan Zheng (mz3143), \\
+    Chengcheng Xu (cx2355), Chen Gao (cg3607), Yiwen Chen (yc4653) \\\\[2pt] Columbia University}
+\date{May 4, 2026}
+% =====================================================================
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We built a 32-bit RISC-V processor that runs two instructions per cycle
+out of order. The design follows the P6 style: it renames destination
+registers into ROB tags, lets a reservation station issue any ready
+instruction to the execute stage, and commits in program order from the
+ROB head. Around this core we added a split LQ/SQ load--store queue
+with store-to-load forwarding, a 2-way set-associative L1 data cache
+with a 4-entry victim cache and a 4-entry MSHR for non-blocking misses,
+a 32-entry Gshare branch predictor with BTB-alias guarding, and a
+16-deep return address stack. On a benchmark of 34 test programs every
+one of them runs to a clean WFI halt. The total simulated cycle count
+across all 34 programs is 4{,}182{,}368 for 1{,}591{,}923 retired
+instructions (an aggregate CPI of 2.63, with the best case 1.19 on
+\texttt{true\_loop}). Synthesis against the ASAP7 standard-cell library
+yields a maximum clock frequency of approximately 117.6\,MHz\@. The
+report documents the design choices, the bugs we hit on the way, and
+the performance numbers.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+The goal of this project was to design and verify a working
+out-of-order RISC-V processor in synthesizable SystemVerilog. The
+starting point was the in-order P3 pipeline used earlier in the
+semester. From there we replaced almost every stage with an
+out-of-order equivalent and ended up with the structure shown in
+Figure~\ref{fig:overview}.
+
+\begin{figure}[h]
+    \centering
+    \fbox{\parbox{0.8\linewidth}{\centering
+        \emph{[Insert pipeline overview diagram here.]}\\[3pt]
+        Fetch (I\$ + BP + RAS) $\rightarrow$ Decode/Dispatch $\rightarrow$
+        Map Table + ROB + RS + LSQ $\rightarrow$ Issue $\rightarrow$
+        EX (ALU/Mult/AGU) $\rightarrow$ Complete (dual CDB)
+        $\rightarrow$ Retire / commit.
+    }}
+    \caption{Top-level pipeline.}
+    \label{fig:overview}
+\end{figure}
+
+We picked the P6 style over the R10K style for two reasons. First, the
+P6 ROB stores the result value itself, which keeps the writeback path
+simple and avoids the extra physical register file that R10K needs.
+Second, branch recovery on P6 is just clearing the ROB and snapping
+the front end back to the correct PC, which fits the deadline of a
+class project better than the more complex R10K free list rollback.
+The class lectures also gave the most detail for P6, so debugging
+went much faster when we could match what we saw in waveforms with
+what was on the slides.
+
+We chose to make the front end and the retirement stage two-wide
+(superscalar of width 2). The execute stage is still single-issue;
+this matches the project rule that the number of CDBs cannot be more
+than the issue width, so we have one EX-side CDB and one separate
+load-completion CDB driven from the LSQ. Going wider on EX would have
+needed a second ALU and a much larger result-bypass network, which
+was outside what we could verify safely in the time we had. We talk
+about this trade-off again in Section~\ref{sec:future}.
+
+The advanced features we put in are:
+\begin{itemize}
+    \item A 2-way set-associative L1 D-cache with a 4-entry victim
+          cache and a 4-entry MSHR. The cache is non-blocking on both
+          load misses and store misses.
+    \item A Gshare branch predictor with a BTB-alias guard, plus a
+          16-deep return address stack (RAS) for the call/return
+          pattern.
+    \item A split LQ/SQ load--store queue with byte-mask
+          store-to-load forwarding and a one-entry in-flight store
+          tracker so loads can still forward across the dcache
+          handover.
+    \item A dual-CDB completion bus (one EX port, one load port) and
+          oldest-first issue selection in the reservation station.
+\end{itemize}
+
+The rest of the report is organized as follows. Section~\ref{sec:overview}
+gives a top-level picture of the processor and lists the main
+parameters. Section~3 walks through the baseline OoO pipeline stage
+by stage. Section~\ref{sec:superscalar} explains how we made the
+front end and retirement two-wide. Sections~5, 6, and 7 describe the
+LSQ, the cache hierarchy, and the branch predictor.
+Section~\ref{sec:test} describes our test methodology, and
+Section~\ref{sec:perf} gives the performance numbers including
+synthesis timing. Section~\ref{sec:future} talks about what went
+wrong, what we worked around, and what we would still like to do.
+Section~11 concludes.
+
+% =====================================================================
+\section{Processor Overview}\label{sec:overview}
+% =====================================================================
+
+This section gives the big picture of the design. The detail of each
+block is in later sections.
+
+\subsection{Top-level structure}
+
+The top-level module is \texttt{pipeline.sv}. It instantiates one of
+each pipeline-stage block and wires them together. The flow of data
+matches a textbook P6:
+\begin{enumerate}
+    \item \textbf{Fetch} reads two instructions per cycle from the
+          I-cache, asks the branch predictor and the RAS for
+          predictions, and produces a \texttt{FETCH\_PACKET[1:0]}.
+    \item \textbf{Decode} runs both instructions through the same
+          decoder used in P3 and adds an in-bundle dependency check
+          (was instruction~1's source register written by
+          instruction~0?).
+    \item \textbf{Dispatch} (\texttt{stage\_id.sv}) reads the map
+          table, allocates a ROB tag for each instruction, allocates
+          an LQ or SQ slot if it is a memory op, and packs an
+          \texttt{ID\_IS\_PACKET} for the reservation station.
+    \item \textbf{Issue} (\texttt{stage\_is.sv}) scans the RS and
+          picks the oldest entry whose two source operands are ready,
+          using both the in-RS \texttt{ready} bits and a same-cycle
+          CDB bypass.
+    \item \textbf{Execute} (\texttt{stage\_ex.sv}) runs an ALU, a
+          4-stage pipelined multiplier, and an address generator for
+          loads and stores. It produces a single CDB packet.
+    \item \textbf{Complete} (\texttt{stage\_complete.sv}) latches the
+          EX result for one cycle, then broadcasts it to the ROB, RS,
+          and the issue-stage bypass.
+    \item \textbf{Retire} (\texttt{stage\_retire.sv}) reads the head
+          and head$+1$ of the ROB. It writes back to the register file,
+          updates the map table, signals the LSQ to release retired
+          stores, and tells the branch predictor and RAS whether the
+          predictions were right.
+\end{enumerate}
+
+Two parallel structures sit beside the main pipeline:
+\begin{itemize}
+    \item the \textbf{LSQ} (\texttt{LSQ.sv}), which talks directly to
+          the data cache once a store reaches retirement or a load
+          becomes the oldest unfired memory op; and
+    \item the \textbf{D-cache} (\texttt{dcache.sv}), which has its own
+          MSHR table for outstanding misses and is therefore
+          non-blocking on the LSQ side.
+\end{itemize}
+
+The instruction-side memory and the data-side memory share the same
+external bus \texttt{proc2mem\_command}. A small arbitration block
+inside \texttt{pipeline.sv} gives the bus to the D-cache when it
+needs it, and otherwise hands it to the I-cache (fetch). Memory
+responses are routed back to the right side using a per-tag owner
+table (\texttt{mem\_tag\_owner\_valid[]},
+\texttt{mem\_tag\_owner\_is\_dcache[]}).
+
+\subsection{Key parameters}
+
+The main parameters are listed in Table~\ref{tab:params}. They are
+all defined in \texttt{verilog/sys\_defs.svh} so they can be tuned
+without touching any RTL.
+
+\begin{table}[h]
+\centering
+\caption{Main configuration parameters.}\label{tab:params}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Where} \\
+\midrule
+Issue width (front end / retire)        & 2  & \texttt{`define N 2}              \\
+ROB size                                & 16 & \texttt{`define ROB\_SZ 16}        \\
+RS size                                 & 8  & \texttt{`define RS\_SZ 8}          \\
+LQ size                                 & 8  & \texttt{`define LQ\_SZ 8}          \\
+SQ size                                 & 8  & \texttt{`define SQ\_SZ 8}          \\
+D-cache ways                            & 2  & \texttt{`define DCACHE\_WAYS 2}    \\
+D-cache sets                            & 16 & \texttt{`define DCACHE\_SETS 16}   \\
+Victim cache entries                    & 4  & \texttt{`define VC\_SIZE 4}        \\
+MSHR entries                            & 4  & \texttt{`define MSHR\_SIZE 4}      \\
+BTB / BHT entries                       & 32 & \texttt{`define BRANCH\_PRED\_SZ 32}\\
+GHR width                               & 5  & \texttt{`define GHR\_W 5}          \\
+RAS depth                               & 16 & \texttt{`define RAS\_DEPTH 16}     \\
+Multiplier pipeline stages              & 4  & \texttt{`define MULT\_STAGES 4}    \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The total ``in-flight window'' is therefore 16 instructions
+(bounded by the ROB), with up to 8 of them waiting in the
+reservation station and up to 8 loads plus 8 stores waiting on
+addresses or data in the LSQ.
+
+\subsection{Completion and the dual CDB}
+
+A point worth calling out early is that we have \emph{two} CDB ports.
+Port 0 carries the EX result (ALU, multiplier output, store-address
+done, branch resolution). Port 1 is dedicated to draining the
+load-completion FIFO inside \texttt{pipeline.sv}. The reason is that
+in early testing the EX side was almost always producing a result, so
+loads kept piling up in the FIFO and never made it to the ROB.
+Splitting the bus into two ports made loads and ALU operations
+broadcast independently and was one of the larger speedups we got.
+The ROB and RS were already wired with two-element complete arrays,
+so the change was small inside those modules.
+
+This gives one EX-completion-per-cycle plus one load-completion-per-
+cycle, which matches our ``two-wide front end, one EX'' design.
+Since the project rule limits CDB count to issue width, this remains
+within the rules: we have two functional CDBs and the issue width
+is two.
+
+\subsection{Out-of-order proof: a small example}
+
+The class rule asks us to show that we really do issue out of program
+order. The cleanest example is a sequence where one instruction is
+slow (e.g.\ a multiply) and a later one is independent:
+\begin{verbatim}
+    mul   x5, x6, x7      ; takes ~4 cycles in the multiplier
+    addi  x10, x11, 1     ; independent, ready immediately
+    addi  x12, x10, 1     ; depends on the previous addi
+\end{verbatim}
+With the in-order pipeline of P3, the two \texttt{addi}s would
+stall behind the \texttt{mul}. In our design, when the \texttt{mul}
+is issued to the multiplier, the EX unit becomes ready again on the
+next cycle (because the multiplier is pipelined). The first
+\texttt{addi} is issued on that next cycle, and the second
+\texttt{addi} follows once its source is bypassed off the CDB. Both
+\texttt{addi}s reach the ROB \emph{before} the \texttt{mul} writes
+back, but commit happens in program order: the multiplier result
+arrives at the ROB head first, the two \texttt{addi}s commit after
+it. We confirmed this in waveform on the \texttt{mult.mem} test
+and the order shows up clearly in the \texttt{.ppln} pipeline trace.
+
+
+% =====================================================================
+\section{Baseline Out-of-Order Pipeline}\label{sec:baseline}
+% =====================================================================
+
+\subsection{Fetch and Decode}
+
+The fetch stage (\texttt{stage\_fetch.sv}) is built around a single
+\texttt{icache} instance. Every cycle the stage drives the cache with
+the current \texttt{fetch\_pc} and receives a 64-bit aligned line.
+Two instructions are extracted from that line:
+\begin{lstlisting}
+assign inst_0 = fetch_pc[2] ? icache_data_out[63:32] : icache_data_out[31:0];
+assign inst_1 = icache_data_out[63:32];
+assign valid_1 = valid_0 && !fetch_pc[2];
+\end{lstlisting}
+The \texttt{!fetch\_pc[2]} guard on \texttt{valid\_1} ensures that
+when the current PC points to the upper word of a 64-bit line there is
+no valid second instruction this cycle; the front end always delivers
+only genuine instructions.
+
+The branch predictor and the RAS each produce two independent
+predictions per cycle. The final target for each instruction is
+chosen by a small mux: a confirmed RAS pop overrides the BTB for
+\texttt{ret}-like JALR instructions, and the BTB target is used for
+ordinary taken branches. If instruction~0 is predicted taken,
+instruction~1 is squashed at the fetch boundary so it is never
+dispatched.
+
+Decode (\texttt{stage\_decode.sv}) runs two parallel instances of the
+P3 decoder. It then adds an in-bundle dependency check: if
+instruction~1 reads the destination of instruction~0, the flag
+\texttt{rs1\_depends\_on\_prev} or \texttt{rs2\_depends\_on\_prev} is
+raised. This flag is consumed in the dispatch stage, where the
+map-table lookup is bypassed and instruction~1's source tag is set
+directly to instruction~0's freshly allocated ROB tag---a standard
+intra-bundle forwarding path that the map table cannot provide because
+the write has not happened yet.
+
+\subsection{Rename and Map Table}
+
+The map table (\texttt{map\_table.sv}) maintains one entry per
+architectural register (\texttt{x0}--\texttt{x31}). Each entry
+records a \texttt{map\_valid} bit and a \texttt{map\_tag} field
+($\log_2(\text{ROB\_SZ})$ bits wide). When \texttt{map\_valid} is
+set for register~$r$, the current in-flight value of~$r$ will arrive
+on the CDB with the tag stored in \texttt{map\_tag[r]}.
+
+The table provides four read ports (two source registers for each of
+the two dispatched instructions) and two write ports (one per
+dispatching instruction). The combinational read logic for
+instruction~1 includes an intra-bundle forwarding path:
+\begin{lstlisting}
+assign src1_mapped_1 =
+    (dispatch_en_0 && dispatch_has_dest_0 &&
+     dispatch_dest_reg_0 == src1_reg_1) ? 1'b1 :
+    map_valid[src1_reg_1];
+assign src1_tag_1 =
+    (dispatch_en_0 && dispatch_has_dest_0 &&
+     dispatch_dest_reg_0 == src1_reg_1) ? dispatch_dest_tag_0 :
+    map_tag[src1_reg_1];
+\end{lstlisting}
+On commit, the retire stage issues a two-port clear: an entry is
+cleared only if the retiring tag \emph{matches} the currently stored
+tag for that register, so a newer in-flight write to the same register
+is not accidentally cleared. On a pipeline flush the entire
+\texttt{map\_valid} vector is set to zero, forcing all subsequent
+dispatches to read from the architectural register file.
+
+\subsection{Reservation Station and Issue}
+
+The reservation station (\texttt{rs.sv}) is an 8-entry scoreboard.
+Each entry holds the full \texttt{ID\_IS\_PACKET}, two
+\texttt{src\_ready} bits, two \texttt{src\_value} fields for
+bypassed operands, a \texttt{dest\_tag}, and a 16-bit \texttt{age}
+timestamp. The age counter is incremented by the number of
+instructions dispatched each cycle, so older instructions always have
+a smaller age value regardless of how many slots were filled
+simultaneously.
+
+The RS accepts up to two new entries per cycle from dispatch. A
+priority encoder scans for two free slots; if fewer than two are
+available, \texttt{rs\_full} is asserted and dispatch stalls.
+
+On every cycle the RS snoops both CDB ports. For each valid entry
+whose source is not yet ready, the RS checks whether either port
+broadcasts the matching tag; if so, the \texttt{src\_ready} bit is
+set and the value is latched. Newly dispatched instructions undergo
+the same same-cycle snoop so that a result produced this cycle is
+immediately visible if it matches a just-dispatched source.
+
+The issue-select stage (\texttt{stage\_is.sv}) performs an
+oldest-first scan. It first marks each RS entry as
+\emph{slot\_ready} if both sources are ready after applying the
+same-cycle CDB bypass; it then scans all ready slots and selects the
+one with the smallest age:
+\begin{lstlisting}
+for (int i = 0; i < `RS_SZ; i++) begin
+    if (slot_ready[i] && (!found_any || rs_age[i] < best_age)) begin
+        found_any = 1'b1;
+        best_idx  = i;
+        best_age  = rs_age[i];
+    end
+end
+issue_en = found_any && ex_ready;
+\end{lstlisting}
+This oldest-first policy prevents long-latency instructions (e.g., a
+multiply) from being starved by a flood of short-latency instructions
+dispatched after them.
+
+\subsection{Reorder Buffer and In-order Retirement}
+
+The ROB (\texttt{ROB.sv}) is a 16-entry circular buffer.
+Each entry is a \texttt{ROB\_ENTRY\_PACKET} containing the result
+value, the architectural destination register and tag, branch
+outcome and target, prediction snapshots, halt/illegal flags, and a
+\texttt{ready} bit. The buffer is parameterized for two-wide
+dispatch at \texttt{tail} and \texttt{tail+1} and two-wide retire
+from \texttt{head} and \texttt{head+1}. A \texttt{rob\_full} flag
+is asserted when fewer than two free slots remain
+(\texttt{count > ROB\_SZ - 2}).
+
+At dispatch, the ROB allocates a new entry at the tail and returns the
+tail index as the \emph{destination tag} used by the map table and the
+RS. On CDB broadcast, the ROB writes the result and sets
+\texttt{ready} for the matching entry:
+\begin{lstlisting}
+if (complete_valid[0]) begin
+    rob_table[complete_tag[0]].value <= complete_value[0];
+    rob_table[complete_tag[0]].ready <= 1'b1;
+    rob_table[complete_tag[0]].branch_taken <= complete_branch_taken[0];
+end
+\end{lstlisting}
+The retire stage (\texttt{stage\_retire.sv}) reads the head and
+head$+1$ entries every cycle. It commits zero, one, or two
+instructions according to the rules described in
+Section~\ref{sec:superscalar}. For each committed instruction it
+writes back to the register file and sends a commit signal to the map
+table. On a branch misprediction, it asserts \texttt{branch\_flush\_en}
+and broadcasts the correct target PC, which causes the ROB, RS, map
+table, and front end to all reset to the post-flush state in a single
+cycle.
+
+\subsection{Complete / CDB}
+
+The complete stage (\texttt{stage\_complete.sv}) sits between the EX
+pipeline registers and the ROB/RS. It is a thin, purely combinational
+fanout: it takes the \texttt{EX\_CDB\_PACKET} from the execute stage
+and drives four output buses simultaneously---one to the ROB (for
+writing back the result and branch outcome), one to the RS (for
+waking up waiting entries), one to the issue stage (for the
+same-cycle CDB bypass), and one debug port. Because the EX output is
+already registered, no additional register is needed here; the CDB
+broadcast is effectively zero-latency from the RS's perspective.
+
+The load-completion path is separate. When the LSQ receives a cache
+hit or a store-to-load forward, it asserts \texttt{load\_complete\_valid}
+with the load's ROB tag and data value. Inside \texttt{pipeline.sv}
+this signal feeds directly into the second port of the ROB and RS
+complete arrays, giving the processor a second independent wakeup bus
+with no stall risk from simultaneous EX completions.
+
+
+% =====================================================================
+\section{Two-Way Superscalar Front-End and Retirement}\label{sec:superscalar}
+% =====================================================================
+
+The processor is two-wide on the front end and on retirement, but
+single-issue inside the execute stage. This section explains how
+that asymmetry is handled.
+
+\subsection{Two-wide fetch}
+
+Fetch lives in \texttt{stage\_fetch.sv} and reads a 64-bit aligned
+line from the I-cache every cycle. The line carries two RISC-V
+instructions back-to-back, so we get a natural pair of candidates per
+cycle. We split them as
+\begin{lstlisting}
+assign inst_0 = fetch_pc[2] ? icache_data_out[63:32] : icache_data_out[31:0];
+assign inst_1 =                icache_data_out[63:32];
+
+assign valid_0 = fetch_ctrl.fetch_en && icache_valid_out
+              && !fetch_ctrl.redirect_valid;
+assign valid_1 = valid_0 && !fetch_pc[2];
+\end{lstlisting}
+The \texttt{!fetch\_pc[2]} guard on \texttt{valid\_1} is because if
+the current fetch PC is at the upper half of the line (offset~4),
+then there is no valid second instruction this cycle. So a misaligned
+fetch falls back to one instruction per cycle, but we never deliver a
+fake one.
+
+The branch predictor and the RAS both produce \emph{two} predictions
+per cycle. They are wired together so that the second prediction can
+see the effect of the first: for the BTB/BHT, the speculative GHR
+used for instruction~1 includes whatever instruction~0 would have
+shifted in, and for the RAS, the top-of-stack used for instruction~1
+is the value after instruction~0's push or pop. This is done in
+\texttt{branch\_predictor.sv} (\texttt{out\_pred\_ghr\_1}) and
+\texttt{ras.sv} (\texttt{tos\_mid}, \texttt{tos\_final}).
+
+The next-PC logic chooses the redirect from instruction~0 if it is
+predicted taken, otherwise from instruction~1, otherwise
+\texttt{fetch\_pc + 8} for an aligned bundle, and otherwise
+\texttt{fetch\_pc + 4} for a misaligned single. If instruction~0 is
+predicted taken, instruction~1 is squashed at the fetch boundary so
+it is never inserted into the pipeline.
+
+\subsection{Decode and the in-bundle dependency check}
+
+Decode (\texttt{stage\_decode.sv}) is two parallel decoder instances
+followed by a small block that detects whether instruction~1 reads
+the destination of instruction~0:
+\begin{lstlisting}
+if (decode_packet_out[0].valid && decode_packet_out[0].has_dest
+    && (decode_packet_out[0].dest_reg_idx != ZERO_REG)) begin
+    if (decode_packet_out[1].src1_reg_idx == decode_packet_out[0].dest_reg_idx)
+        decode_packet_out[1].rs1_depends_on_prev = 1'b1;
+    if (decode_packet_out[1].src2_reg_idx == decode_packet_out[0].dest_reg_idx)
+        decode_packet_out[1].rs2_depends_on_prev = 1'b1;
+end
+\end{lstlisting}
+This flag is consumed in \texttt{stage\_id.sv}. When it is set, the
+dispatch logic does not look up the source from the register file or
+the map table; it directly sets the source tag of instruction~1 to
+instruction~0's freshly allocated ROB tag. This is the standard
+``intra-bundle bypass'' pattern, and we found it to be necessary
+because the map table only sees commits, not the in-bundle write
+that has not happened yet.
+
+\subsection{Two-wide dispatch into ROB / RS / LSQ}
+
+Dispatch sees up to two instructions in
+\texttt{decode\_dispatch\_reg[1:0]} and tries to push both into the
+backend the same cycle. The conditions in
+\texttt{pipeline.sv} are:
+\begin{lstlisting}
+assign inst0_fire = decode_dispatch_reg[0].valid && !dispatch_stall;
+assign inst1_fire = decode_dispatch_reg[1].valid && !dispatch_stall
+                    && !lsq_collision && !inst0_stops_machine;
+\end{lstlisting}
+The two interesting gates are:
+\begin{itemize}
+    \item \textbf{\texttt{lsq\_collision}}: the LSQ has only one
+          dispatch port, so if both instructions in the bundle are
+          memory ops we have to push only the first one. The collision
+          signal also fires if the LQ or SQ is full and at least one
+          instruction is a memory op.
+    \item \textbf{\texttt{inst0\_stops\_machine}}: if instruction~0 is
+          a halt or illegal instruction, instruction~1 must not be
+          dispatched, because the machine is going to stop after
+          instruction~0 retires.
+\end{itemize}
+When only \texttt{inst0\_fire} is true and \texttt{inst1\_fire} is
+false (i.e.\ the second slot was blocked), the ID/dispatch register
+is shifted: instruction~1 moves down to the slot~0 position so it
+gets the next chance to fire. This is the small piece of state in
+\texttt{pipeline.sv} that handles partial dispatch:
+\begin{lstlisting}
+end else if (inst0_fire && !inst1_fire) begin
+    decode_dispatch_reg[0] <= decode_dispatch_reg[1];
+    decode_dispatch_reg[1] <= '0;
+end
+\end{lstlisting}
+
+The ROB itself is parameterized for two-wide dispatch and two-wide
+retire from the start, so it accepts up to two new entries per cycle
+at \texttt{tail} and \texttt{tail+1}. The map table also has two
+write ports for the same reason.
+
+\subsection{Two-wide retirement}
+
+Retirement (\texttt{stage\_retire.sv}) reads the head and head$+1$ of
+the ROB. It commits zero, one, or two instructions per cycle. The
+rules for retiring \texttt{inst[1]} are:
+\begin{enumerate}
+    \item \texttt{rob\_retire\_valid[1]} must be true: the ROB head$+1$
+          slot must have its result ready.
+    \item \texttt{retire\_fire[0]} must also be true: in-order commit
+          requires instruction~0 to actually leave first.
+    \item No structural store conflict: only one store can drain into
+          the LSQ retire port per cycle (\texttt{structural\_store\_conflict}).
+    \item \texttt{inst[1]} must not be an exception (halt or illegal),
+          because the architecture must stop after instruction~0 in
+          that case.
+    \item No flush requested by \texttt{inst[0]}.
+\end{enumerate}
+Concretely:
+\begin{lstlisting}
+retire_fire[1] = rob_retire_valid[1] && !wfi_stall_1 && !flush_from_0
+              && retire_fire[0] && !structural_store_conflict
+              && !exception_in_1;
+\end{lstlisting}
+
+\subsection{The phantom-flush bug we hit on this path}
+
+The most painful bug in retirement was a ``phantom flush'' issued
+from instruction~1 even though \texttt{retire\_fire[1]} was zero. The
+old code computed the flush directly from \texttt{rob\_retire\_valid[1]}
+and from the predicted/actual taken bits, without first checking
+that instruction~1 actually retired. As a result, a ROB head$+1$
+slot that was ready before the head (e.g.\ a load that had already
+completed while a branch ahead of it was still waiting in the RS)
+could trigger a wrong-path flush from a BTB-aliased ``predicted
+taken'' marking on a non-branch. The pipeline would then redirect
+fetch to the wrong PC and lose the real branch entirely.
+
+This was the bug that made \texttt{true\_loop} commit only four loop
+iterations (instead of 5000) and made \texttt{quicksort} hit the 5M
+cycle timeout with the program counter still inside the inner
+\texttt{\_\_muldi3} loop.
+
+The fix was to gate every flush decision on a real
+\texttt{retire\_will\_fire} signal that is the same as
+\texttt{retire\_fire} except it does not depend on \texttt{flush}
+itself (so we don't create a combinational loop). After the fix
+all 34 benchmark programs reach a clean WFI halt.
+
+\subsection{Branch-predictor update during two-wide retire}
+
+Because the BP only has a single update port, when both retiring
+instructions are branches, only \texttt{inst[0]}'s update is sent
+this cycle. \texttt{inst[1]}'s outcome is dropped on the floor. This
+is a known limitation; the cost in misprediction rate is small in
+our benchmarks because two retired branches in the same cycle is
+rare. We come back to this in Section~\ref{sec:future}.
+
+
+% =====================================================================
+\section{Load/Store Queue and Memory Ordering}\label{sec:lsq}
+% =====================================================================
+
+\subsection{Split LQ/SQ structure}
+
+Memory operations are tracked in two independent queues: a load queue
+(\texttt{LQ}) with 8 entries and a store queue (\texttt{SQ}) with 8
+entries, both implemented in \texttt{LSQ.sv}. Each entry carries a
+\texttt{rob\_tag}, a byte-granularity \texttt{mem\_size} field, an
+\texttt{addr\_ready} flag, the effective address once computed, and a
+32-bit \texttt{age} counter set at dispatch time. The split design
+keeps load and store tracking independent and makes the
+store-to-load forwarding logic straightforward: only entries in the
+SQ with a smaller age than the load candidate are relevant.
+
+At dispatch, the pipeline assigns either an LQ slot (for \texttt{rd\_mem})
+or an SQ slot (for \texttt{wr\_mem}). Because the LSQ has a single
+dispatch port, two memory operations in the same fetch bundle cannot
+both be dispatched in the same cycle; the \texttt{lsq\_collision} signal
+stalls the second instruction as described in Section~\ref{sec:superscalar}.
+The effective address and store data arrive later from the execute stage
+via the \texttt{EX\_LSQ\_PACKET} interface; at that point
+\texttt{addr\_ready} is set.
+
+\subsection{Dispatch, issue, and retirement flow}
+
+A load becomes eligible to issue once its address is ready and it has
+not been issued yet. The LSQ scans all pending loads each cycle and
+selects the one with the smallest age (oldest-first). Before issuing
+to the D-cache, the forwarding engine (described below) determines
+whether the result can be satisfied from the SQ without a cache access.
+
+A store does not issue until it reaches retirement. When the retire
+stage fires a store, it asserts \texttt{store\_retire\_en}, which marks
+the SQ entry as \texttt{store\_retired}. The LSQ then selects the
+oldest retired-but-not-yet-issued store and sends it to the D-cache as
+a \texttt{BUS\_STORE} request. This guarantees that store data reaches
+memory in program order. On a pipeline flush the LSQ clears all LQ
+entries and all SQ entries that have \emph{not} yet been retired,
+preserving any committed stores that are still draining to memory.
+
+\subsection{Store-to-load forwarding}
+
+Before issuing a load to the D-cache, the LSQ inspects every valid SQ
+entry whose age is smaller than the load's age (i.e., the store is
+older in program order) and whose effective address overlaps the load
+address. Overlap is computed at byte granularity using 4-bit masks
+derived from the base address and the \texttt{mem\_size} field:
+\begin{lstlisting}
+function automatic logic [3:0] byte_mask(
+    input logic [`XLEN-1:0] addr, input MEM_SIZE mem_size);
+    case (mem_size)
+        BYTE: byte_mask = 4'b0001 << addr[1:0];
+        HALF: byte_mask = addr[1] ? 4'b1100 : 4'b0011;
+        default: byte_mask = 4'b1111;
+    endcase
+endfunction
+\end{lstlisting}
+If an older store \emph{fully covers} the load's bytes, the load is
+satisfied by forwarding---the data is extracted from the stored word
+image and placed directly on the load-completion CDB without touching
+the D-cache. If an older store only partially overlaps, the load is
+\emph{blocked} until that store's address is resolved. An older store
+whose address is not yet ready is also blocking, since we cannot rule
+out an alias.
+
+\subsection{In-flight store tracker}
+
+A store leaves the SQ and fires to the D-cache in the same cycle its
+\texttt{issued} bit is set. However, the D-cache write completes one
+cycle later. A load issued in that window would see an empty SQ and
+a not-yet-written cache line and incorrectly forward a stale value.
+To close this gap, the LSQ maintains a one-entry \texttt{inflight\_store}
+register that shadows the retiring store's address, data, size, and age
+for exactly one cycle. The forwarding engine treats this register as
+an additional SQ entry, so loads always see the most recent store
+value regardless of pipeline timing.
+
+\subsection{WFI gating}
+
+The original WFI stall condition checked \texttt{sq\_empty}, which
+includes speculative stores that are on a wrong-path and will never
+retire. On any program with such a speculative store, the WFI
+instruction would never fire and the simulation hung. The fix is to
+gate WFI on \texttt{sq\_has\_committed\_stores~||~dcache\_store\_pending},
+where the former is true only when the SQ contains a retired-but-not-issued
+store. This makes WFI wait only for architecturally visible stores,
+independent of speculative activity.
+
+
+% =====================================================================
+\section{Cache Hierarchy}\label{sec:cache}
+% =====================================================================
+
+\subsection{I-cache}
+
+The instruction cache (\texttt{icache.sv}) is a direct-mapped,
+blocking cache with 32 lines of 64 bits each (256 bytes total,
+satisfying the 256-byte per-cache constraint). The cache is addressed
+by bits~[15:3] of the fetch PC. On a hit, the 64-bit line is returned
+combinationally in the same cycle; on a miss, the module drives a
+\texttt{BUS\_LOAD} request to main memory and stalls fetch until the
+data returns.
+
+The I-cache adds a simple next-line prefetch. After every demand hit,
+it queues a one-entry prefetch request for the next 64-bit-aligned
+line. The prefetch fires only when no demand miss is outstanding and
+the target line is not already cached. This hides a portion of the
+cold-miss latency during sequential code execution and was particularly
+visible on the longer loop benchmarks.
+
+Memory bus access is mediated by the \texttt{mem\_grant} signal from
+the top-level arbiter. The D-cache always wins arbitration; the
+I-cache retries in the following cycle if the bus is busy. To prevent
+a demand miss from being silently dropped during a bus-busy cycle, the
+I-cache holds its request until the grant signal is asserted.
+
+\subsection{2-Way Set-Associative D-cache}
+
+The data cache (\texttt{dcache.sv}) is a 2-way set-associative,
+non-blocking cache with 16 sets per way (32 total entries, 256 bytes).
+Each 64-bit line is tagged with \texttt{addr[15:3]}. True LRU
+replacement is tracked with one bit per set; on every hit the LRU
+bit is updated, and on a miss the LRU way is selected as the victim.
+
+On a load or store request from the LSQ, the cache checks both ways
+combinationally. A hit returns data (for loads) or merges the write
+(for stores) in the same cycle and asserts \texttt{req\_ready} so the
+LSQ knows the transaction is complete. A miss checks the victim cache
+first (described below); if neither L1 nor victim cache contains the
+line, the cache allocates a 4-entry MSHR slot to track the outstanding
+memory request.
+
+The MSHR (\texttt{MSHR\_ENTRY}) cycles through four states:
+\texttt{INVALID} (free), \texttt{LOAD\_FIRE} (driving \texttt{BUS\_LOAD}
+until memory assigns a response tag), \texttt{LOAD\_WAIT\_DATA}
+(waiting for the data to return), and \texttt{STORE\_FIRE} (for a
+store-miss, where the cache must write back after the refill line
+arrives). Each MSHR slot records the original request so the data can
+be forwarded directly to the LSQ when the refill completes. With four
+MSHR entries the D-cache can tolerate up to four concurrent outstanding
+misses without back-pressuring the LSQ.
+
+Store hits are handled in-place: the cache merges the incoming data
+into the cached line using a byte-granularity \texttt{merge\_store\_data}
+function and asserts \texttt{proc2Dmem\_command = BUS\_STORE} to drive
+the write to main memory. Store misses trigger a \texttt{LOAD\_FIRE}
+refill first; once the line arrives the cache enters \texttt{STORE\_FIRE}
+to complete the write.
+
+\subsection{Victim Cache}
+
+The victim cache (\texttt{victim\_cache.sv}) is a 4-entry,
+fully-associative buffer that holds lines evicted from the L1 D-cache.
+It is addressed by the full \texttt{addr[15:3]} key (13 bits) so it
+can absorb any L1 eviction regardless of the set-associativity mapping.
+Lookup is purely combinational: the dcache checks all four entries in
+parallel and receives a hit signal and data in the same cycle as the
+L1 miss is detected.
+
+Replacement in the victim cache follows FIFO order using a 2-bit
+write pointer. When the L1 evicts a line, it inserts the evicted
+entry into the victim cache at the current write pointer and advances
+the pointer. If a subsequent request hits the victim cache, the dcache
+swaps the line back into L1 (selecting the LRU L1 way as the victim
+for this second-level eviction) and invalidates the victim-cache slot.
+A deduplication check ensures that no two victim-cache entries carry
+the same address key, which would make lookup results ambiguous.
+
+The victim cache is most beneficial for programs with a working set
+slightly larger than the 2-way L1. In benchmarks such as
+\texttt{outer\_product} and \texttt{sort\_search}, which repeatedly
+access strided memory with moderate reuse, the victim cache absorbs a
+meaningful fraction of L1 misses that would otherwise require a full
+memory round trip.
+
+
+% =====================================================================
+\section{Branch Prediction and Recovery}\label{sec:bp}
+% =====================================================================
+
+\subsection{Gshare with BTB}
+
+Branch prediction is implemented in \texttt{branch\_predictor.sv}.
+The predictor is a Gshare design with a 5-bit global history register
+(GHR) and a 32-entry BTB/BHT array. For each incoming PC the index
+into the table is computed as
+$\text{index} = \text{PC}[6:2] \oplus \text{GHR}[4:0]$
+and the tag stored in the BTB is $\text{PC}[31:7]$. Each BHT entry
+is a 2-bit saturating counter initialized to \texttt{2'b01}
+(weakly not-taken).
+
+The predictor provides two prediction ports to support two-wide fetch.
+The second port uses a speculative GHR that includes the
+\emph{predicted} outcome of instruction~0:
+\begin{lstlisting}
+assign out_pred_ghr_1 =
+    (fetch_valid_0 && is_branch_inst_0) ?
+    {ghr[GHR_W-2:0], pred_taken_0} : ghr;
+\end{lstlisting}
+This ensures that instruction~1's prediction sees a consistent history
+even when instruction~0 is also a branch.
+
+\subsection{BTB-alias guard}
+
+With only 32 table entries and a 5-bit XOR index, non-branch
+instructions can map to the same BTB slot as a real branch. Without
+a guard, such a non-branch would be predicted taken, causing fetch to
+redirect and retire to generate a flush. We added an explicit
+\texttt{is\_branch\_inst} check that gates \texttt{pred\_taken}:
+\begin{lstlisting}
+assign pred_taken_0 =
+    is_branch_inst_0 && btb_hit_0 && (bht[fetch_idx_0][1] == 1'b1);
+\end{lstlisting}
+This single guard reduced the total simulated cycle count across the
+34-program suite from approximately 7.0\,M to 4.7\,M (about $-30\%$),
+which was the largest single improvement we observed.
+
+\subsection{GHR recovery on mispredict}
+
+When the retire stage detects a branch misprediction, it sends the
+\texttt{update\_ghr} snapshot carried by the mispredicted branch back
+to the predictor's update port along with the actual outcome. The
+predictor's GHR is then restored to
+$\{\text{update\_ghr}[3:0],\, \text{actual\_taken}\}$,
+which is the state the GHR \emph{should} have after the branch. This
+prevents the speculative GHR shifts accumulated during the wrong path
+from polluting future predictions. The BHT and BTB are also updated
+with the correct outcome at this point.
+
+The per-ROB-slot GHR and TOS snapshots (\texttt{shadow\_pred\_ghr[]},
+\texttt{shadow\_pred\_tos[]}) are stored in \texttt{pipeline.sv} and
+indexed by ROB tag. At dispatch, each instruction's prediction
+context is written into the array slot matching its assigned ROB tag.
+On retirement, the retiring branch's slot is read to drive the
+\texttt{update\_ghr} and \texttt{update\_tos} recovery ports.
+
+\subsection{Return Address Stack}
+
+The RAS (\texttt{ras.sv}) is a 16-deep circular stack. It decodes
+each instruction in the fetch bundle to identify call and return
+patterns:
+
+\begin{itemize}
+  \item A \textbf{call} is any JAL or JALR instruction with
+        \texttt{rd == x1}: the return address (\texttt{PC+4}) is
+        pushed onto the stack.
+  \item A \textbf{return} is any JALR with \texttt{rs1 == x1}: the
+        top-of-stack is popped and used as the predicted target.
+  \item A \textbf{call-ret} (JALR~x1,~x1,~0) pops for the prediction
+        and pushes \texttt{PC+4} in the same entry, leaving the stack
+        depth unchanged.
+\end{itemize}
+
+For two-wide fetch, the RAS computes a \emph{mid-state} TOS
+(\texttt{tos\_mid}) after processing instruction~0, and instruction~1's
+prediction uses \texttt{tos\_mid} as its stack base. This ensures the
+two predictions are always consistent.
+
+Each fetch packet carries a TOS snapshot (\texttt{pred\_tos}) into the
+pipeline. On a misprediction the retire stage drives the
+\texttt{update\_tos} port with this snapshot, restoring the RAS to
+the state it should have been in before the wrong-path calls and
+returns modified it. Push never fails: the stack is a ring buffer, so
+the oldest entry is overwritten when the stack is full.
+
+
+% =====================================================================
+\section{Testing Methodology}\label{sec:test}
+% =====================================================================
+
+\subsection{Unit testbenches}
+
+We wrote per-module testbenches for the components that were hardest to
+debug in full-pipeline simulation. The reservation station is exercised
+by \texttt{test/rs\_test.sv}, which drives dispatch and CDB events in
+isolation and checks that the RS correctly wakes up dependent
+instructions. The LSQ is tested by \texttt{test/LSQ\_test.sv}, which
+covers dispatch, address delivery, store-to-load forwarding, partial
+overlap blocking, and retirement ordering across 305 lines of directed
+stimulus. The execute stage (\texttt{test/stage\_ex\_test.sv}) checks
+all ALU opcodes and the 4-stage multiplier against a software reference.
+The multiplier alone is tested by \texttt{test/mult\_test.sv}, which
+verifies the pipelined output against 32-bit software multiplication.
+
+These unit tests were indispensable during integration. Several bugs
+in the RS wakeup path and the LSQ forwarding handshake were caught at
+the unit level and would have been nearly invisible in the
+full-pipeline waveform.
+
+\subsection{Full-pipeline testbench}
+
+The top-level testbench \texttt{test/pipeline\_test.sv} instantiates
+the full \texttt{pipeline} module together with the simulated memory
+model \texttt{test/mem.sv} (with a configurable latency, defaulting to
+\texttt{MEM\_LATENCY\_IN\_CYCLES} derived from \texttt{sys\_defs.svh}).
+Each run loads a \texttt{.mem} file via the \texttt{+MEMORY} plusarg
+and drives clock and reset. The testbench monitors
+\texttt{pipeline\_error\_status}: simulation ends when the status is
+\texttt{HALTED\_ON\_WFI} (clean halt) or after $5 \times 10^6$ cycles
+(timeout, indicating a bug).
+
+The testbench records every architectural register write in a
+\texttt{.wb} writeback file through DPI-C calls to
+\texttt{pipeline\_print.c}. The \texttt{.wb} output was compared
+against a known-good reference generated by the provided Spike-based
+ISA simulator to validate correctness. A per-cycle pipeline trace
+(\texttt{.ppln}) logs the NPC, instruction encoding, and valid bit of
+each in-flight slot, which was essential for diagnosing the phantom-flush
+and BTB-alias bugs.
+
+\subsection{Test programs}
+
+Table~\ref{tab:bench} in Section~\ref{sec:perf} lists all 34 programs.
+They span assembly microbenchmarks (\texttt{halt}, \texttt{btest1/2},
+\texttt{evens}, \texttt{fib}, \texttt{copy}), C implementations of
+classic algorithms (\texttt{quicksort}, \texttt{insertionsort},
+\texttt{mergesort}, \texttt{bfs}, \texttt{backtrack}), and
+compute-intensive kernels (\texttt{alexnet}, \texttt{outer\_product},
+\texttt{dft}, \texttt{fc\_forward}). The \texttt{mult\_no\_lsq}
+program exercises the multiplier in isolation while
+\texttt{no\_hazard} is designed to produce a dense stream of
+independent instructions.
+
+All 34 programs produce a clean \texttt{HALTED\_ON\_WFI} exit and
+pass the writeback comparison against the ISA reference. The
+suite was run after every significant RTL change as a regression check.
+During development, two programs (\texttt{true\_loop} and
+\texttt{quicksort}) served as the primary canaries: both are
+sensitive to branch-prediction correctness and both revealed the
+phantom-flush and BTB-alias bugs before the suite was fully passing.
+
+
+% =====================================================================
+\section{Performance Evaluation}\label{sec:perf}
+% =====================================================================
+
+\subsection{Benchmark setup}
+
+We ran every program under \texttt{programs/} on the testbench
+(\texttt{test/pipeline\_test.sv}) with a 10\,ns clock period
+(\texttt{CLOCK\_PERIOD = 10000\,ps}) and a memory latency of
+roughly 10 cycles (the default \texttt{MEM\_LATENCY\_IN\_CYCLES} from
+\texttt{sys\_defs.svh}). Each run halts cleanly on the program's WFI
+instruction; the testbench reports the total cycle count and the
+total number of retired instructions, from which we compute CPI.
+
+\subsection{Synthesis and maximum clock frequency}
+
+We synthesized the full pipeline with Synopsys Design Compiler against
+the ASAP7 standard-cell library using the project's
+\texttt{synth/csee4824\_synth.tcl} script. To find the maximum clock
+frequency $f_{\max}$ at which the design just meets timing, we
+re-synthesized at progressively tighter clock periods and recorded the
+worst negative slack (WNS) reported across all path groups
+(\texttt{input}, \texttt{output}, and the default
+register-to-register group).
+
+\begin{table}[h]
+\centering
+\caption{Worst slack per path group versus the constrained clock
+period. ``MET'' indicates positive slack (timing satisfied); the
+binding path group at each period is highlighted in \textbf{bold}.}
+\label{tab:synth}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Clock period} & \textbf{input} & \textbf{output} &
+\textbf{default} & \textbf{Status} \\
+\midrule
+10000\,ps (10.0\,ns) & \textbf{+1405\,ps} & +8438\,ps & +1664\,ps &
+  MET, very loose \\
+8500\,ps\phantom{0} (8.5\,ns)  & \textbf{+21\,ps}   & +6938\,ps & +280\,ps  &
+  MET, near critical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the default 10\,ns clock period the design has more than 1.4\,ns
+of positive slack on every path, indicating the constraint is very
+loose. Re-synthesizing at 8.5\,ns brings the worst path group
+(\texttt{input\_grp}) down to a slack of just $+21\,\text{ps}$, with
+the internal register-to-register paths still at $+280\,\text{ps}$ of
+margin. All paths still meet timing, so the design closes at this
+period. We therefore report
+\[
+  T_{\min} \approx 8.5\,\text{ns}, \qquad
+  f_{\max} \approx \frac{1}{8.5\,\text{ns}} \approx 117.6\,\text{MHz}.
+\]
+The binding path is in the \texttt{input\_grp} group---i.e.\ the
+combinational logic between primary inputs and the first register
+stage---which suggests that further frequency gains would require
+restructuring the front-end input flops rather than additional
+pipelining of internal logic. We did not push past 8.5\,ns; given the
+21\,ps remaining slack, further tightening would have flipped to
+\textsc{violated} and required RTL changes (e.g.\ an extra fetch
+register stage) to recover.
+
+For all benchmark numbers reported in this section, we used the 10\,ns
+simulation clock period (\texttt{CLOCK\_PERIOD = 10000\,ps} in the
+testbench), so the cycle counts in Table~\ref{tab:bench} are directly
+comparable across runs and independent of post-synthesis timing.
+
+\subsection{Per-program results}
+
+Table~\ref{tab:bench} lists the cycle count, retired-instruction
+count, and CPI for every benchmark. All 34 programs reach WFI
+correctly. Across the entire suite the processor uses 4{,}182{,}368
+cycles to retire 1{,}591{,}923 instructions, for an aggregate CPI of
+2.63.
+
+\begin{table}[h]
+\centering
+\caption{Per-program results, alphabetical. ``WFI'' means the program
+halts on its own \texttt{wfi}; all 34 programs do. CPI = cycles /
+retired instructions. \texttt{halt} retires zero useful instructions
+so its CPI is undefined.}
+\label{tab:bench}
+\small
+\begin{tabular}{lrrr@{\hskip 2em}lrrr}
+\toprule
+\textbf{Program} & \textbf{Cycles} & \textbf{Instrs} & \textbf{CPI} &
+\textbf{Program} & \textbf{Cycles} & \textbf{Instrs} & \textbf{CPI} \\
+\midrule
+alexnet           &  1{,}209{,}743 &  209{,}068 &  5.79 &
+insertionsort     &    258{,}674 & 142{,}844 &  1.81 \\
+backtrack         &      37{,}975 &    7{,}201 &  5.27 &
+matrix\_mult\_rec &     94{,}045 &  21{,}676 &  4.34 \\
+basic\_malloc     &       6{,}776 &        943 &  7.19 &
+mergesort         &     42{,}521 &   9{,}481 &  4.49 \\
+bfs               &      16{,}555 &    3{,}483 &  4.75 &
+mult              &          782 &       325 &  2.41 \\
+btest1            &       2{,}524 &        230 & 10.97 &
+mult\_no\_lsq     &          836 &       282 &  2.96 \\
+btest2            &       4{,}190 &        456 &  9.19 &
+no\_hazard        &          111 &        13 &  8.54 \\
+copy              &          324 &        131 &  2.47 &
+omegalul          &          521 &        73 &  7.14 \\
+copy\_long        &          965 &        591 &  1.63 &
+outer\_product    & 1{,}488{,}996 & 746{,}142 &  2.00 \\
+dft               &     255{,}034 &   57{,}873 &  4.41 &
+parallel          &          580 &       199 &  2.92 \\
+evens             &          216 &         98 &  2.20 &
+priority\_queue   &     10{,}557 &   1{,}454 &  7.26 \\
+evens\_long       &          600 &        335 &  1.79 &
+quicksort         &    240{,}970 &  95{,}470 &  2.52 \\
+fc\_forward       &      16{,}660 &    6{,}729 &  2.48 &
+sampler           &          825 &       109 &  7.57 \\
+fib               &          347 &        149 &  2.33 &
+saxpy             &          551 &       186 &  2.96 \\
+fib\_long         &       1{,}171 &        637 &  1.84 &
+sort\_search      &    299{,}996 & 181{,}993 &  1.65 \\
+fib\_rec          &      28{,}702 &   11{,}957 &  2.40 &
+true\_loop        &     95{,}473 &  80{,}055 & \textbf{1.19} \\
+graph             &      63{,}761 &   11{,}125 &  5.73 &
+haha              &          124 &        17 &  7.29 \\
+insertion         &       1{,}247 &        598 &  2.09 &
+halt              &           16 &         0 &   --  \\
+\midrule
+\multicolumn{8}{l}{\textbf{Aggregate (34 programs)}:
+   total cycles $=$ 4{,}182{,}368,
+   total retired instructions $=$ 1{,}591{,}923,
+   aggregate CPI $=$ 2.63} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{High-level observations}
+
+The CPI distribution splits into roughly three clusters:
+\begin{itemize}
+    \item \textbf{Tight loops, CPI 1.2--2.0.} \texttt{true\_loop}
+          (CPI 1.19), \texttt{copy\_long} (1.63), \texttt{sort\_search}
+          (1.65), \texttt{evens\_long} (1.79), \texttt{insertionsort}
+          (1.81), \texttt{fib\_long} (1.84), \texttt{outer\_product}
+          (2.00). These are loops with predictable branches where the
+          BP and the LSQ forwarding both work well.
+    \item \textbf{Mixed workloads, CPI 2--5.} \texttt{quicksort},
+          \texttt{fib\_rec}, \texttt{dft}, \texttt{matrix\_mult\_rec},
+          \texttt{mergesort}, \texttt{bfs}. These programs have more
+          control-flow variety and call/return patterns; the RAS
+          helps but every flush still costs cycles.
+    \item \textbf{Short programs, CPI $>$ 5.} \texttt{btest1},
+          \texttt{btest2}, \texttt{haha}, \texttt{omegalul},
+          \texttt{no\_hazard}. Their absolute instruction count is
+          low, so the fixed startup cost (icache cold misses, fetch
+          warm-up) dominates. These are not representative of
+          steady-state behaviour.
+\end{itemize}
+
+\subsection{Incremental performance attribution}
+
+Table~\ref{tab:steps} summarizes the approximate total cycle count
+across all 34 programs at each major optimization step.
+
+\begin{table}[h]
+\centering
+\caption{Approximate total simulated cycles across 34 programs at each
+  optimization checkpoint.}\label{tab:steps}
+\begin{tabular}{lr}
+\toprule
+\textbf{Milestone} & \textbf{Total cycles (approx.)} \\
+\midrule
+Baseline OoO, single-wide (most programs hung)  & $>$5\,M timeout \\
+$+$ retire phantom-flush fix                    & $\approx$7.0\,M \\
+$+$ dual-CDB completion bus                     & $\approx$6.4\,M \\
+$+$ BTB-alias guard in fetch                    & $\approx$4.7\,M \\
+$+$ oldest-first issue $+$ dual bypass          & $\approx$4.7\,M \\
+$+$ RAS (final)                                 & 4.18\,M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The BTB-alias guard was the single largest improvement (roughly
+$-30\%$). Adding the RAS reduced cycles by a further
+$\approx12\%$ on programs with frequent function calls
+(\texttt{fib\_rec}, \texttt{quicksort}, \texttt{mergesort}).
+The dual-CDB bus gave a modest but consistent speedup across all
+programs by preventing load completions from queuing behind ALU results.
+
+
+% =====================================================================
+\section{Challenges, Limitations, and Future Work}\label{sec:future}
+% =====================================================================
+
+This section is honest about what was hard, what we left half-done,
+and what we would change if we had more time.
+
+\subsection{Bugs that took a long time to find}
+
+\paragraph{Phantom flush from a non-firing slot.}
+This was the single nastiest bug. The retire stage computed
+\texttt{flush\_from\_1} from \texttt{rob\_retire\_valid[1]} alone,
+without requiring that instruction~1 actually retire. When a
+non-branch was BTB-aliased to ``predicted taken'' (because the
+predictor's index is \texttt{(pc \^{} ghr)} and only 5 GHR bits are
+used), retire would issue a flush even though
+\texttt{retire\_fire[1]} was zero. The real ROB head, often a
+branch still waiting in the RS, was wiped out without ever being
+seen, and fetch was redirected to the NPC of the non-branch. We
+spent two days believing it was an LSQ deadlock before finding it.
+The fix was small (Section~\ref{sec:superscalar}) but the diagnosis
+was hard because the symptom (5M cycle timeout) looked like a
+deadlock, not a correctness bug.
+
+\paragraph{BTB alias on small predictor tables.}
+The BP table only has 32 entries and the index is XORed with 5 bits
+of GHR. In a tight loop, totally unrelated PCs hash to the same
+slot and a non-branch can read out a stale ``taken'' marking. Our
+earlier code did not gate the prediction on the decoded
+\texttt{is\_branch\_inst}, so non-branches in the fetch bundle
+could be predicted taken, triggering a redirect followed by a
+retire-time flush. Adding the simple guard
+\texttt{pred\_taken = is\_branch\_inst \&\& btb\_hit \&\& bht[1]}
+cut total simulated cycles across the 34-program suite from roughly
+7.0\,M down to about 4.7\,M (around $-30\%$). With the RAS added on
+top, the final number reported in Table~\ref{tab:bench} is 4.18\,M.
+
+\paragraph{Store-to-load forwarding handover.}
+A store leaves the SQ as soon as it fires to the D-cache, but the
+write to L1 happens one cycle later. A load issued in that same
+window would have looked at an empty SQ and a not-yet-written L1
+and forwarded a stale value. We added a small one-entry
+\texttt{inflight\_store} tracker in \texttt{LSQ.sv} that the
+forwarding logic also checks. This closed a class of subtle
+mismatches we saw in store-heavy programs.
+
+\paragraph{WFI before the last stores have drained.}
+The original WFI gate condition required \texttt{sq\_empty}, which
+included even speculative stores that would never retire. On any
+program with an unrelated speculative store on a wrong path, the
+WFI never fired and the simulation hung. We changed the condition
+to \texttt{sq\_has\_committed\_stores || dcache\_store\_pending},
+so WFI only waits for stores that the architecture cares about.
+
+\subsection{Limitations of the current design}
+
+\paragraph{Single execute slot.}
+Although the front end and the retire stage are two-wide, EX is
+single-issue. This means the achievable CPI lower bound is around 1
+even when there is no dependency between the two instructions in a
+bundle. We saw exactly this on \texttt{true\_loop}, our cleanest
+tight-loop benchmark, where CPI is 1.19 (Table~\ref{tab:bench}) even
+after all our optimizations: the limit is not the front end or the
+LSQ, it is that the ALU can only run one instruction per cycle. The
+project rule that says ``CDB count cannot exceed issue width'' meant
+we kept EX single-issue on purpose. The right next step is described
+below.
+
+\paragraph{LSQ has only one dispatch port.}
+When both instructions in a bundle are memory ops,
+\texttt{lsq\_collision} forces only one to dispatch. The cost shows
+up most clearly on the memory-heavy benchmarks in
+Table~\ref{tab:bench}: \texttt{alexnet} (CPI 5.79) and
+\texttt{outer\_product} (CPI 2.00) are both store/load-dominated and
+their per-bundle issue rate is bounded by the LSQ port rather than
+the ALU.
+
+\paragraph{Branch predictor only updates one branch per retire cycle.}
+\texttt{stage\_retire.sv} uses an \texttt{else~if} on the BP update
+path, so when both retiring instructions are branches only the
+first one updates the BHT/BTB/GHR. The cost in mispredict rate is
+small on our 34-program suite, but on branchy workloads such as
+\texttt{fib\_rec} (CPI 2.40) and \texttt{matrix\_mult\_rec}
+(CPI 4.34) it is visible.
+
+\paragraph{Shadow GHR/TOS is reset to zero on every flush.}
+\texttt{pipeline.sv} clears the per-ROB-slot snapshot arrays
+\texttt{shadow\_pred\_ghr} and \texttt{shadow\_pred\_tos} on every
+flush. This is overly aggressive: only the entries belonging to the
+flushed slots need to be cleared. The current behavior does not
+break correctness, since dispatch refills the snapshots before any
+new branch retires, but it does mean we re-run a few cycles' worth
+of stale predictions immediately after a misprediction.
+
+\paragraph{Memory tag accounting is process-wide.}
+The 15-tag pool of \texttt{mem.sv} is shared between fetch and the
+D-cache. We track ownership in
+\texttt{mem\_tag\_owner\_valid[]} so the response can be routed
+correctly, but we also serialize the bus: D-cache always wins. In a
+fetch-heavy program where the D-cache is busy, fetch can starve for
+several cycles.
+
+\paragraph{Synthesis binding path in the input group.}
+As reported in Section~\ref{sec:perf}, the critical path at 8.5\,ns
+lies in the combinational logic between primary inputs and the first
+pipeline register (\texttt{input\_grp}). The issue-stage
+oldest-first scan over 8 RS entries and the dcache MSHR pick logic
+(4-deep scan) are likely contributors. Splitting these into
+pipelined stages or moving the scan to a one-hot register would be
+the obvious next optimization, and would require re-running full
+synthesis to confirm the improvement.
+
+\subsection{Things we would do next}
+
+\paragraph{Two-wide execute with two ALUs and two CDBs.}
+This is the biggest single change that would lift the CPI floor
+from~1 toward~$0.5$. We already have two-wide retirement and a
+two-port ROB completion bus, so the missing pieces are: a second
+\texttt{stage\_is} that picks an independent issue candidate; a
+second \texttt{stage\_ex} (a duplicated ALU is enough; we do not
+need a second multiplier); and a second \texttt{complete\_reg}
+feeding the existing port~1 of the CDB.
+
+\paragraph{Two-wide LSQ dispatch.}
+Removing the \texttt{lsq\_collision} ``two memory ops'' gate would
+need two dispatch ports inside \texttt{LSQ.sv}, with simultaneous
+allocation in the LQ and the SQ. This is a contained change and
+mostly affects the priority encoder for \texttt{lq\_free\_idx} /
+\texttt{sq\_free\_idx}.
+
+\paragraph{Real BP update for both retired branches.}
+A second update port on the BP RAM is straightforward (two write
+ports, same-cycle, with a tiebreaker rule for the same index). The
+RAS already supports the dual-issue case in fetch; the same idea
+on the update side would close the loop.
+
+\paragraph{Better recovery for in-flight loads on flush.}
+Right now a flush kills speculative MSHRs that are still waiting on
+memory. Keeping the line in the cache once it returns, even if the
+original LSQ entry is gone, would absorb this cost.
+
+\paragraph{A better store policy.}
+Store hits write the L1 line and drive \texttt{BUS\_STORE} the same
+cycle, which is fast but takes the bus from fetch. A small store
+buffer between the cache and the bus would let the bus arbitration
+prefer fetch when there is no urgent miss to fire.
+
+\paragraph{Push past 8.5\,ns.}
+The synthesis binding path is in the input combinational group.
+Adding one register stage at the fetch input boundary would likely
+move the critical path to the register-to-register group, which
+currently has 280\,ps of margin at 8.5\,ns---enough headroom for
+a further clock-period reduction to roughly 8.2\,ns
+($f_{\max} \approx 122\,\text{MHz}$).
+
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =====================================================================
+
+We designed, implemented, and verified a two-way superscalar,
+out-of-order RISC-V processor in synthesizable SystemVerilog.
+Starting from the in-order P3 pipeline, we replaced every stage with
+a P6-style out-of-order equivalent: a register-renaming map table,
+an 8-entry reservation station with oldest-first issue, a 16-entry
+circular ROB, a split load/store queue with byte-granularity
+forwarding, and a non-blocking 2-way set-associative D-cache backed
+by a victim cache and a 4-entry MSHR. On the prediction side we
+built a dual-issue Gshare predictor with a BTB-alias guard and a
+16-deep return address stack.
+
+All 34 benchmark programs pass the full-pipeline testbench with a
+clean WFI halt and a correct architectural register state. The
+aggregate CPI across the suite is 2.63, with the best-case
+performance of 1.19 on \texttt{true\_loop}, approaching the
+theoretical lower bound of 1.0 imposed by the single-issue execute
+stage. Synthesis against the ASAP7 standard-cell library closes at
+8.5\,ns ($f_{\max} \approx 117.6\,\text{MHz}$), with the binding
+path in the input combinational group. The two largest single
+improvements in simulation were the BTB-alias guard ($-30\%$ total
+cycles) and the retirement phantom-flush fix, which was the enabling
+change that allowed any program to run to completion.
+
+The project reinforced several lessons that are easier to state than
+to internalize before encountering them in a real design: (1) a
+small combinational guard can have a disproportionate effect on
+performance when it prevents speculative misfires deep in the
+pipeline; (2) unit-level testbenches for the RS and LSQ paid back
+their development cost many times over by catching forwarding bugs
+that were nearly invisible in full-pipeline traces; and (3) the
+gap between ``the design looks right in simulation'' and ``the design
+is actually correct for all corner cases'' is bridged almost entirely
+by systematic testing across a diverse program suite.
+
+Future work would focus on adding a second ALU and CDB to lift the
+single-issue bottleneck, widening the LSQ dispatch port, and pushing
+the clock period below 8.5\,ns by pipelining the front-end input
+logic.
+
+\end{document}
