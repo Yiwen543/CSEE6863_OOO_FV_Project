@@ -1,0 +1,10 @@
+# running in fv/results_2026_11_29/sby_frontend_prove/src/
+read_verilog -formal fv_frontend_rtl.v
+read_verilog -formal fv_frontend_top.v
+prep -top fv_frontend_top -flatten
+memory_map
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

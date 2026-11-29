@@ -1,0 +1,10 @@
+# running in fv/results_2026_11_29/sby_stage_fetch_cover/src/
+read_verilog -formal fv_stage_fetch_rtl.v
+read_verilog -formal fv_stage_fetch_top.v
+prep -top fv_stage_fetch_top -flatten
+memory_map
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

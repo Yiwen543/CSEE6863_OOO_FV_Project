@@ -1,0 +1,2 @@
+SBY 17:11:05 [fv/results_2026_11_29/sby_lsq_COVER_P8] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_lsq_COVER_P8'.
+SBY 17:11:05 [fv/results_2026_11_29/sby_lsq_COVER_P8] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_lsq_cov_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_lsq_COVER_P8/src/fv_lsq_cov_rtl.v'.

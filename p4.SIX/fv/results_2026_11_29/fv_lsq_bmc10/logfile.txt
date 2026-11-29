@@ -1,0 +1,2 @@
+SBY 17:19:51 [fv_lsq_bmc10] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_lsq_bmc10'.
+SBY 17:19:51 [fv_lsq_bmc10] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv/results_2026_11_29/fv_lsq_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_lsq_bmc10/src/fv_lsq_rtl.v'.

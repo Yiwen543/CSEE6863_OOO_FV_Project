@@ -1,0 +1,13 @@
+======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 14 -v; write_cex -a engine_0/trace.aiw"
+Warning: The last 4 outputs are interpreted as constraints.
+Running "bmc3". PI/PO/Reg = 14030/2/198. And =  54567. Lev =   209. ObjNums = 33753.
+Params: FramesMax = 14. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.06 sec
+1 + : Var =   19389. Cla =    69090. Conf =      0. Learn =      0.    0 MB   6 MB     0.07 sec
+2 + : Var =   40622. Cla =   146669. Conf =      0. Learn =      0.    0 MB   9 MB     0.07 sec
+3 + : Var =   61858. Cla =   224267. Conf =      0. Learn =      0.    1 MB  14 MB     0.08 sec
+4 + : Var =   83094. Cla =   301865. Conf =   1138. Learn =   1136.    1 MB  17 MB     0.26 sec
+5 + : Var =  104330. Cla =   379463. Conf =   4442. Learn =   4432.    1 MB  29 MB     1.25 sec
+6 + : Var =  125566. Cla =   457061. Conf =  15460. Learn =  10163.    1 MB  39 MB     6.28 sec
+7 + : Var =  146802. Cla =   534659. Conf =  87294. Learn =  20729.    1 MB  51 MB    43.44 sec
+8 + : Var =  168038. Cla =   612257. Conf = 320640. Learn =  39878.    1 MB  76 MB   187.93 sec

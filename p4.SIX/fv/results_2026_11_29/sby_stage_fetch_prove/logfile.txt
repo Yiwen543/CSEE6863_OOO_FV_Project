@@ -1,0 +1,43 @@
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_prove'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_stage_fetch_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_prove/src/fv_stage_fetch_rtl.v'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_stage_fetch_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_prove/src/fv_stage_fetch_top.v'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0: smtbmc z3
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] base: starting process "cd fv/results_2026_11_29/sby_stage_fetch_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] base: finished (returncode=0)
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] prep: starting process "cd fv/results_2026_11_29/sby_stage_fetch_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] prep: finished (returncode=0)
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] smt2: starting process "cd fv/results_2026_11_29/sby_stage_fetch_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] smt2: finished (returncode=0)
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: starting process "cd fv/results_2026_11_29/sby_stage_fetch_prove; yosys-smtbmc -s z3 --presat --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: starting process "cd fv/results_2026_11_29/sby_stage_fetch_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 1..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 2..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 2..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 3..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: ##   0:00:02  Trying induction in step 4..
+SBY 17:07:47 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 3..
+SBY 17:07:47 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 4..
+SBY 17:07:48 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: ##   0:00:03  Temporal induction successful.
+SBY 17:07:48 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: ##   0:00:04  Status: passed
+SBY 17:07:48 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: finished (returncode=0)
+SBY 17:07:48 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:04  Checking assertions in step 4..
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:04  Checking assumptions in step 5..
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:06  Checking assertions in step 5..
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: ##   0:00:07  Status: passed
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: finished (returncode=0)
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:08 (8)
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:20 (20)
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] summary: engine_0 did not produce any traces
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] summary: successful proof by k-induction.
+SBY 17:07:51 [fv/results_2026_11_29/sby_stage_fetch_prove] DONE (PASS, rc=0)

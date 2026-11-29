@@ -1,0 +1,16 @@
+// Bind v_rs_issue to jg_rs_issue_top (real rs.sv + stage_is.sv)
+bind jg_rs_issue_top v_rs_issue i_rs_issue (
+    .clock          (clock),
+    .reset          (reset),
+    .flush          (flush),
+    .issue_en_in    (issue_en_in),
+    .issue_pkt_in   (issue_pkt_in),
+    .rs_full        (rs_full),
+    .complete_valid (complete_valid),
+    .complete_tag   (complete_tag),
+    .complete_value (complete_value),
+    .ex_ready       (ex_ready),
+    .issue_en       (issue_en),
+    .issue_idx      (issue_idx),
+    .is_packet      (is_packet)
+);

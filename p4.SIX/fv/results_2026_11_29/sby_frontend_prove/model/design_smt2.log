@@ -1,0 +1,71 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_frontend_top'. Setting top module to fv_frontend_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fv_frontend_top
+
+2.2. Analyzing design hierarchy..
+Top module:  \fv_frontend_top
+Removed 0 unused modules.
+Module fv_frontend_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== fv_frontend_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1474 wires
+    11829 wire bits
+      285 public wires
+     3062 public wire bits
+       15 ports
+      178 port bits
+     1376 cells
+        5   $add
+      400   $and
+      121   $anyinit
+       52   $anyseq
+        4   $assert
+        4   $assume
+       16   $eq
+        6   $ff
+        2   $ge
+       40   $logic_and
+       16   $logic_not
+       19   $logic_or
+      647   $mux
+        2   $ne
+       32   $not
+        1   $reduce_bool
+        3   $scopeinfo
+        3   $sub
+        3   $xor
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module fv_frontend_top.
+
+End of script. Logfile hash: 2c9ed134b0, time: 0.02s, user: 0.02s, system: 0.00s, MEM: 18.30 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 79% 2x write_smt2 (0 sec), 14% 2x read_rtlil (0 sec), ...

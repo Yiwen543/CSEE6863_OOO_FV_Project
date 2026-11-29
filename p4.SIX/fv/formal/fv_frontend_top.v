@@ -49,12 +49,9 @@ module fv_frontend_top (
         if (!reset) begin
             assert(p5_h2_nonbranch_never_taken);
             assert(p5_ras_call_ret_match);
-`ifdef CHECK_F1
             assert(p_f1_ras_not_corrupted_on_good_retire);
-`endif
-`ifdef CHECK_F2
             assert(p_f2_ghr_restored_on_target_mispred);
-`endif
+
             cover(c_btb_alias_blocked);
             cover(c_ras_call_then_ret);
         end

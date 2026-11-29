@@ -1,0 +1,1816 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `design_aiger.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_dcache_top'. Setting top module to fv_dcache_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+
+2.2. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+Removed 0 unused modules.
+Module fv_dcache_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module dcache.
+Deleting now unused module fv_dcache_wrap.
+Deleting now unused module victim_cache.
+<suppressed ~3 debug messages>
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~146 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1104 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1093 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1088 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+<suppressed ~45 debug messages>
+Removed a total of 16 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~418 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6183:
+      Old ports: A={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y }, B=16'0000000000000000, Y=$flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796
+      New ports: A=$flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$800_Y, B=1'0, Y=$flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0]
+      New connections: $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [15:1] = { $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] $flatten\u_wrap.\dut.$6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6199:
+      Old ports: A={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y }, B=24'000000000000000000000000, Y=$flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786
+      New ports: A=$flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$790_Y, B=1'0, Y=$flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0]
+      New connections: $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [23:1] = { $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6343:
+      Old ports: A={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y }, B=16'0000000000000000, Y=$flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739
+      New ports: A=$flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$743_Y, B=1'0, Y=$flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0]
+      New connections: $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [15:1] = { $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] $flatten\u_wrap.\dut.$5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6356:
+      Old ports: A={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y }, B=24'000000000000000000000000, Y=$flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729
+      New ports: A=$flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$733_Y, B=1'0, Y=$flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0]
+      New connections: $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [23:1] = { $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6497:
+      Old ports: A={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y }, B=16'0000000000000000, Y=$flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698
+      New ports: A=$flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:173$702_Y, B=1'0, Y=$flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0]
+      New connections: $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [15:1] = { $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] $flatten\u_wrap.\dut.$4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6507:
+      Old ports: A={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y }, B=24'000000000000000000000000, Y=$flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688
+      New ports: A=$flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:168$692_Y, B=1'0, Y=$flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0]
+      New connections: $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [23:1] = { $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] $flatten\u_wrap.\dut.$3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6611:
+      Old ports: A=0, B={ \u_wrap.dut.req [74:46] 3'000 }, Y=$flatten\u_wrap.\dut.$2\proc2Dmem_addr[31:0]
+      New ports: A=13'0000000000000, B=\req_addr_lo [15:3], Y=$flatten\u_wrap.\dut.$2\proc2Dmem_addr[31:0] [15:3]
+      New connections: { $flatten\u_wrap.\dut.$2\proc2Dmem_addr[31:0] [31:16] $flatten\u_wrap.\dut.$2\proc2Dmem_addr[31:0] [2:0] } = 19'0000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6617:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\dut.$2\proc2Dmem_command[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\dut.$2\proc2Dmem_command[1:0] [1]
+      New connections: $flatten\u_wrap.\dut.$2\proc2Dmem_command[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$378:
+      Old ports: A={ $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 }, B={ 16'0000000000000000 $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 }, Y=$flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y
+      New ports: A=$flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 [15], B=1'0, Y=$flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16]
+      New connections: { $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [31:17] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [15:0] } = { $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:693$319_Y [16] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$371 }
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6859:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\dut.$1\mshr_drive_cmd[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\dut.$1\mshr_drive_cmd[1:0] [1]
+      New connections: $flatten\u_wrap.\dut.$1\mshr_drive_cmd[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$377:
+      Old ports: A={ $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 }, B={ 24'000000000000000000000000 $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 }, Y=$flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y
+      New ports: A=$flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 [7], B=1'0, Y=$flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8]
+      New connections: { $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [31:9] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [7:0] } = { $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$ternary$fv_dcache_rtl.v:692$318_Y [8] $flatten\u_wrap.$0\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$370 }
+  Optimizing cells in module \fv_dcache_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6626:
+      Old ports: A=$flatten\u_wrap.\dut.$2\proc2Dmem_addr[31:0], B={ 16'0000000000000000 $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:344$613_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:344$608_Y 3'000 }, Y=\u_wrap.dut.proc2Dmem_addr
+      New ports: A=$flatten\u_wrap.\dut.$2\proc2Dmem_addr[31:0] [15:3], B={ $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:344$613_Y $flatten\u_wrap.\dut.$shiftx$fv_dcache_rtl.v:344$608_Y }, Y=\u_wrap.dut.proc2Dmem_addr [15:3]
+      New connections: { \u_wrap.dut.proc2Dmem_addr [31:16] \u_wrap.dut.proc2Dmem_addr [2:0] } = 19'0000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6850:
+      Old ports: A=$flatten\u_wrap.\dut.$1\mshr_drive_cmd[1:0], B=2'10, Y=$flatten\u_wrap.\dut.$2\mshr_drive_cmd[1:0]
+      New ports: A=$flatten\u_wrap.\dut.$1\mshr_drive_cmd[1:0] [1], B=1'1, Y=$flatten\u_wrap.\dut.$2\mshr_drive_cmd[1:0] [1]
+      New connections: $flatten\u_wrap.\dut.$2\mshr_drive_cmd[1:0] [0] = 1'0
+  Optimizing cells in module \fv_dcache_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6841:
+      Old ports: A=$flatten\u_wrap.\dut.$2\mshr_drive_cmd[1:0], B=2'10, Y=$flatten\u_wrap.\dut.$3\mshr_drive_cmd[1:0]
+      New ports: A=$flatten\u_wrap.\dut.$2\mshr_drive_cmd[1:0] [1], B=1'1, Y=$flatten\u_wrap.\dut.$3\mshr_drive_cmd[1:0] [1]
+      New connections: $flatten\u_wrap.\dut.$3\mshr_drive_cmd[1:0] [0] = 1'0
+  Optimizing cells in module \fv_dcache_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\dut.$procmux$6832:
+      Old ports: A=$flatten\u_wrap.\dut.$3\mshr_drive_cmd[1:0], B=2'10, Y=$flatten\u_wrap.\dut.$4\mshr_drive_cmd[1:0]
+      New ports: A=$flatten\u_wrap.\dut.$3\mshr_drive_cmd[1:0] [1], B=1'1, Y=$flatten\u_wrap.\dut.$4\mshr_drive_cmd[1:0] [1]
+      New connections: $flatten\u_wrap.\dut.$4\mshr_drive_cmd[1:0] [0] = 1'0
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 15 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1088 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\dut.$procmux$2532 in front of them:
+        $flatten\u_wrap.\dut.$or$fv_dcache_rtl.v:521$1921
+        $flatten\u_wrap.\dut.$or$fv_dcache_rtl.v:529$2024
+
+6.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 13 unused cells and 66 unused wires.
+<suppressed ~28 debug messages>
+
+6.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~12 debug messages>
+
+6.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1062 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1061 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1060 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1059 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+6.14. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $auto$opt_share.cc:244:merge_operators$8489 in front of them:
+        $flatten\u_wrap.\dut.$and$fv_dcache_rtl.v:521$1918
+        $flatten\u_wrap.\dut.$and$fv_dcache_rtl.v:529$2021
+
+6.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+6.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~1 debug messages>
+
+6.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1058 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.22. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $auto$opt_share.cc:244:merge_operators$8492 in front of them:
+        $flatten\u_wrap.\dut.$or$fv_dcache_rtl.v:520$1903
+        $flatten\u_wrap.\dut.$or$fv_dcache_rtl.v:528$2006
+
+6.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~1 debug messages>
+
+6.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1057 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.30. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $auto$opt_share.cc:244:merge_operators$8495 in front of them:
+        $flatten\u_wrap.\dut.$and$fv_dcache_rtl.v:520$1895
+        $flatten\u_wrap.\dut.$and$fv_dcache_rtl.v:528$1998
+
+6.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~1 debug messages>
+
+6.34. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.35. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.36. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1056 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.38. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $auto$opt_share.cc:244:merge_operators$8498 in front of them:
+        $flatten\u_wrap.\dut.$or$fv_dcache_rtl.v:519$1877
+        $flatten\u_wrap.\dut.$or$fv_dcache_rtl.v:527$1980
+
+6.39. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.40. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~1 debug messages>
+
+6.42. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.43. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.44. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.45. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1055 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.46. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $auto$opt_share.cc:244:merge_operators$8501 in front of them:
+        $flatten\u_wrap.\dut.$shift$fv_dcache_rtl.v:519$1876
+        $flatten\u_wrap.\dut.$shift$fv_dcache_rtl.v:527$1979
+
+6.47. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.48. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.49. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~1 debug messages>
+
+6.50. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.51. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.52. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.53. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1054 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.54. Executing OPT_SHARE pass.
+
+6.55. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.56. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.57. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+
+6.58. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.59. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~412 debug messages>
+
+6.60. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+6.61. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1054 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+6.62. Executing OPT_SHARE pass.
+
+6.63. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.64. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+
+6.65. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+
+6.66. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.70/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.70/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $ff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_not.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=26:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=26:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=26:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=26:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=26:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=26:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=6:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=7:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:9903d84fd6a627650d7c758af1ad039cb0f69e53$paramod$48ed4a20b51d255353be6df6a2f2c936536fd906\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:93deb572b84b799bd38c3276e755b88cba7e6fb4$paramod$9e7a9e3b17841f346318d40b8adf9ebfd0454326\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:b67efedba51a467bdb607ae7aa759ec7ed0c535d$paramod$98636d72494a68d0fb97aa7096914ffee48562df\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:31f4b397809006ada66829b5cd21b64618128f67$paramod$228d4cd0ff6d70ea59553b8d0b4d8c6dd8376826\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:a619402fe2c60c4904192e54509ce62e9a5d9408$paramod$f471ade07051e15c177fb19feccd06ed51de7ab7\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:e53c77af0d1c65791bd9fc2f11850a359b7b1ca8$paramod$c806e3a9eabd7cd8b9e752bd86076999e6f11b89\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:1c8da8ccc9c84df0fde14be8a51143a06d0497d6$paramod$23b1947ed21e47e98ad643b5c23620035935dde2\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:65fd0d83c47b640ff870a2fa76762cd76a7d093c$paramod$caa23da2f82cc968f2f93a4d40595f94ccf1f0d7\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:7351626329bb3133fc8a57137eb3e04ee49e9aa9$paramod$14f91fd2a8c9e1cffa9ed6572774b7249617211d\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:d7bf78c7b8c87cee34ad067e759f2e4b18275de7$paramod$9d09665d98ec4e39d9f9c38ea299b141b00686ff\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:c877cf8c96337e87907aefd4152964ea780eb9af$paramod$bfc9c1ef3d98b115273543d177185a280b9e6a2f\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:79d997c240a201dd2ee6a0cb193f081796663007$paramod$e22b3b882cb68dcb6935843c107c3c43adc93ae7\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:cdd658432acd53454ab3fc1bd6fe7d2f5645db7a$paramod$1393ad7b42be6f519f857e65bc68d7578c723cb0\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:331b2771ab883d3bc20319b4c2a9d96ea8369bc4$paramod$3111a828df4f0e326d16c11d3ee29787a3275967\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:3acfeefa220e5913314de819ad0acd286044f966$paramod$b51599c7ded80d9c5252fce17a5ef078465a61ab\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:4734b017ae59c74c61efa811d9eebb1273e47982$paramod$b034d14d3b238397c0440ef8b97eac1675800014\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:755ef4d60df11e8f6f781c70dea9a3ab5b7b5122$paramod$deddd27697c96d8d77de4dd4ddc7e6726c4dca2c\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:446553370afc6c2aa6cc0b8f657b7f64b237ff7c$paramod$962bb79c2a50a422516483c1c9c06046761917ac\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:3f0a067a66c487c2bfed36ce54e988537d31732d$paramod$25d88516fcea1827b2bb87f5eae106c9dd4facfb\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:9e04f76d2ae15bf7d48af72457024b4ba80762fe$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:916e62099ddbf3564f57144b9fe1b424e4785f10$paramod$3a6a0bfc5a3b5bc292266232d35908b2d5b8e11f\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:5db338c352c564a3a71ee733d5f2819571f291f9$paramod$60c2b63bd3089278059f5cf65b40926487dc2f30\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+  Constant input on bit 32 of port A: 1'1
+  Constant input on bit 33 of port A: 1'1
+  Constant input on bit 34 of port A: 1'1
+  Constant input on bit 35 of port A: 1'1
+  Constant input on bit 36 of port A: 1'1
+  Constant input on bit 37 of port A: 1'1
+  Constant input on bit 38 of port A: 1'1
+  Constant input on bit 39 of port A: 1'1
+  Constant input on bit 40 of port A: 1'1
+  Constant input on bit 41 of port A: 1'1
+  Constant input on bit 42 of port A: 1'1
+  Constant input on bit 43 of port A: 1'1
+  Constant input on bit 44 of port A: 1'1
+  Constant input on bit 45 of port A: 1'1
+  Constant input on bit 46 of port A: 1'1
+  Constant input on bit 47 of port A: 1'1
+  Constant input on bit 48 of port A: 1'1
+  Constant input on bit 49 of port A: 1'1
+  Constant input on bit 50 of port A: 1'1
+  Constant input on bit 51 of port A: 1'1
+  Constant input on bit 52 of port A: 1'1
+  Constant input on bit 53 of port A: 1'1
+  Constant input on bit 54 of port A: 1'1
+  Constant input on bit 55 of port A: 1'1
+  Constant input on bit 56 of port A: 1'1
+  Constant input on bit 57 of port A: 1'1
+  Constant input on bit 58 of port A: 1'1
+  Constant input on bit 59 of port A: 1'1
+  Constant input on bit 60 of port A: 1'1
+  Constant input on bit 61 of port A: 1'1
+  Constant input on bit 62 of port A: 1'1
+  Constant input on bit 63 of port A: 1'1
+Creating constmapped module `$paramod$constmap:28bd30c208181454ee8b58dcea0d1c8f6c1f6b86$paramod$60c2b63bd3089278059f5cf65b40926487dc2f30\_90_shift_shiftx'.
+
+7.129. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:28bd30c208181454ee8b58dcea0d1c8f6c1f6b86$paramod$60c2b63bd3089278059f5cf65b40926487dc2f30\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$11747.
+    dead port 2/2 on $mux $procmux$11753.
+    dead port 2/2 on $mux $procmux$11759.
+    dead port 2/2 on $mux $procmux$11765.
+    dead port 2/2 on $mux $procmux$11771.
+    dead port 2/2 on $mux $procmux$11777.
+    dead port 2/2 on $mux $procmux$11783.
+    dead port 2/2 on $mux $procmux$11789.
+    dead port 2/2 on $mux $procmux$11795.
+    dead port 2/2 on $mux $procmux$11801.
+    dead port 2/2 on $mux $procmux$11807.
+Removed 11 multiplexer ports.
+<suppressed ~8565 debug messages>
+
+7.130. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:28bd30c208181454ee8b58dcea0d1c8f6c1f6b86$paramod$60c2b63bd3089278059f5cf65b40926487dc2f30\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:28bd30c208181454ee8b58dcea0d1c8f6c1f6b86$paramod$60c2b63bd3089278059f5cf65b40926487dc2f30\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:6ce609a17a1d1b4306bb9319a0f5b42ecce11e6c$paramod$1fb91c05be8f12357ceaeb1a7c22aea4a297e0c9\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:25d54f29cc86ec0e8239c60bc4c3a8dea9c6ba08$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:343d5bf964fbde3314566bd95cd7027785ed71af$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx'.
+
+7.141. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:343d5bf964fbde3314566bd95cd7027785ed71af$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12048.
+    dead port 2/2 on $mux $procmux$12054.
+    dead port 2/2 on $mux $procmux$12060.
+    dead port 2/2 on $mux $procmux$12066.
+Removed 4 multiplexer ports.
+<suppressed ~622 debug messages>
+
+7.142. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:343d5bf964fbde3314566bd95cd7027785ed71af$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 10 unused wires.
+Using template $paramod$constmap:343d5bf964fbde3314566bd95cd7027785ed71af$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:1c6f95b9135b7a0c9db15e2bbe7f705488d58b87$paramod$b33116fc9d5c43ae9d150364473d778cbd5fd9d2\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:ab7d1c23ec551a0f80cd9d1003db4808fe7b9ee7$paramod$436ee0f8a256ad698071f9b2ccc79c76377cc18f\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+Creating constmapped module `$paramod$constmap:0f9b75da9f2018f1dc720dbf7008c5f77e917d95$paramod$436ee0f8a256ad698071f9b2ccc79c76377cc18f\_90_shift_shiftx'.
+
+7.153. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:0f9b75da9f2018f1dc720dbf7008c5f77e917d95$paramod$436ee0f8a256ad698071f9b2ccc79c76377cc18f\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12264.
+    dead port 2/2 on $mux $procmux$12270.
+    dead port 2/2 on $mux $procmux$12276.
+    dead port 2/2 on $mux $procmux$12282.
+    dead port 2/2 on $mux $procmux$12288.
+    dead port 2/2 on $mux $procmux$12294.
+    dead port 2/2 on $mux $procmux$12300.
+    dead port 2/2 on $mux $procmux$12306.
+    dead port 2/2 on $mux $procmux$12312.
+    dead port 2/2 on $mux $procmux$12318.
+    dead port 2/2 on $mux $procmux$12324.
+    dead port 2/2 on $mux $procmux$12330.
+    dead port 2/2 on $mux $procmux$12336.
+Removed 13 multiplexer ports.
+<suppressed ~1038 debug messages>
+
+7.154. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:0f9b75da9f2018f1dc720dbf7008c5f77e917d95$paramod$436ee0f8a256ad698071f9b2ccc79c76377cc18f\_90_shift_shiftx.
+<suppressed ~21 debug messages>
+Removed 0 unused cells and 18 unused wires.
+Using template $paramod$constmap:0f9b75da9f2018f1dc720dbf7008c5f77e917d95$paramod$436ee0f8a256ad698071f9b2ccc79c76377cc18f\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:e142b6c044c9eacd6c3b9b128abc0eb201f95768$paramod$fccc3d7add520cf650d20749312fe69eea522b7c\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+  Constant input on bit 32 of port A: 1'1
+  Constant input on bit 33 of port A: 1'1
+  Constant input on bit 34 of port A: 1'1
+  Constant input on bit 35 of port A: 1'1
+  Constant input on bit 36 of port A: 1'1
+  Constant input on bit 37 of port A: 1'1
+  Constant input on bit 38 of port A: 1'1
+  Constant input on bit 39 of port A: 1'1
+  Constant input on bit 40 of port A: 1'1
+  Constant input on bit 41 of port A: 1'1
+  Constant input on bit 42 of port A: 1'1
+  Constant input on bit 43 of port A: 1'1
+  Constant input on bit 44 of port A: 1'1
+  Constant input on bit 45 of port A: 1'1
+  Constant input on bit 46 of port A: 1'1
+  Constant input on bit 47 of port A: 1'1
+  Constant input on bit 48 of port A: 1'1
+  Constant input on bit 49 of port A: 1'1
+  Constant input on bit 50 of port A: 1'1
+  Constant input on bit 51 of port A: 1'1
+  Constant input on bit 52 of port A: 1'1
+  Constant input on bit 53 of port A: 1'1
+  Constant input on bit 54 of port A: 1'1
+  Constant input on bit 55 of port A: 1'1
+  Constant input on bit 56 of port A: 1'1
+  Constant input on bit 57 of port A: 1'1
+  Constant input on bit 58 of port A: 1'1
+  Constant input on bit 59 of port A: 1'1
+  Constant input on bit 60 of port A: 1'1
+  Constant input on bit 61 of port A: 1'1
+  Constant input on bit 62 of port A: 1'1
+  Constant input on bit 63 of port A: 1'1
+Creating constmapped module `$paramod$constmap:51b68ea7015c12d9639d2730fbdbd47bc29d31ba$paramod$fccc3d7add520cf650d20749312fe69eea522b7c\_90_shift_shiftx'.
+
+7.160. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:51b68ea7015c12d9639d2730fbdbd47bc29d31ba$paramod$fccc3d7add520cf650d20749312fe69eea522b7c\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12430.
+    dead port 2/2 on $mux $procmux$12436.
+    dead port 2/2 on $mux $procmux$12442.
+    dead port 2/2 on $mux $procmux$12448.
+    dead port 2/2 on $mux $procmux$12454.
+    dead port 2/2 on $mux $procmux$12460.
+    dead port 2/2 on $mux $procmux$12466.
+    dead port 2/2 on $mux $procmux$12472.
+    dead port 2/2 on $mux $procmux$12478.
+    dead port 2/2 on $mux $procmux$12484.
+    dead port 2/2 on $mux $procmux$12490.
+    dead port 2/2 on $mux $procmux$12496.
+    dead port 2/2 on $mux $procmux$12502.
+Removed 13 multiplexer ports.
+<suppressed ~622 debug messages>
+
+7.161. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:51b68ea7015c12d9639d2730fbdbd47bc29d31ba$paramod$fccc3d7add520cf650d20749312fe69eea522b7c\_90_shift_shiftx.
+<suppressed ~21 debug messages>
+Removed 0 unused cells and 18 unused wires.
+Using template $paramod$constmap:51b68ea7015c12d9639d2730fbdbd47bc29d31ba$paramod$fccc3d7add520cf650d20749312fe69eea522b7c\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:32bb230eaf5b3297c3df6101d0e3e883fc567c8d$paramod$c1a60f437f5dd49fa8e05aecd8d2b34f2a406ae3\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+Creating constmapped module `$paramod$constmap:f965c0d86fad5f8d94d4d9d619b3b1e05b622ee2$paramod$c1a60f437f5dd49fa8e05aecd8d2b34f2a406ae3\_90_shift_shiftx'.
+
+7.167. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:f965c0d86fad5f8d94d4d9d619b3b1e05b622ee2$paramod$c1a60f437f5dd49fa8e05aecd8d2b34f2a406ae3\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12598.
+    dead port 2/2 on $mux $procmux$12604.
+    dead port 2/2 on $mux $procmux$12610.
+    dead port 2/2 on $mux $procmux$12616.
+    dead port 2/2 on $mux $procmux$12622.
+    dead port 2/2 on $mux $procmux$12628.
+    dead port 2/2 on $mux $procmux$12634.
+    dead port 2/2 on $mux $procmux$12640.
+    dead port 2/2 on $mux $procmux$12646.
+    dead port 2/2 on $mux $procmux$12652.
+    dead port 2/2 on $mux $procmux$12658.
+Removed 11 multiplexer ports.
+<suppressed ~570 debug messages>
+
+7.168. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:f965c0d86fad5f8d94d4d9d619b3b1e05b622ee2$paramod$c1a60f437f5dd49fa8e05aecd8d2b34f2a406ae3\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:f965c0d86fad5f8d94d4d9d619b3b1e05b622ee2$paramod$c1a60f437f5dd49fa8e05aecd8d2b34f2a406ae3\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+  Constant input on bit 1 of port A: 1'1
+Creating constmapped module `$paramod$constmap:44278535b578a8ba40f6ec7a77fa9df42c118da9$paramod$1fb91c05be8f12357ceaeb1a7c22aea4a297e0c9\_90_shift_shiftx'.
+
+7.169. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:44278535b578a8ba40f6ec7a77fa9df42c118da9$paramod$1fb91c05be8f12357ceaeb1a7c22aea4a297e0c9\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$11909.
+    dead port 2/2 on $mux $procmux$11915.
+    dead port 2/2 on $mux $procmux$11921.
+    dead port 2/2 on $mux $procmux$11927.
+    dead port 2/2 on $mux $procmux$11933.
+    dead port 2/2 on $mux $procmux$11939.
+    dead port 2/2 on $mux $procmux$11945.
+    dead port 2/2 on $mux $procmux$11951.
+    dead port 2/2 on $mux $procmux$11957.
+    dead port 2/2 on $mux $procmux$11963.
+    dead port 2/2 on $mux $procmux$11969.
+Removed 11 multiplexer ports.
+<suppressed ~181 debug messages>
+
+7.170. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:44278535b578a8ba40f6ec7a77fa9df42c118da9$paramod$1fb91c05be8f12357ceaeb1a7c22aea4a297e0c9\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:44278535b578a8ba40f6ec7a77fa9df42c118da9$paramod$1fb91c05be8f12357ceaeb1a7c22aea4a297e0c9\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:f4a3f2fb345eda3c5b656818fc13557cbc67a4f9$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx'.
+
+7.171. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:f4a3f2fb345eda3c5b656818fc13557cbc67a4f9$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$11427.
+    dead port 2/2 on $mux $procmux$11433.
+    dead port 2/2 on $mux $procmux$11439.
+    dead port 2/2 on $mux $procmux$11445.
+    dead port 2/2 on $mux $procmux$11451.
+    dead port 2/2 on $mux $procmux$11457.
+    dead port 2/2 on $mux $procmux$11463.
+    dead port 2/2 on $mux $procmux$11469.
+    dead port 2/2 on $mux $procmux$11475.
+    dead port 2/2 on $mux $procmux$11481.
+    dead port 2/2 on $mux $procmux$11487.
+Removed 11 multiplexer ports.
+<suppressed ~184 debug messages>
+
+7.172. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:f4a3f2fb345eda3c5b656818fc13557cbc67a4f9$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:f4a3f2fb345eda3c5b656818fc13557cbc67a4f9$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:a5b83795a786545c634dcc256d1122e3d2120086$paramod$99b21057adc7f89b0d27983a4f76a8b8b5d17557\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+  Constant input on bit 32 of port A: 1'1
+  Constant input on bit 33 of port A: 1'1
+  Constant input on bit 34 of port A: 1'1
+  Constant input on bit 35 of port A: 1'1
+  Constant input on bit 36 of port A: 1'1
+  Constant input on bit 37 of port A: 1'1
+  Constant input on bit 38 of port A: 1'1
+  Constant input on bit 39 of port A: 1'1
+  Constant input on bit 40 of port A: 1'1
+  Constant input on bit 41 of port A: 1'1
+  Constant input on bit 42 of port A: 1'1
+  Constant input on bit 43 of port A: 1'1
+  Constant input on bit 44 of port A: 1'1
+  Constant input on bit 45 of port A: 1'1
+  Constant input on bit 46 of port A: 1'1
+  Constant input on bit 47 of port A: 1'1
+  Constant input on bit 48 of port A: 1'1
+  Constant input on bit 49 of port A: 1'1
+  Constant input on bit 50 of port A: 1'1
+  Constant input on bit 51 of port A: 1'1
+  Constant input on bit 52 of port A: 1'1
+  Constant input on bit 53 of port A: 1'1
+  Constant input on bit 54 of port A: 1'1
+  Constant input on bit 55 of port A: 1'1
+  Constant input on bit 56 of port A: 1'1
+  Constant input on bit 57 of port A: 1'1
+  Constant input on bit 58 of port A: 1'1
+  Constant input on bit 59 of port A: 1'1
+  Constant input on bit 60 of port A: 1'1
+  Constant input on bit 61 of port A: 1'1
+  Constant input on bit 62 of port A: 1'1
+  Constant input on bit 63 of port A: 1'1
+  Constant input on bit 64 of port A: 1'1
+  Constant input on bit 65 of port A: 1'1
+  Constant input on bit 66 of port A: 1'1
+  Constant input on bit 67 of port A: 1'1
+  Constant input on bit 68 of port A: 1'1
+  Constant input on bit 69 of port A: 1'1
+  Constant input on bit 70 of port A: 1'1
+  Constant input on bit 71 of port A: 1'1
+  Constant input on bit 72 of port A: 1'1
+  Constant input on bit 73 of port A: 1'1
+  Constant input on bit 74 of port A: 1'1
+  Constant input on bit 75 of port A: 1'1
+  Constant input on bit 76 of port A: 1'1
+  Constant input on bit 77 of port A: 1'1
+Creating constmapped module `$paramod$constmap:06179a303360b363cea78eb7000485ea99b73c71$paramod$99b21057adc7f89b0d27983a4f76a8b8b5d17557\_90_shift_shiftx'.
+
+7.178. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:06179a303360b363cea78eb7000485ea99b73c71$paramod$99b21057adc7f89b0d27983a4f76a8b8b5d17557\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12764.
+    dead port 2/2 on $mux $procmux$12770.
+    dead port 2/2 on $mux $procmux$12776.
+    dead port 2/2 on $mux $procmux$12782.
+    dead port 2/2 on $mux $procmux$12788.
+    dead port 2/2 on $mux $procmux$12794.
+    dead port 2/2 on $mux $procmux$12800.
+    dead port 2/2 on $mux $procmux$12806.
+    dead port 2/2 on $mux $procmux$12812.
+    dead port 2/2 on $mux $procmux$12818.
+    dead port 2/2 on $mux $procmux$12824.
+Removed 11 multiplexer ports.
+<suppressed ~584 debug messages>
+
+7.179. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:06179a303360b363cea78eb7000485ea99b73c71$paramod$99b21057adc7f89b0d27983a4f76a8b8b5d17557\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:06179a303360b363cea78eb7000485ea99b73c71$paramod$99b21057adc7f89b0d27983a4f76a8b8b5d17557\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:523a8f698a9d70feec6aa133425aa409487b834c$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx'.
+
+7.180. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:523a8f698a9d70feec6aa133425aa409487b834c$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$11427.
+    dead port 2/2 on $mux $procmux$11433.
+    dead port 2/2 on $mux $procmux$11439.
+    dead port 2/2 on $mux $procmux$11445.
+    dead port 2/2 on $mux $procmux$11451.
+    dead port 2/2 on $mux $procmux$11457.
+    dead port 2/2 on $mux $procmux$11463.
+    dead port 2/2 on $mux $procmux$11469.
+    dead port 2/2 on $mux $procmux$11475.
+    dead port 2/2 on $mux $procmux$11481.
+    dead port 2/2 on $mux $procmux$11487.
+Removed 11 multiplexer ports.
+<suppressed ~181 debug messages>
+
+7.181. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:523a8f698a9d70feec6aa133425aa409487b834c$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:523a8f698a9d70feec6aa133425aa409487b834c$paramod$fd207cb360819a57afc73981ec37428f8f18fa4d\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:1975458e897f8fecf8a6992da8a085e17ff316a0$paramod$675c9625f49c93cfaaf08ad9e2e664410b0d5798\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+Creating constmapped module `$paramod$constmap:85b1ee74c45ecd4afad40a29d01c8d5389defcc9$paramod$675c9625f49c93cfaaf08ad9e2e664410b0d5798\_90_shift_shiftx'.
+
+7.187. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:85b1ee74c45ecd4afad40a29d01c8d5389defcc9$paramod$675c9625f49c93cfaaf08ad9e2e664410b0d5798\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12928.
+    dead port 2/2 on $mux $procmux$12934.
+    dead port 2/2 on $mux $procmux$12940.
+    dead port 2/2 on $mux $procmux$12946.
+    dead port 2/2 on $mux $procmux$12952.
+    dead port 2/2 on $mux $procmux$12958.
+    dead port 2/2 on $mux $procmux$12964.
+    dead port 2/2 on $mux $procmux$12970.
+    dead port 2/2 on $mux $procmux$12976.
+    dead port 2/2 on $mux $procmux$12982.
+    dead port 2/2 on $mux $procmux$12988.
+Removed 11 multiplexer ports.
+<suppressed ~571 debug messages>
+
+7.188. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:85b1ee74c45ecd4afad40a29d01c8d5389defcc9$paramod$675c9625f49c93cfaaf08ad9e2e664410b0d5798\_90_shift_shiftx.
+<suppressed ~23 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:85b1ee74c45ecd4afad40a29d01c8d5389defcc9$paramod$675c9625f49c93cfaaf08ad9e2e664410b0d5798\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:63ba368b7672712efd2c95e95a01c6cce556575e$paramod$9ad7aba3e97fa112787c8bd5948108cb18a87837\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+Creating constmapped module `$paramod$constmap:746316dc45e7b88f742d8bdaaba8014ba3248585$paramod$9ad7aba3e97fa112787c8bd5948108cb18a87837\_90_shift_shiftx'.
+
+7.194. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:746316dc45e7b88f742d8bdaaba8014ba3248585$paramod$9ad7aba3e97fa112787c8bd5948108cb18a87837\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$13094.
+    dead port 2/2 on $mux $procmux$13100.
+    dead port 2/2 on $mux $procmux$13106.
+    dead port 2/2 on $mux $procmux$13112.
+    dead port 2/2 on $mux $procmux$13118.
+    dead port 2/2 on $mux $procmux$13124.
+    dead port 2/2 on $mux $procmux$13130.
+Removed 7 multiplexer ports.
+<suppressed ~480 debug messages>
+
+7.195. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:746316dc45e7b88f742d8bdaaba8014ba3248585$paramod$9ad7aba3e97fa112787c8bd5948108cb18a87837\_90_shift_shiftx.
+<suppressed ~27 debug messages>
+Removed 0 unused cells and 12 unused wires.
+Using template $paramod$constmap:746316dc45e7b88f742d8bdaaba8014ba3248585$paramod$9ad7aba3e97fa112787c8bd5948108cb18a87837\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:01fe59b87c034a9c7f1539d7e7ba2502d529534c$paramod$08bf5f0725d292174acacf8edfe87d18d48f6e70\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+Creating constmapped module `$paramod$constmap:9b5ca123f212bb0a40063915a4073e18135b7719$paramod$08bf5f0725d292174acacf8edfe87d18d48f6e70\_90_shift_shiftx'.
+
+7.201. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:9b5ca123f212bb0a40063915a4073e18135b7719$paramod$08bf5f0725d292174acacf8edfe87d18d48f6e70\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$13248.
+    dead port 2/2 on $mux $procmux$13254.
+    dead port 2/2 on $mux $procmux$13260.
+    dead port 2/2 on $mux $procmux$13266.
+    dead port 2/2 on $mux $procmux$13272.
+    dead port 2/2 on $mux $procmux$13278.
+    dead port 2/2 on $mux $procmux$13284.
+Removed 7 multiplexer ports.
+<suppressed ~460 debug messages>
+
+7.202. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:9b5ca123f212bb0a40063915a4073e18135b7719$paramod$08bf5f0725d292174acacf8edfe87d18d48f6e70\_90_shift_shiftx.
+<suppressed ~27 debug messages>
+Removed 0 unused cells and 12 unused wires.
+Using template $paramod$constmap:9b5ca123f212bb0a40063915a4073e18135b7719$paramod$08bf5f0725d292174acacf8edfe87d18d48f6e70\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:656a22200df5fab3b4703ef18f7274dc5c301761$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+Creating constmapped module `$paramod$constmap:5e7469752f59dbc8bef3c04feacb4249f7e16ad2$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx'.
+
+7.208. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:5e7469752f59dbc8bef3c04feacb4249f7e16ad2$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$13402.
+    dead port 2/2 on $mux $procmux$13408.
+    dead port 2/2 on $mux $procmux$13414.
+    dead port 2/2 on $mux $procmux$13420.
+    dead port 2/2 on $mux $procmux$13426.
+    dead port 2/2 on $mux $procmux$13432.
+    dead port 2/2 on $mux $procmux$13438.
+Removed 7 multiplexer ports.
+<suppressed ~460 debug messages>
+
+7.209. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:5e7469752f59dbc8bef3c04feacb4249f7e16ad2$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx.
+<suppressed ~27 debug messages>
+Removed 0 unused cells and 12 unused wires.
+Using template $paramod$constmap:5e7469752f59dbc8bef3c04feacb4249f7e16ad2$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=11:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=11:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=11:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=9:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=9:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=9:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $reduce_bool.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=13:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=13:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=13:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=31:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=31:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=26:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=26:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=26:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=26:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=26:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=26:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=15:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=15:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=15:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=2:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=2:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:5df3b0801c0556ad3ad8a5fca655acdb569330e7$paramod$43c18cb0da7478880265df67385b17783a1348c2\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:23673720448b6ac1c9277e2827f773c2cec51070$paramod$43c18cb0da7478880265df67385b17783a1348c2\_90_shift_shiftx'.
+
+7.273. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:23673720448b6ac1c9277e2827f773c2cec51070$paramod$43c18cb0da7478880265df67385b17783a1348c2\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$180086.
+    dead port 2/2 on $mux $procmux$180092.
+    dead port 2/2 on $mux $procmux$180098.
+    dead port 2/2 on $mux $procmux$180104.
+    dead port 2/2 on $mux $procmux$180110.
+    dead port 2/2 on $mux $procmux$180116.
+    dead port 2/2 on $mux $procmux$180122.
+    dead port 2/2 on $mux $procmux$180128.
+    dead port 2/2 on $mux $procmux$180134.
+    dead port 2/2 on $mux $procmux$180140.
+Removed 10 multiplexer ports.
+<suppressed ~1428 debug messages>
+
+7.274. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:23673720448b6ac1c9277e2827f773c2cec51070$paramod$43c18cb0da7478880265df67385b17783a1348c2\_90_shift_shiftx.
+<suppressed ~36 debug messages>
+Removed 43 unused cells and 71 unused wires.
+Using template $paramod$constmap:23673720448b6ac1c9277e2827f773c2cec51070$paramod$43c18cb0da7478880265df67385b17783a1348c2\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:bb40881ec24ba6779c2704e7b80fecb0971fc0a7$paramod$70fb5ae90b2076a32e3941ec1e2b2f40189507a2\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:27abfd5ac5af6cfbe2758754f5d44527bafa62d1$paramod$70fb5ae90b2076a32e3941ec1e2b2f40189507a2\_90_shift_shiftx'.
+
+7.280. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:27abfd5ac5af6cfbe2758754f5d44527bafa62d1$paramod$70fb5ae90b2076a32e3941ec1e2b2f40189507a2\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$180246.
+    dead port 2/2 on $mux $procmux$180252.
+    dead port 2/2 on $mux $procmux$180258.
+    dead port 2/2 on $mux $procmux$180264.
+    dead port 2/2 on $mux $procmux$180270.
+    dead port 2/2 on $mux $procmux$180276.
+    dead port 2/2 on $mux $procmux$180282.
+    dead port 2/2 on $mux $procmux$180288.
+    dead port 2/2 on $mux $procmux$180294.
+    dead port 2/2 on $mux $procmux$180300.
+Removed 10 multiplexer ports.
+<suppressed ~613 debug messages>
+
+7.281. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:27abfd5ac5af6cfbe2758754f5d44527bafa62d1$paramod$70fb5ae90b2076a32e3941ec1e2b2f40189507a2\_90_shift_shiftx.
+<suppressed ~24 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:27abfd5ac5af6cfbe2758754f5d44527bafa62d1$paramod$70fb5ae90b2076a32e3941ec1e2b2f40189507a2\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:f17d6e11ccac2b3a14848b6779a7b3626df002e3$paramod$540b52ec04ad56931370beb3d28b1ec6ebb06d63\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:fbbd24dd56b85561aea165bdaf72eee74d5c0f6d$paramod$540b52ec04ad56931370beb3d28b1ec6ebb06d63\_90_shift_shiftx'.
+
+7.287. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:fbbd24dd56b85561aea165bdaf72eee74d5c0f6d$paramod$540b52ec04ad56931370beb3d28b1ec6ebb06d63\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$180406.
+    dead port 2/2 on $mux $procmux$180412.
+    dead port 2/2 on $mux $procmux$180418.
+    dead port 2/2 on $mux $procmux$180424.
+    dead port 2/2 on $mux $procmux$180430.
+    dead port 2/2 on $mux $procmux$180436.
+    dead port 2/2 on $mux $procmux$180442.
+    dead port 2/2 on $mux $procmux$180448.
+    dead port 2/2 on $mux $procmux$180454.
+    dead port 2/2 on $mux $procmux$180460.
+Removed 10 multiplexer ports.
+<suppressed ~562 debug messages>
+
+7.288. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:fbbd24dd56b85561aea165bdaf72eee74d5c0f6d$paramod$540b52ec04ad56931370beb3d28b1ec6ebb06d63\_90_shift_shiftx.
+<suppressed ~24 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:fbbd24dd56b85561aea165bdaf72eee74d5c0f6d$paramod$540b52ec04ad56931370beb3d28b1ec6ebb06d63\_90_shift_shiftx for cells of type $shift.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=6:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=1:A_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=1:A_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=1:A_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:b6d5011a111b4ca40e652509ef75e544f6e863e2$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx'.
+
+7.300. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$184422.
+    dead port 2/2 on $mux $procmux$184428.
+    dead port 2/2 on $mux $procmux$184434.
+Removed 3 multiplexer ports.
+<suppressed ~605 debug messages>
+
+7.301. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx.
+<suppressed ~35 debug messages>
+Removed 55 unused cells and 69 unused wires.
+Using template $paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:e6394c311d639a4dc59cf41b14fb5bf5d3019a48$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx'.
+
+7.302. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:e6394c311d639a4dc59cf41b14fb5bf5d3019a48$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$184422.
+    dead port 2/2 on $mux $procmux$184428.
+    dead port 2/2 on $mux $procmux$184434.
+Removed 3 multiplexer ports.
+<suppressed ~75 debug messages>
+
+7.303. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:e6394c311d639a4dc59cf41b14fb5bf5d3019a48$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx.
+<suppressed ~30 debug messages>
+Removed 0 unused cells and 9 unused wires.
+Using template $paramod$constmap:e6394c311d639a4dc59cf41b14fb5bf5d3019a48$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx'.
+
+7.304. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12048.
+    dead port 2/2 on $mux $procmux$12054.
+    dead port 2/2 on $mux $procmux$12060.
+    dead port 2/2 on $mux $procmux$12066.
+Removed 4 multiplexer ports.
+<suppressed ~61 debug messages>
+
+7.305. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx.
+<suppressed ~7 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:f43ca2c8c88ffd1ee7d4e0f542f7c01695253634$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:0d6b0938b973268f7d0290a8c8636fb1e152db1f$paramod$5c5c1b453e50d441c8c4ff60424b91cff46369b0\_90_shift_shiftx for cells of type $shiftx.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$80fd49bc875a8a1ceaa5f1b164eef265e92f0909\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$86918417b1d705351097c6e77e8f74c668cf6343\_90_alu for cells of type $alu.
+Using template $paramod$91f82ead1edc61e0a1452110f15ef747116b421b\_90_alu for cells of type $alu.
+Using template $paramod$d90c3448203144d55644b597072d6cf1b3e54430\_90_alu for cells of type $alu.
+Using template $paramod$fdd20cfde6eff5e426e814d02912ca76c51febc9\_90_alu for cells of type $alu.
+Using template $paramod$f7ea50b000f0aba7643ecb822eefa50fb6946a0a\_90_alu for cells of type $alu.
+Using template $paramod$92a1f7a016bf58d33db5a47145e66dde1cbc3210\_90_alu for cells of type $alu.
+Using template $paramod$99587ee084ca1d98447afdf42785390b4a3bd9c2\_90_alu for cells of type $alu.
+Using template $paramod$861f5302217787cd55fd1a501bc728125f176580\_90_alu for cells of type $alu.
+Using template $paramod$12c97ca52be11ba8445ab52ca93bb7dd02daf758\_90_alu for cells of type $alu.
+Using template $paramod$ae0147484b1ff1c0caf19799670ecd3c54c1601d\_90_alu for cells of type $alu.
+Using template $paramod$9f53511a6616d1b893f9d4267848c15e4d483779\_90_alu for cells of type $alu.
+Using template $paramod$7a879e600cfb66edc319701e3d60cd93f323b9dc\_90_alu for cells of type $alu.
+Using template $paramod$23edaf81cda39cbb13a3734dfe898b3135f41d99\_90_alu for cells of type $alu.
+Using template $paramod$3636e5d13d08d3cf711b7983cc61849c8abc3f53\_90_alu for cells of type $alu.
+Using template $paramod$41785aeed07dac22c99a9ba679572a239dac343c\_90_alu for cells of type $alu.
+Using template $paramod$6177de982a145c5b9397c76cce0d57e0a983739a\_90_alu for cells of type $alu.
+Using template $paramod$ebad950e29e80ea39f17058982bfff1574ad9b8e\_90_alu for cells of type $alu.
+Using template $paramod$0f4e08e174f8bb7697ee1381d982c1a300732026\_90_alu for cells of type $alu.
+Using template $paramod$de6544d606d7dbb04232734fb63dd46bf9b777ca\_90_alu for cells of type $alu.
+Using template $paramod$804058452466415800f4a511575df5af3ee6df65\_90_alu for cells of type $alu.
+Using template $paramod$ac45afa5bcd8e16ca475cce13f9d19bb109f1516\_90_alu for cells of type $alu.
+Using template $paramod$99501223b6f7e5af250351eeb57edb5403a5ad0b\_90_alu for cells of type $alu.
+Using template $paramod$3ace65afedd5f6a6849996376b6c02262a5f23eb\_90_alu for cells of type $alu.
+Using template $paramod$31b3272de9494c923ffcf0520c4f324d36c33cf5\_90_alu for cells of type $alu.
+Using template $paramod$a8151eed7df109f18d5adf1169b40bb7b9e884a8\_90_alu for cells of type $alu.
+Using template $paramod$91e48372c4727ea71d55ab176117dd734d7fabbc\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { 27'000000000000000000000000000 $auto$opt_expr.cc:206:group_cell_inputs$8464 $flatten\u_wrap.\dut.$add$fv_dcache_rtl.v:390$824_Y [0] } * 6'100101 (32x6 bits, unsigned)
+  add 8'10100011 * \u_wrap.dut.mshr_drive_idx (8x2 bits, unsigned)
+  add 8'10100011 * \u_wrap.dut.mshr_free_idx (8x2 bits, unsigned)
+  add { 27'000000000000000000000000000 \req_addr_lo [6:3] \u_wrap.dut.victim_way } * 6'100101 (32x6 bits, unsigned)
+  add 8'10100011 * \u_wrap.dut.mshr_resp_idx (8x2 bits, unsigned)
+  add { 2'00 \req_addr_lo [6:3] \u_wrap.dut.req_hit_idx } * 6'100101 (7x6 bits, unsigned)
+  add { 27'000000000000000000000000000 \req_addr_lo [6:3] 1'1 } * 6'100101 (32x6 bits, unsigned)
+  add { 27'000000000000000000000000000 \req_addr_lo [6:3] } * 6'100101 (31x6 bits, unsigned)
+Using template $paramod$fccaddc94a453f2efefc738dfbe79d456579c31f\_90_alu for cells of type $alu.
+Using template $paramod$1bb7aebaa32f16dab78ad6c76561e8e43e165fdb\_90_alu for cells of type $alu.
+Using template $paramod$b7d8bc51a9f2c27358a2ecf6b8f69c0b21118b89\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+  add 6'100111 * \u_wrap.dut.vc.lookup_idx (6x2 bits, unsigned)
+  add 6'100111 * \u_wrap.dut.vc.remove_idx (6x2 bits, unsigned)
+  add 6'100111 * \u_wrap.dut.vc.wr_ptr (6x2 bits, unsigned)
+Using template $paramod$332fab4e157f868977379756d21fa99887c3c6c4\_90_alu for cells of type $alu.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_90_alu for cells of type $alu.
+  sub $flatten\u_wrap.$auto$rtlil.cc:3307:Sub$131 [3:0] (4 bits, signed)
+  sub $flatten\u_wrap.$auto$rtlil.cc:3307:Sub$124 [3:0] (4 bits, signed)
+Using template $paramod$1a9b2adc0e90ccf2d22dba8d72430d10741e65ed\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011110 for cells of type $fa.
+Using template $paramod$403d07c18de10cda2ac652a859c56aea81aaf9b5\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011111 for cells of type $fa.
+Using template $paramod$ebf89ea36a793f0f77858f212141d47c833068ad\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~27229 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_dcache_top.
+<suppressed ~5398187 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 1411897 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1405044 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1401930 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1399528 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1397536 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1395550 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1393745 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1392422 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1391405 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1390421 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1389065 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1386729 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1383251 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1376857 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1364436 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360859 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360834 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360809 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360784 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360759 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360741 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360723 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360715 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360706 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360695 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360684 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360677 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360670 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360663 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360657 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360651 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360645 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360639 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360633 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 1360631 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+<suppressed ~153798 debug messages>
+Removed a total of 51266 cells.
+
+8.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 879103 unused cells and 26883 unused wires.
+<suppressed ~879104 debug messages>
+
+8.5. Finished fast OPT passes.
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_wrap.tag_data in module \fv_dcache_top:
+  created 4 $dff cells and 0 static cells of width 64.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 20 write mux blocks.
+
+10. Executing FORMALFF pass.
+
+11. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865956 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865954 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865952 ($eq).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[4][3][0]$5865950 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[4][3][0]$5865948 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865946 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865944 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[4][2][0]$5865942 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[4][2][0]$5865940 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865938 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[4][1][0]$5865936 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[4][1][0]$5865934 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865932 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865930 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[4][0][0]$5865928 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[4][0][0]$5865926 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865924 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865922 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[3][4][0]$5865920 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[3][4][0]$5865918 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865916 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[3][3][0]$5865914 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[3][3][0]$5865912 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865910 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[3][2][0]$5865908 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[3][2][0]$5865906 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865904 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[3][1][0]$5865902 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[3][1][0]$5865900 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865898 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[3][0][0]$5865896 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[3][0][0]$5865894 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865892 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[2][4][0]$5865890 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[2][4][0]$5865888 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865886 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865884 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865882 ($eq).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865880 ($eq).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[2][3][0]$5865878 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[2][3][0]$5865876 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865874 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865872 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[2][2][0]$5865870 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[2][2][0]$5865868 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865866 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[2][1][0]$5865864 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[2][1][0]$5865862 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865860 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865858 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[2][0][0]$5865856 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[2][0][0]$5865854 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865852 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865850 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[1][4][0]$5865848 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[1][4][0]$5865846 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865844 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865842 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865840 ($eq).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865838 ($eq).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865836 ($eq).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[1][3][0]$5865834 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[1][3][0]$5865832 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865830 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865828 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[1][2][0]$5865826 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[1][2][0]$5865824 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865822 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[1][1][0]$5865820 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[1][1][0]$5865818 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865816 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865814 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865812 ($eq).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865810 ($eq).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[1][0][0]$5865808 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[1][0][0]$5865806 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865804 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:97:addr_decode$5865802 ($and).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865800 ($eq).
+Mapping fv_dcache_top.$auto$memory_map.cc:92:addr_decode$5865798 ($eq).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$rdmux[0][1][1]$5865795 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$rdmux[0][1][0]$5865792 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$rdmux[0][0][0]$5865789 ($mux).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wren[4][4][0]$5865958 ($and).
+Mapping fv_dcache_top.$memory\u_wrap.tag_data$wrmux[4][4][0]$5865960 ($mux).
+
+12. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+13. Executing AIGMAP pass (map logic to AIG).
+Module fv_dcache_top: replaced 415933 cells with 2788516 new cells, skipped 67142 cells.
+  replaced 3 cell types:
+  373236 $_MUX_
+   41005 $_OR_
+    1692 $_XOR_
+  not replaced 8 cell types:
+   42158 $_AND_
+       5 $_FF_
+   24887 $_NOT_
+      28 $anyinit
+      54 $anyseq
+       3 $assert
+       4 $assume
+       3 $scopeinfo
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 54711 unused wires.
+<suppressed ~1 debug messages>
+
+15. Printing statistics.
+
+=== fv_dcache_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+  2739983 wires
+  3034178 wire bits
+      219 public wires
+    10876 public wire bits
+       17 ports
+      152 port bits
+  2855658 cells
+  1207947   $_AND_
+        5   $_FF_
+  1647614   $_NOT_
+       28   $anyinit
+       54   $anyseq
+        3   $assert
+        4   $assume
+        3   $scopeinfo
+
+16. Executing AIGER backend.
+Warning: Treating undriven bit fv_dcache_top.\reset like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\clock like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [4] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [5] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [6] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [7] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [8] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [9] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [10] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [11] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\sym_line_key [12] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_valid like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [4] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [5] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [6] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [7] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [8] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [9] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [10] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [11] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [12] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [13] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [14] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [15] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [16] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [17] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [18] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [19] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [20] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [21] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [22] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [23] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [24] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [25] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [26] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [27] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [28] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [29] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [30] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_store_data [31] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_rd_unsigned like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_mem_size [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_mem_size [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_cmd [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_cmd [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [4] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [5] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [6] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [7] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [8] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [9] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [10] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [11] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [12] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [13] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [14] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [15] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_return_en like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [4] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [5] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [6] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [7] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [8] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [9] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [10] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [11] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [12] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [13] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [14] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [15] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [16] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [17] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [18] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [19] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [20] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [21] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [22] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [23] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [24] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [25] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [26] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [27] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [28] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [29] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [30] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [31] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [32] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [33] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [34] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [35] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [36] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [37] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [38] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [39] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [40] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [41] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [42] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [43] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [44] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [45] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [46] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [47] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [48] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [49] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [50] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [51] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [52] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [53] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [54] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [55] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [56] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [57] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [58] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [59] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [60] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [61] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [62] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_other_data [63] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [0] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [1] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [2] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [3] like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\mem_accept_req like $anyseq.
+Warning: Treating undriven bit fv_dcache_top.\flush like $anyseq.
+Warning: Treating a total of 152 undriven bits in fv_dcache_top like $anyseq.
+ERROR: Design contains 'x' or 'z' bits. Use 'setundef' to replace those constants.

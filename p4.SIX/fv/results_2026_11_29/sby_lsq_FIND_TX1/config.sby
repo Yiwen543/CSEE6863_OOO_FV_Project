@@ -1,0 +1,25 @@
+[options]
+mode bmc
+depth 10
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -formal fv_lsq_rtl.v
+read_verilog -formal -DFIND_TX1 fv_lsq_witness_top.v
+hierarchy -check -top fv_lsq_witness_top
+proc_clean
+proc_rmdead
+proc_prune
+proc_init
+proc_arst
+proc_rom
+proc_mux
+proc_dff
+proc_clean
+prep -top fv_lsq_witness_top -flatten
+
+[files]
+fv/results_2026_11_29/fv_lsq_rtl.v
+fv/formal/fv_lsq_witness_top.v

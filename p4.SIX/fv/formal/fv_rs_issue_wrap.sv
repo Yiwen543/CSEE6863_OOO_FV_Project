@@ -33,6 +33,7 @@ module fv_rs_issue_wrap (
     output logic        p6_bounded_issue_8,     // watched ready inst must issue within 8 ex_ready cycles
     output logic        p_no_double_issue_same_tag,
     output logic        c_watched_issued,
+    output logic        c_waited_then_issued,
     output logic        c_starved_8_cycles
 );
     logic        issue_en_in [1:0];
@@ -143,6 +144,7 @@ module fv_rs_issue_wrap (
     assign p6_bounded_issue_8        = !past_valid || !(watch_active && (wait_ex_ready_cnt >= 5'd8));
     assign p_no_double_issue_same_tag = !past_valid || !(watch_already_issued && issue_en && (is_packet.dest_tag == 4'hF));
     assign c_watched_issued          = past_valid && watch_granted;
+    assign c_waited_then_issued      = past_valid && watch_granted && (wait_ex_ready_cnt >= 5'd3);
     assign c_starved_8_cycles        = past_valid && watch_active && (wait_ex_ready_cnt >= 5'd8);
 
 endmodule

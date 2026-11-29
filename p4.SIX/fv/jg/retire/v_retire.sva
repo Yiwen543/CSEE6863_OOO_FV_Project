@@ -1,0 +1,191 @@
+`include "verilog/sys_defs.svh"
+
+module v_retire (
+    input  logic        clock,
+    input  logic        reset,
+    input  logic        flush,
+
+    input  logic        rob_retire_valid [1:0],
+    input  logic        rob_retire_has_dest [1:0],
+    input  logic [4:0]  rob_retire_dest_reg [1:0],
+    input  logic [31:0] rob_retire_value [1:0],
+    input  logic [31:0] rob_retire_npc [1:0],
+    input  logic        rob_retire_halt [1:0],
+    input  logic        rob_retire_illegal [1:0],
+    input  logic        rob_retire_is_store [1:0],
+    input  logic [$clog2(`ROB_SZ)-1:0] rob_retire_dest_tag [1:0],
+    input  logic [31:0] rob_retire_branch_target [1:0],
+    input  logic        rob_retire_is_branch [1:0],
+    input  logic        rob_retire_branch_taken [1:0],
+    input  logic        rob_retire_pred_taken [1:0],
+    input  logic [31:0] rob_retire_pred_target [1:0],
+
+    input  logic        rob_retire_en [1:0],
+    input  logic        wb_regfile_en [1:0],
+    input  logic [4:0]  wb_regfile_idx [1:0],
+    input  logic [31:0] wb_regfile_data [1:0],
+    input  logic        mt_commit_en [1:0],
+    input  logic        mt_commit_has_dest [1:0],
+    input  logic [4:0]  mt_commit_dest_reg [1:0],
+    input  logic [$clog2(`ROB_SZ)-1:0] mt_commit_dest_tag [1:0],
+    input  logic        retire_fire [1:0],
+    input  logic        retire_halt [1:0],
+    input  logic        retire_illegal [1:0],
+    input  logic        store_retire_en [1:0],
+    input  logic [$clog2(`ROB_SZ)-1:0] store_retire_rob_tag [1:0],
+
+    input  logic        sq_empty,
+    input  logic        sq_has_committed_stores,
+    input  logic        dcache_store_pending,
+
+    input  logic        branch_flush_en,
+    input  logic [31:0] branch_flush_pc,
+
+    input  logic        bp_update_en,
+    input  logic [31:0] bp_update_pc,
+    input  logic        bp_actual_taken,
+    input  logic [31:0] bp_actual_target,
+    input  logic        bp_update_pred_taken,
+    input  logic [$clog2(`ROB_SZ)-1:0] bp_update_rob_tag
+);
+
+    wire mis_0 = rob_retire_is_branch[0] ?
+                 ((rob_retire_branch_taken[0] != rob_retire_pred_taken[0]) ||
+                  (rob_retire_branch_taken[0] && (rob_retire_branch_target[0] != rob_retire_pred_target[0])))
+                 : rob_retire_pred_taken[0];
+
+    wire mis_1 = rob_retire_is_branch[1] ?
+                 ((rob_retire_branch_taken[1] != rob_retire_pred_taken[1]) ||
+                  (rob_retire_branch_taken[1] && (rob_retire_branch_target[1] != rob_retire_pred_target[1])))
+                 : rob_retire_pred_taken[1];
+
+    wire [31:0] expect_flush_pc_1 = rob_retire_branch_taken[1] ? rob_retire_branch_target[1] : rob_retire_npc[1];
+
+    // =========================================================================
+    // Environment Assumptions (Upstream ROB / Decoder / LSQ Contracts)
+    // Obligations to prove at producers:
+    //  - ROB: rob_retire_dest_tag[1] == (rob_retire_dest_tag[0] + 1) mod ROB_SZ
+    //  - Decoder: halt/illegal mutually exclusive with branch/store
+    //  - LSQ: sq_empty |-> !sq_has_committed_stores (proven in LSQ checker)
+    //  - LSQ+D-Cache: sq_has_committed_stores / dcache_store_pending accurately reflect
+    //    all committed stores not yet written to backing memory (open compositional link)
+    // =========================================================================
+    asm_rob_tag_consec:
+        assume property (@(posedge clock) disable iff (reset)
+            rob_retire_dest_tag[1] == (rob_retire_dest_tag[0] + 4'd1)
+        );
+
+    asm_decoder_mutex_0:
+        assume property (@(posedge clock) disable iff (reset)
+            !(rob_retire_halt[0] && (rob_retire_is_branch[0] || rob_retire_is_store[0])) &&
+            !(rob_retire_illegal[0] && (rob_retire_is_branch[0] || rob_retire_is_store[0]))
+        );
+
+    asm_decoder_mutex_1:
+        assume property (@(posedge clock) disable iff (reset)
+            !(rob_retire_halt[1] && (rob_retire_is_branch[1] || rob_retire_is_store[1])) &&
+            !(rob_retire_illegal[1] && (rob_retire_is_branch[1] || rob_retire_is_store[1]))
+        );
+
+    asm_sq_flags_consistent:
+        assume property (@(posedge clock) disable iff (reset)
+            !(sq_empty && sq_has_committed_stores)
+        );
+
+    // =========================================================================
+    // Safety Assertions (P1/H1, P2/H4, R1, R2)
+    // =========================================================================
+    a_p1_no_phantom_flush:
+        assert property (@(posedge clock) disable iff (reset)
+            branch_flush_en |-> ((retire_fire[0] && mis_0) || (retire_fire[1] && mis_1))
+        );
+
+    a_p1_in_order_retire:
+        assert property (@(posedge clock) disable iff (reset)
+            retire_fire[1] |-> retire_fire[0]
+        );
+
+    a_p1_slot0_mispred_blocks_slot1:
+        assert property (@(posedge clock) disable iff (reset)
+            (retire_fire[0] && mis_0) |-> !retire_fire[1]
+        );
+
+    a_p1_no_dual_store:
+        assert property (@(posedge clock) disable iff (reset)
+            !(store_retire_en[0] && store_retire_en[1])
+        );
+
+    a_p1_x0_no_wb:
+        assert property (@(posedge clock) disable iff (reset)
+            !(wb_regfile_en[0] && (wb_regfile_idx[0] == 5'd0)) &&
+            !(wb_regfile_en[1] && (wb_regfile_idx[1] == 5'd0))
+        );
+
+    a_p2_wfi_waits_committed:
+        assert property (@(posedge clock) disable iff (reset)
+            retire_halt[0] |-> (!sq_has_committed_stores && !dcache_store_pending)
+        );
+
+    a_p2_wfi_unblocked_on_spec_sq:
+        assert property (@(posedge clock) disable iff (reset)
+            (rob_retire_valid[0] && rob_retire_halt[0] &&
+             !sq_empty && !sq_has_committed_stores && !dcache_store_pending)
+            |-> retire_halt[0]
+        );
+
+    a_r1_no_retire_after_halt_or_illegal0:
+        assert property (@(posedge clock) disable iff (reset)
+            (retire_halt[0] || retire_illegal[0]) |-> !retire_fire[1]
+        );
+
+    a_r2_slot1_mispred_recovery:
+        assert property (@(posedge clock) disable iff (reset)
+            (retire_fire[1] && rob_retire_is_branch[1] && mis_1)
+            |-> (branch_flush_en &&
+                 (branch_flush_pc == expect_flush_pc_1) &&
+                 bp_update_en &&
+                 (bp_update_rob_tag == rob_retire_dest_tag[1]) &&
+                 (bp_update_pc == (rob_retire_npc[1] - 32'd4)) &&
+                 (bp_actual_taken == rob_retire_branch_taken[1]) &&
+                 (bp_actual_target == rob_retire_branch_target[1]) &&
+                 (bp_update_pred_taken == rob_retire_pred_taken[1]))
+        );
+
+    // =========================================================================
+    // Non-Vacuity & Scenario Covers
+    // =========================================================================
+    c_dual_retire:
+        cover property (@(posedge clock) disable iff (reset)
+            retire_fire[0] && retire_fire[1] && wb_regfile_en[0] && wb_regfile_en[1]
+        );
+
+    c_slot1_blocked_by_slot0:
+        cover property (@(posedge clock) disable iff (reset)
+            rob_retire_valid[0] && rob_retire_valid[1] &&
+            ((retire_fire[0] && mis_0) || retire_halt[0] || retire_illegal[0]) &&
+            !retire_fire[1]
+        );
+
+    c_slot1_target_mispred_recovery:
+        cover property (@(posedge clock) disable iff (reset)
+            retire_fire[0] && rob_retire_is_branch[0] && !mis_0 &&
+            retire_fire[1] && rob_retire_is_branch[1] &&
+            rob_retire_branch_taken[1] && rob_retire_pred_taken[1] &&
+            (rob_retire_branch_target[1] != rob_retire_pred_target[1]) &&
+            branch_flush_en && (branch_flush_pc == rob_retire_branch_target[1]) &&
+            (bp_update_rob_tag == rob_retire_dest_tag[1])
+        );
+
+    c_wfi_blocked_then_released:
+        cover property (@(posedge clock) disable iff (reset)
+            (rob_retire_valid[0] && rob_retire_halt[0] &&
+             (sq_has_committed_stores || dcache_store_pending) && !retire_halt[0])
+            ##1 (retire_halt[0] && !sq_has_committed_stores && !dcache_store_pending)
+        );
+
+    c_wfi_spec_sq_ok:
+        cover property (@(posedge clock) disable iff (reset)
+            retire_halt[0] && !sq_empty
+        );
+
+endmodule

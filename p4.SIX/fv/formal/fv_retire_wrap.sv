@@ -27,16 +27,18 @@ module fv_retire_wrap (
     output logic        env_ok,
     output logic        p1_no_phantom_flush,
     output logic        p1_in_order_retire,
+    output logic        p1_slot0_mispred_blocks_slot1,
     output logic        p1_no_dual_store,
     output logic        p1_x0_no_wb,
     output logic        p2_wfi_waits_committed,
     output logic        p2_wfi_not_blocked_by_spec_sq,
     output logic        p_r1_no_retire_after_halt0,
-    output logic        p_r2_slot1_mispred_bp_tag,
+    output logic        p_r2_slot1_mispred_recovery,
     output logic        c_dual_retire,
-    output logic        c_slot1_flush,
-    output logic        c_wfi_spec_sq_ok,
-    output logic        c_dual_branch_s1_mis
+    output logic        c_slot1_blocked_by_slot0,
+    output logic        c_slot1_target_mispred_recovery,
+    output logic        c_wfi_blocked_then_released,
+    output logic        c_wfi_spec_sq_ok
 );
 
     logic        rob_retire_valid [1:0];
@@ -154,6 +156,21 @@ module fv_retire_wrap (
                   (rob_retire_branch_taken_1 && (rob_retire_branch_target_1 != rob_retire_pred_target_1)))
                  : rob_retire_pred_taken_1;
 
+    wire [31:0] expect_flush_pc_1 = rob_retire_branch_taken_1 ? rob_retire_branch_target_1 : rob_retire_npc_1;
+
+    // Track 2-cycle WFI blocked -> released cover
+    logic prev_wfi_blocked;
+    wire wfi_blocked_now = rob_retire_valid_0 && rob_retire_halt_0 &&
+                           (sq_has_committed_stores || dcache_store_pending) && !retire_halt[0];
+    always_ff @(posedge clock) begin
+        if (reset) prev_wfi_blocked <= 1'b0;
+        else       prev_wfi_blocked <= wfi_blocked_now;
+    end
+
+    // Upstream interface contract from ROB / decoder / LSQ:
+    //  - ROB head+1 tag is head+1 mod 16
+    //  - halt/illegal are mutually exclusive with branch/store (decoder.sv)
+    //  - sq_empty implies !sq_has_committed_stores (LSQ.sv)
     assign env_ok =
         (rob_retire_dest_tag_1 == (rob_retire_dest_tag_0 + 4'd1)) &&
         !(rob_retire_halt_0 && (rob_retire_is_branch_0 || rob_retire_is_store_0)) &&
@@ -162,24 +179,41 @@ module fv_retire_wrap (
         !(rob_retire_illegal_1 && (rob_retire_is_branch_1 || rob_retire_is_store_1)) &&
         !(sq_empty && sq_has_committed_stores);
 
-    assign p1_no_phantom_flush = !branch_flush_en || (retire_fire[0] && mis_0) || (retire_fire[1] && mis_1);
-    assign p1_in_order_retire  = !retire_fire[1] || retire_fire[0];
-    assign p1_no_dual_store    = !(store_retire_en[0] && store_retire_en[1]);
-    assign p1_x0_no_wb         = !(wb_regfile_en[0] && wb_regfile_idx[0] == 5'd0) &&
-                                 !(wb_regfile_en[1] && wb_regfile_idx[1] == 5'd0);
+    // Safety assertions (all enabled unconditionally in fv_retire_top.v)
+    assign p1_no_phantom_flush           = !branch_flush_en || (retire_fire[0] && mis_0) || (retire_fire[1] && mis_1);
+    assign p1_in_order_retire            = !retire_fire[1] || retire_fire[0];
+    assign p1_slot0_mispred_blocks_slot1 = !(retire_fire[0] && mis_0) || !retire_fire[1];
+    assign p1_no_dual_store              = !(store_retire_en[0] && store_retire_en[1]);
+    assign p1_x0_no_wb                   = !(wb_regfile_en[0] && wb_regfile_idx[0] == 5'd0) &&
+                                           !(wb_regfile_en[1] && wb_regfile_idx[1] == 5'd0);
     assign p2_wfi_waits_committed        = !(retire_halt[0] && (sq_has_committed_stores || dcache_store_pending));
     assign p2_wfi_not_blocked_by_spec_sq = !(rob_retire_valid_0 && rob_retire_halt_0 &&
                                              !sq_empty && !sq_has_committed_stores && !dcache_store_pending) ||
                                            retire_halt[0];
     assign p_r1_no_retire_after_halt0    = !((retire_halt[0] || retire_illegal[0]) && retire_fire[1]);
-    assign p_r2_slot1_mispred_bp_tag     = !(retire_fire[1] && rob_retire_is_branch_1 && mis_1) ||
-                                           (bp_update_en && (bp_update_rob_tag == rob_retire_dest_tag_1) &&
-                                            (bp_actual_taken == rob_retire_branch_taken_1));
+    assign p_r2_slot1_mispred_recovery   = !(retire_fire[1] && rob_retire_is_branch_1 && mis_1) ||
+                                           (branch_flush_en &&
+                                            (branch_flush_pc == expect_flush_pc_1) &&
+                                            bp_update_en &&
+                                            (bp_update_rob_tag == rob_retire_dest_tag_1) &&
+                                            (bp_update_pc == (rob_retire_npc_1 - 32'd4)) &&
+                                            (bp_actual_taken == rob_retire_branch_taken_1) &&
+                                            (bp_actual_target == rob_retire_branch_target_1) &&
+                                            (bp_update_pred_taken == rob_retire_pred_taken_1));
 
-    assign c_dual_retire        = retire_fire[0] && retire_fire[1] && wb_regfile_en[0] && wb_regfile_en[1];
-    assign c_slot1_flush        = retire_fire[1] && branch_flush_en && !mis_0 && mis_1;
-    assign c_wfi_spec_sq_ok     = retire_halt[0] && !sq_empty;
-    assign c_dual_branch_s1_mis = retire_fire[0] && rob_retire_is_branch_0 && !mis_0 &&
-                                  retire_fire[1] && rob_retire_is_branch_1 && mis_1;
+    // Covers
+    assign c_dual_retire                   = retire_fire[0] && retire_fire[1] && wb_regfile_en[0] && wb_regfile_en[1];
+    assign c_slot1_blocked_by_slot0        = rob_retire_valid_0 && rob_retire_valid_1 &&
+                                             ((retire_fire[0] && mis_0) || retire_halt[0] || retire_illegal[0]) &&
+                                             !retire_fire[1];
+    assign c_slot1_target_mispred_recovery = retire_fire[0] && rob_retire_is_branch_0 && !mis_0 &&
+                                             retire_fire[1] && rob_retire_is_branch_1 &&
+                                             rob_retire_branch_taken_1 && rob_retire_pred_taken_1 &&
+                                             (rob_retire_branch_target_1 != rob_retire_pred_target_1) &&
+                                             branch_flush_en && (branch_flush_pc == rob_retire_branch_target_1) &&
+                                             (bp_update_rob_tag == rob_retire_dest_tag_1);
+    assign c_wfi_blocked_then_released     = prev_wfi_blocked && retire_halt[0] &&
+                                             !sq_has_committed_stores && !dcache_store_pending;
+    assign c_wfi_spec_sq_ok                = retire_halt[0] && !sq_empty;
 
 endmodule

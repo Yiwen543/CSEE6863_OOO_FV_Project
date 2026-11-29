@@ -1,0 +1,39 @@
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_prove'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_cover'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_frontend_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_cover/src/fv_frontend_rtl.v'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_frontend_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_cover/src/fv_frontend_top.v'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] engine_0: smtbmc z3
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] base: starting process "cd fv/results_2026_11_29/sby_frontend_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] base: finished (returncode=0)
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_cover] prep: starting process "cd fv/results_2026_11_29/sby_frontend_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] prep: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] smt2: starting process "cd fv/results_2026_11_29/sby_frontend_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] smt2: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: starting process "cd fv/results_2026_11_29/sby_frontend_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 8  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Solver: z3
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at fv_frontend_top: fv_frontend_top.v:55.13-55.39 (_witness_.check_cover_fv_frontend_top_v_55_782)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at fv_frontend_top: fv_frontend_top.v:56.13-56.39 (_witness_.check_cover_fv_frontend_top_v_56_783)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: ##   0:00:00  Status: passed
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] engine_0: Status returned by engine: pass
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary: cover trace: fv/results_2026_11_29/sby_frontend_cover/engine_0/trace0.vcd
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary:   reached cover statement fv_frontend_top._witness_.check_cover_fv_frontend_top_v_55_782 at fv_frontend_top.v:55.13-55.39 step 3
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary: cover trace: fv/results_2026_11_29/sby_frontend_cover/engine_0/trace1.vcd
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] summary:   reached cover statement fv_frontend_top._witness_.check_cover_fv_frontend_top_v_56_783 at fv_frontend_top.v:56.13-56.39 step 3
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_cover] DONE (PASS, rc=0)

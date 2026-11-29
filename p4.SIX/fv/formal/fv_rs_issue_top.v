@@ -15,7 +15,7 @@ module fv_rs_issue_top (
     input  wire        start_watch_slot0,
     input  wire        start_watch_slot1
 );
-    wire env_ok, p6_bounded_issue_8, p_no_double_issue_same_tag, c_watched_issued, c_starved_8_cycles;
+    wire env_ok, p6_bounded_issue_8, p_no_double_issue_same_tag, c_watched_issued, c_waited_then_issued, c_starved_8_cycles;
 
     fv_rs_issue_wrap u_wrap (
         .clock(clock), .reset(reset), .flush(flush),
@@ -35,6 +35,7 @@ module fv_rs_issue_top (
         .p6_bounded_issue_8(p6_bounded_issue_8),
         .p_no_double_issue_same_tag(p_no_double_issue_same_tag),
         .c_watched_issued(c_watched_issued),
+        .c_waited_then_issued(c_waited_then_issued),
         .c_starved_8_cycles(c_starved_8_cycles)
     );
 
@@ -51,6 +52,7 @@ module fv_rs_issue_top (
             assert(p6_bounded_issue_8);
             assert(p_no_double_issue_same_tag);
             cover(c_watched_issued);
+            cover(c_waited_then_issued);
         end
     end
 `endif

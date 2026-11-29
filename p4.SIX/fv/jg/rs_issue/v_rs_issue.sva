@@ -1,0 +1,117 @@
+`include "verilog/sys_defs.svh"
+
+// JasperGold SVA checker bound to jg_rs_issue_top (real rs.sv + stage_is.sv)
+// Covers Proposal PDF Table I P6 (N1):
+//   1. Bounded overtaking safety: watched ready instruction issues within <= 7 older ex_ready grants
+//   2. Unbounded starvation freedom (liveness): under fair ex_ready service, watched ready inst eventually issues
+//   3. No double-issue of the same ROB tag
+//   4. Non-vacuity covers (immediate issue & contended wait-then-issue)
+module v_rs_issue (
+    input logic        clock,
+    input logic        reset,
+    input logic        flush,
+    input logic        issue_en_in [1:0],
+    input ID_IS_PACKET issue_pkt_in [1:0],
+    input logic        rs_full,
+    input logic        complete_valid [1:0],
+    input logic [3:0]  complete_tag [1:0],
+    input logic [31:0] complete_value [1:0],
+    input logic        ex_ready,
+    input logic        issue_en,
+    input logic [2:0]  issue_idx,
+    input IS_EX_PACKET is_packet
+);
+
+    logic       past_valid;
+    logic       watch_active;
+    logic [4:0] wait_ex_ready_cnt;
+    logic       watch_already_issued;
+
+    wire watch_disp_0 = issue_en_in[0] && !watch_active && !watch_already_issued &&
+                        issue_pkt_in[0].src1_ready && issue_pkt_in[0].src2_ready &&
+                        (issue_pkt_in[0].dest_tag == 4'hF);
+    wire watch_disp_1 = issue_en_in[1] && !watch_disp_0 && !watch_active && !watch_already_issued &&
+                        issue_pkt_in[1].src1_ready && issue_pkt_in[1].src2_ready &&
+                        (issue_pkt_in[1].dest_tag == 4'hF);
+    wire watch_granted = watch_active && issue_en && (is_packet.dest_tag == 4'hF);
+
+    always_ff @(posedge clock) begin
+        if (reset || flush) begin
+            past_valid           <= !reset;
+            watch_active         <= 1'b0;
+            wait_ex_ready_cnt    <= 5'd0;
+            watch_already_issued <= 1'b0;
+        end else begin
+            past_valid <= 1'b1;
+            if (watch_disp_0 || watch_disp_1) begin
+                watch_active      <= 1'b1;
+                wait_ex_ready_cnt <= 5'd0;
+            end else if (watch_granted) begin
+                watch_active         <= 1'b0;
+                watch_already_issued <= 1'b1;
+            end else if (watch_active && ex_ready) begin
+                if (wait_ex_ready_cnt < 5'd31)
+                    wait_ex_ready_cnt <= wait_ex_ready_cnt + 5'd1;
+            end
+        end
+    end
+
+    // Environment Assumptions (Upstream stage_id + ROB tag uniqueness for watched tag 4'hF)
+    asm_disp_not_when_full_or_flush:
+        assume property (@(posedge clock) disable iff (reset)
+            (issue_en_in[0] || issue_en_in[1]) |-> (!rs_full && !flush)
+        );
+
+    asm_disp_in_order_bundle:
+        assume property (@(posedge clock) disable iff (reset)
+            issue_en_in[1] |-> issue_en_in[0]
+        );
+
+    asm_disp_valid_matches_en:
+        assume property (@(posedge clock) disable iff (reset)
+            (issue_pkt_in[0].valid == issue_en_in[0]) &&
+            (issue_pkt_in[1].valid == issue_en_in[1])
+        );
+
+    asm_watched_tag_unique:
+        assume property (@(posedge clock) disable iff (reset)
+            (!issue_en_in[0] || (issue_pkt_in[0].dest_tag != 4'hF) || watch_disp_0) &&
+            (!issue_en_in[1] || (issue_pkt_in[1].dest_tag != 4'hF) || watch_disp_1)
+        );
+
+    // Fair EX service availability for unbounded liveness check
+    asm_fair_ex_ready:
+        assume property (@(posedge clock) disable iff (reset)
+            s_eventually ex_ready
+        );
+
+    // P6 / N1 Safety (Bounded Overtaking): at most RS_SZ - 1 = 7 older grants before watched inst
+    a_p6_bounded_overtaking_8:
+        assert property (@(posedge clock) disable iff (reset)
+            past_valid |-> !(watch_active && (wait_ex_ready_cnt >= 5'd8))
+        );
+
+    // P6 / N1 Unbounded Liveness (Starvation Freedom under fair ex_ready)
+    a_p6_eventually_issues:
+        assert property (@(posedge clock) disable iff (reset)
+            watch_active |-> s_eventually (watch_granted || flush)
+        );
+
+    // Safety: watched instruction is never double-issued
+    a_no_double_issue:
+        assert property (@(posedge clock) disable iff (reset)
+            past_valid |-> !(watch_already_issued && issue_en && (is_packet.dest_tag == 4'hF))
+        );
+
+    // Non-vacuity covers
+    c_watched_issued:
+        cover property (@(posedge clock) disable iff (reset)
+            past_valid && watch_granted
+        );
+
+    c_waited_then_issued:
+        cover property (@(posedge clock) disable iff (reset)
+            past_valid && watch_granted && (wait_ex_ready_cnt >= 5'd3)
+        );
+
+endmodule

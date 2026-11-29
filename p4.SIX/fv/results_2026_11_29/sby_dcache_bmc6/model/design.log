@@ -1,0 +1,2533 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: fv_dcache_rtl.v
+Parsing formal SystemVerilog input from `fv_dcache_rtl.v' to AST representation.
+Storing AST representation for module `$abstract\victim_cache'.
+Storing AST representation for module `$abstract\dcache'.
+Storing AST representation for module `$abstract\fv_dcache_wrap'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fv_dcache_top.v
+Parsing formal SystemVerilog input from `fv_dcache_top.v' to AST representation.
+Storing AST representation for module `$abstract\fv_dcache_top'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fv_dcache_top'.
+Generating RTLIL representation for module `\fv_dcache_top'.
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+
+3.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fv_dcache_wrap'.
+Generating RTLIL representation for module `\fv_dcache_wrap'.
+
+3.2.3. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+
+3.2.4. Executing AST frontend in derive mode using pre-parsed AST for module `\dcache'.
+Generating RTLIL representation for module `\dcache'.
+
+3.2.5. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+
+3.2.6. Executing AST frontend in derive mode using pre-parsed AST for module `\victim_cache'.
+Generating RTLIL representation for module `\victim_cache'.
+
+3.2.7. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+
+3.2.8. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+Removing unused module `$abstract\fv_dcache_top'.
+Removing unused module `$abstract\fv_dcache_wrap'.
+Removing unused module `$abstract\dcache'.
+Removing unused module `$abstract\victim_cache'.
+Removed 4 unused modules.
+Module fv_dcache_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\victim_cache.$proc$fv_dcache_rtl.v:54$2258'.
+Found and cleaned up 1 empty switch in `\victim_cache.$proc$fv_dcache_rtl.v:39$2251'.
+Found and cleaned up 1 empty switch in `\victim_cache.$proc$fv_dcache_rtl.v:30$2238'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:366$629'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:354$620'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:336$603'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:302$575'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:280$533'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:239$487'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:224$474'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:142$459'.
+Found and cleaned up 1 empty switch in `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:591$46'.
+Cleaned up 14 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $proc$fv_dcache_rtl.v:63$2272 in module victim_cache.
+Marked 4 switch rules as full_case in process $proc$fv_dcache_rtl.v:39$2251 in module victim_cache.
+Marked 1 switch rules as full_case in process $proc$fv_dcache_rtl.v:299$2173 in module dcache.
+Marked 1 switch rules as full_case in process $proc$fv_dcache_rtl.v:221$2128 in module dcache.
+Marked 1 switch rules as full_case in process $proc$fv_dcache_rtl.v:219$2076 in module dcache.
+Marked 20 switch rules as full_case in process $proc$fv_dcache_rtl.v:414$881 in module dcache.
+Marked 3 switch rules as full_case in process $proc$fv_dcache_rtl.v:391$828 in module dcache.
+Marked 12 switch rules as full_case in process $proc$fv_dcache_rtl.v:366$629 in module dcache.
+Marked 4 switch rules as full_case in process $proc$fv_dcache_rtl.v:354$620 in module dcache.
+Marked 2 switch rules as full_case in process $proc$fv_dcache_rtl.v:336$603 in module dcache.
+Marked 9 switch rules as full_case in process $proc$fv_dcache_rtl.v:302$575 in module dcache.
+Marked 5 switch rules as full_case in process $proc$fv_dcache_rtl.v:280$533 in module dcache.
+Marked 8 switch rules as full_case in process $proc$fv_dcache_rtl.v:253$508 in module dcache.
+Marked 4 switch rules as full_case in process $proc$fv_dcache_rtl.v:239$487 in module dcache.
+Marked 4 switch rules as full_case in process $proc$fv_dcache_rtl.v:224$474 in module dcache.
+Marked 2 switch rules as full_case in process $proc$fv_dcache_rtl.v:142$459 in module dcache.
+Removed 2 dead cases from process $proc$fv_dcache_rtl.v:787$363 in module fv_dcache_wrap.
+Marked 3 switch rules as full_case in process $proc$fv_dcache_rtl.v:787$363 in module fv_dcache_wrap.
+Removed 4 dead cases from process $proc$fv_dcache_rtl.v:730$144 in module fv_dcache_wrap.
+Marked 16 switch rules as full_case in process $proc$fv_dcache_rtl.v:730$144 in module fv_dcache_wrap.
+Marked 1 switch rules as full_case in process $proc$fv_dcache_top.v:48$18 in module fv_dcache_top.
+Removed a total of 6 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 237 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fv_dcache_top.$proc$fv_dcache_top.v:45$31'.
+  Set init value: \f_init = 1'1
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~111 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\victim_cache.$proc$fv_dcache_rtl.v:88$2332'.
+Creating decoders for process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+     1/21: $7$lookahead\entries$2271[311:0]$2300
+     2/21: $2$bitselwrite$pos$fv_dcache_rtl.v:84$2237[31:0]$2299
+     3/21: $2$bitselwrite$pos$fv_dcache_rtl.v:83$2236[31:0]$2298
+     4/21: $2$bitselwrite$pos$fv_dcache_rtl.v:82$2235[31:0]$2297
+     5/21: $6$lookahead\entries$2271[234:234]$2296
+     6/21: $5$lookahead\entries$2271[156:156]$2295
+     7/21: $4$lookahead\entries$2271[78:78]$2294
+     8/21: $3$lookahead\entries$2271[0:0]$2293
+     9/21: $2$lookahead\entries$2271[311:0]$2284
+    10/21: $2$bitselwrite$pos$fv_dcache_rtl.v:74$2234[31:0]$2283
+    11/21: $1$lookahead\entries$2271[311:0]$2282 [311:234]
+    12/21: $1$lookahead\entries$2271[311:0]$2282 [233:156]
+    13/21: $1$lookahead\entries$2271[311:0]$2282 [155:78]
+    14/21: $1$lookahead\entries$2271[311:0]$2282 [77:0]
+    15/21: $1\sv2v_autoblock_4.i[31:0]
+    16/21: $1$bitselwrite$pos$fv_dcache_rtl.v:84$2237[31:0]$2281
+    17/21: $1$bitselwrite$pos$fv_dcache_rtl.v:83$2236[31:0]$2280
+    18/21: $1$bitselwrite$pos$fv_dcache_rtl.v:82$2235[31:0]$2279
+    19/21: $1$bitselwrite$pos$fv_dcache_rtl.v:74$2234[31:0]$2278
+    20/21: $1\sv2v_autoblock_5.i[31:0]
+    21/21: $0\wr_ptr[1:0]
+Creating decoders for process `\victim_cache.$proc$fv_dcache_rtl.v:54$2258'.
+Creating decoders for process `\victim_cache.$proc$fv_dcache_rtl.v:39$2251'.
+     1/4: $4\lookup_idx[1:0]
+     2/4: $3\lookup_idx[1:0]
+     3/4: $2\lookup_idx[1:0]
+     4/4: $1\lookup_idx[1:0]
+Creating decoders for process `\victim_cache.$proc$fv_dcache_rtl.v:30$2238'.
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:535$2233'.
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:299$2173'.
+     1/4: $1\merge_store_data$func$fv_dcache_rtl.v:299$453.c[63:0]$2199
+     2/4: $1$bitselwrite$pos$fv_dcache_rtl.v:189$454[31:0]$2200
+     3/4: $1$bitselwrite$pos$fv_dcache_rtl.v:191$456[31:0]$2202
+     4/4: $1$bitselwrite$pos$fv_dcache_rtl.v:190$455[31:0]$2201
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:221$2128'.
+     1/4: $1\merge_store_data$func$fv_dcache_rtl.v:221$449.c[63:0]$2139
+     2/4: $1$bitselwrite$pos$fv_dcache_rtl.v:189$450[31:0]$2140
+     3/4: $1$bitselwrite$pos$fv_dcache_rtl.v:191$452[31:0]$2142
+     4/4: $1$bitselwrite$pos$fv_dcache_rtl.v:190$451[31:0]$2141
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:219$2076'.
+     1/4: $1\merge_store_data$func$fv_dcache_rtl.v:219$445.c[63:0]$2094
+     2/4: $1$bitselwrite$pos$fv_dcache_rtl.v:189$446[31:0]$2095
+     3/4: $1$bitselwrite$pos$fv_dcache_rtl.v:191$448[31:0]$2097
+     4/4: $1$bitselwrite$pos$fv_dcache_rtl.v:190$447[31:0]$2096
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+     1/416: $20$lookahead\mshr$880[651:0]$1856
+     2/416: $3$bitselwrite$pos$fv_dcache_rtl.v:524$439[31:0]$1848
+     3/416: $3$bitselwrite$pos$fv_dcache_rtl.v:523$438[31:0]$1847
+     4/416: $10$lookahead\lru$878[15:0]$1854
+     5/416: $3$bitselwrite$pos$fv_dcache_rtl.v:522$437[3:0]$1846
+     6/416: $10$lookahead\dcache_data$879[2367:0]$1855
+     7/416: $3$bitselwrite$pos$fv_dcache_rtl.v:521$436[31:0]$1845
+     8/416: $3$bitselwrite$pos$fv_dcache_rtl.v:520$435[31:0]$1844
+     9/416: $3$bitselwrite$pos$fv_dcache_rtl.v:519$434[31:0]$1843
+    10/416: $3$bitselwrite$pos$fv_dcache_rtl.v:531$444[31:0]$1853
+    11/416: $3$bitselwrite$pos$fv_dcache_rtl.v:530$443[3:0]$1852
+    12/416: $3$bitselwrite$pos$fv_dcache_rtl.v:529$442[31:0]$1851
+    13/416: $3$bitselwrite$pos$fv_dcache_rtl.v:528$441[31:0]$1850
+    14/416: $3$bitselwrite$pos$fv_dcache_rtl.v:527$440[31:0]$1849
+    15/416: $19$lookahead\mshr$880[651:0]$1839
+    16/416: $9$lookahead\dcache_data$879[2367:0]$1838
+    17/416: $9$lookahead\lru$878[15:0]$1837
+    18/416: $2$bitselwrite$pos$fv_dcache_rtl.v:531$444[31:0]$1836
+    19/416: $2$bitselwrite$pos$fv_dcache_rtl.v:530$443[3:0]$1835
+    20/416: $2$bitselwrite$pos$fv_dcache_rtl.v:529$442[31:0]$1834
+    21/416: $2$bitselwrite$pos$fv_dcache_rtl.v:528$441[31:0]$1833
+    22/416: $2$bitselwrite$pos$fv_dcache_rtl.v:527$440[31:0]$1832
+    23/416: $2$bitselwrite$pos$fv_dcache_rtl.v:524$439[31:0]$1831
+    24/416: $2$bitselwrite$pos$fv_dcache_rtl.v:523$438[31:0]$1830
+    25/416: $2$bitselwrite$pos$fv_dcache_rtl.v:522$437[3:0]$1829
+    26/416: $2$bitselwrite$pos$fv_dcache_rtl.v:521$436[31:0]$1828
+    27/416: $2$bitselwrite$pos$fv_dcache_rtl.v:520$435[31:0]$1827
+    28/416: $2$bitselwrite$pos$fv_dcache_rtl.v:519$434[31:0]$1826
+    29/416: $18$lookahead\mshr$880[651:0]$1794
+    30/416: $4$bitselwrite$pos$fv_dcache_rtl.v:511$432[31:0]$1793
+    31/416: $4$bitselwrite$pos$fv_dcache_rtl.v:510$431[31:0]$1792
+    32/416: $17$lookahead\mshr$880[651:0]$1785
+    33/416: $3$bitselwrite$pos$fv_dcache_rtl.v:511$432[31:0]$1783
+    34/416: $3$bitselwrite$pos$fv_dcache_rtl.v:510$431[31:0]$1782
+    35/416: $3$bitselwrite$pos$fv_dcache_rtl.v:515$433[31:0]$1784
+    36/416: $16$lookahead\mshr$880[651:0]$1780
+    37/416: $2$bitselwrite$pos$fv_dcache_rtl.v:515$433[31:0]$1779
+    38/416: $2$bitselwrite$pos$fv_dcache_rtl.v:511$432[31:0]$1778
+    39/416: $2$bitselwrite$pos$fv_dcache_rtl.v:510$431[31:0]$1777
+    40/416: $15$lookahead\mshr$880[651:0]$1606
+    41/416: $7$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1605
+    42/416: $7$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1604
+    43/416: $7$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1603
+    44/416: $7$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1602
+    45/416: $7$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1601
+    46/416: $7$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1600
+    47/416: $7$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1599
+    48/416: $7$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1598
+    49/416: $14$lookahead\mshr$880[651:0]$1552
+    50/416: $6$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1541
+    51/416: $6$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1540
+    52/416: $6$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1539
+    53/416: $6$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1538
+    54/416: $6$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1537
+    55/416: $6$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1536
+    56/416: $6$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1535
+    57/416: $6$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1534
+    58/416: $8$lookahead\lru$878[15:0]$1550
+    59/416: $6$bitselwrite$pos$fv_dcache_rtl.v:483$414[3:0]$1533
+    60/416: $8$lookahead\dcache_data$879[2367:0]$1551
+    61/416: $6$bitselwrite$pos$fv_dcache_rtl.v:482$413[31:0]$1532
+    62/416: $6$bitselwrite$pos$fv_dcache_rtl.v:481$412[31:0]$1531
+    63/416: $6$bitselwrite$pos$fv_dcache_rtl.v:480$411[31:0]$1530
+    64/416: $6$bitselwrite$pos$fv_dcache_rtl.v:503$430[31:0]$1549
+    65/416: $6$bitselwrite$pos$fv_dcache_rtl.v:502$429[31:0]$1548
+    66/416: $6$bitselwrite$pos$fv_dcache_rtl.v:501$428[31:0]$1547
+    67/416: $6$bitselwrite$pos$fv_dcache_rtl.v:500$427[31:0]$1546
+    68/416: $6$bitselwrite$pos$fv_dcache_rtl.v:499$426[31:0]$1545
+    69/416: $6$bitselwrite$pos$fv_dcache_rtl.v:498$425[31:0]$1544
+    70/416: $6$bitselwrite$pos$fv_dcache_rtl.v:497$424[31:0]$1543
+    71/416: $6$bitselwrite$pos$fv_dcache_rtl.v:496$423[31:0]$1542
+    72/416: $13$lookahead\mshr$880[651:0]$1445
+    73/416: $6$bitselwrite$pos$fv_dcache_rtl.v:476$410[31:0]$1444
+    74/416: $6$bitselwrite$pos$fv_dcache_rtl.v:475$409[31:0]$1443
+    75/416: $6$bitselwrite$pos$fv_dcache_rtl.v:474$408[31:0]$1442
+    76/416: $6$bitselwrite$pos$fv_dcache_rtl.v:473$407[31:0]$1441
+    77/416: $6$bitselwrite$pos$fv_dcache_rtl.v:472$406[31:0]$1440
+    78/416: $6$bitselwrite$pos$fv_dcache_rtl.v:471$405[31:0]$1439
+    79/416: $6$bitselwrite$pos$fv_dcache_rtl.v:470$404[31:0]$1438
+    80/416: $6$bitselwrite$pos$fv_dcache_rtl.v:469$403[31:0]$1437
+    81/416: $12$lookahead\mshr$880[651:0]$1391
+    82/416: $5$bitselwrite$pos$fv_dcache_rtl.v:476$410[31:0]$1368
+    83/416: $5$bitselwrite$pos$fv_dcache_rtl.v:475$409[31:0]$1367
+    84/416: $5$bitselwrite$pos$fv_dcache_rtl.v:474$408[31:0]$1366
+    85/416: $5$bitselwrite$pos$fv_dcache_rtl.v:473$407[31:0]$1365
+    86/416: $5$bitselwrite$pos$fv_dcache_rtl.v:472$406[31:0]$1364
+    87/416: $5$bitselwrite$pos$fv_dcache_rtl.v:471$405[31:0]$1363
+    88/416: $5$bitselwrite$pos$fv_dcache_rtl.v:470$404[31:0]$1362
+    89/416: $5$bitselwrite$pos$fv_dcache_rtl.v:469$403[31:0]$1361
+    90/416: $7$lookahead\lru$878[15:0]$1389
+    91/416: $5$bitselwrite$pos$fv_dcache_rtl.v:467$402[3:0]$1360
+    92/416: $7$lookahead\dcache_data$879[2367:0]$1390
+    93/416: $5$bitselwrite$pos$fv_dcache_rtl.v:466$401[31:0]$1359
+    94/416: $5$bitselwrite$pos$fv_dcache_rtl.v:465$400[31:0]$1358
+    95/416: $5$bitselwrite$pos$fv_dcache_rtl.v:464$399[31:0]$1357
+    96/416: $5$bitselwrite$pos$fv_dcache_rtl.v:503$430[31:0]$1388
+    97/416: $5$bitselwrite$pos$fv_dcache_rtl.v:502$429[31:0]$1387
+    98/416: $5$bitselwrite$pos$fv_dcache_rtl.v:501$428[31:0]$1386
+    99/416: $5$bitselwrite$pos$fv_dcache_rtl.v:500$427[31:0]$1385
+   100/416: $5$bitselwrite$pos$fv_dcache_rtl.v:499$426[31:0]$1384
+   101/416: $5$bitselwrite$pos$fv_dcache_rtl.v:498$425[31:0]$1383
+   102/416: $5$bitselwrite$pos$fv_dcache_rtl.v:497$424[31:0]$1382
+   103/416: $5$bitselwrite$pos$fv_dcache_rtl.v:496$423[31:0]$1381
+   104/416: $5$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1380
+   105/416: $5$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1379
+   106/416: $5$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1378
+   107/416: $5$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1377
+   108/416: $5$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1376
+   109/416: $5$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1375
+   110/416: $5$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1374
+   111/416: $5$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1373
+   112/416: $5$bitselwrite$pos$fv_dcache_rtl.v:483$414[3:0]$1372
+   113/416: $5$bitselwrite$pos$fv_dcache_rtl.v:482$413[31:0]$1371
+   114/416: $5$bitselwrite$pos$fv_dcache_rtl.v:481$412[31:0]$1370
+   115/416: $5$bitselwrite$pos$fv_dcache_rtl.v:480$411[31:0]$1369
+   116/416: $11$lookahead\mshr$880[651:0]$1356
+   117/416: $6$lookahead\dcache_data$879[2367:0]$1355
+   118/416: $6$lookahead\lru$878[15:0]$1354
+   119/416: $4$bitselwrite$pos$fv_dcache_rtl.v:503$430[31:0]$1353
+   120/416: $4$bitselwrite$pos$fv_dcache_rtl.v:502$429[31:0]$1352
+   121/416: $4$bitselwrite$pos$fv_dcache_rtl.v:501$428[31:0]$1351
+   122/416: $4$bitselwrite$pos$fv_dcache_rtl.v:500$427[31:0]$1350
+   123/416: $4$bitselwrite$pos$fv_dcache_rtl.v:499$426[31:0]$1349
+   124/416: $4$bitselwrite$pos$fv_dcache_rtl.v:498$425[31:0]$1348
+   125/416: $4$bitselwrite$pos$fv_dcache_rtl.v:497$424[31:0]$1347
+   126/416: $4$bitselwrite$pos$fv_dcache_rtl.v:496$423[31:0]$1346
+   127/416: $4$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1345
+   128/416: $4$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1344
+   129/416: $4$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1343
+   130/416: $4$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1342
+   131/416: $4$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1341
+   132/416: $4$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1340
+   133/416: $4$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1339
+   134/416: $4$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1338
+   135/416: $4$bitselwrite$pos$fv_dcache_rtl.v:483$414[3:0]$1337
+   136/416: $4$bitselwrite$pos$fv_dcache_rtl.v:482$413[31:0]$1336
+   137/416: $4$bitselwrite$pos$fv_dcache_rtl.v:481$412[31:0]$1335
+   138/416: $4$bitselwrite$pos$fv_dcache_rtl.v:480$411[31:0]$1334
+   139/416: $4$bitselwrite$pos$fv_dcache_rtl.v:476$410[31:0]$1333
+   140/416: $4$bitselwrite$pos$fv_dcache_rtl.v:475$409[31:0]$1332
+   141/416: $4$bitselwrite$pos$fv_dcache_rtl.v:474$408[31:0]$1331
+   142/416: $4$bitselwrite$pos$fv_dcache_rtl.v:473$407[31:0]$1330
+   143/416: $4$bitselwrite$pos$fv_dcache_rtl.v:472$406[31:0]$1329
+   144/416: $4$bitselwrite$pos$fv_dcache_rtl.v:471$405[31:0]$1328
+   145/416: $4$bitselwrite$pos$fv_dcache_rtl.v:470$404[31:0]$1327
+   146/416: $4$bitselwrite$pos$fv_dcache_rtl.v:469$403[31:0]$1326
+   147/416: $4$bitselwrite$pos$fv_dcache_rtl.v:467$402[3:0]$1325
+   148/416: $4$bitselwrite$pos$fv_dcache_rtl.v:466$401[31:0]$1324
+   149/416: $4$bitselwrite$pos$fv_dcache_rtl.v:465$400[31:0]$1323
+   150/416: $4$bitselwrite$pos$fv_dcache_rtl.v:464$399[31:0]$1322
+   151/416: $5$lookahead\lru$878[15:0]$1190
+   152/416: $5$bitselwrite$pos$fv_dcache_rtl.v:449$390[3:0]$1181
+   153/416: $5$lookahead\dcache_data$879[2367:0]$1191
+   154/416: $5$bitselwrite$pos$fv_dcache_rtl.v:448$389[31:0]$1180
+   155/416: $5$bitselwrite$pos$fv_dcache_rtl.v:447$388[31:0]$1179
+   156/416: $5$bitselwrite$pos$fv_dcache_rtl.v:446$387[31:0]$1178
+   157/416: $10$lookahead\mshr$880[651:0]$1192
+   158/416: $5$bitselwrite$pos$fv_dcache_rtl.v:459$398[31:0]$1189
+   159/416: $5$bitselwrite$pos$fv_dcache_rtl.v:458$397[31:0]$1188
+   160/416: $5$bitselwrite$pos$fv_dcache_rtl.v:457$396[31:0]$1187
+   161/416: $5$bitselwrite$pos$fv_dcache_rtl.v:456$395[31:0]$1186
+   162/416: $5$bitselwrite$pos$fv_dcache_rtl.v:455$394[31:0]$1185
+   163/416: $5$bitselwrite$pos$fv_dcache_rtl.v:454$393[31:0]$1184
+   164/416: $5$bitselwrite$pos$fv_dcache_rtl.v:453$392[31:0]$1183
+   165/416: $5$bitselwrite$pos$fv_dcache_rtl.v:452$391[31:0]$1182
+   166/416: $4$lookahead\lru$878[15:0]$1167
+   167/416: $4$bitselwrite$pos$fv_dcache_rtl.v:444$386[3:0]$1154
+   168/416: $9$lookahead\mshr$880[651:0]$1169
+   169/416: $4$lookahead\dcache_data$879[2367:0]$1168
+   170/416: $4$bitselwrite$pos$fv_dcache_rtl.v:459$398[31:0]$1166
+   171/416: $4$bitselwrite$pos$fv_dcache_rtl.v:458$397[31:0]$1165
+   172/416: $4$bitselwrite$pos$fv_dcache_rtl.v:457$396[31:0]$1164
+   173/416: $4$bitselwrite$pos$fv_dcache_rtl.v:456$395[31:0]$1163
+   174/416: $4$bitselwrite$pos$fv_dcache_rtl.v:455$394[31:0]$1162
+   175/416: $4$bitselwrite$pos$fv_dcache_rtl.v:454$393[31:0]$1161
+   176/416: $4$bitselwrite$pos$fv_dcache_rtl.v:453$392[31:0]$1160
+   177/416: $4$bitselwrite$pos$fv_dcache_rtl.v:452$391[31:0]$1159
+   178/416: $4$bitselwrite$pos$fv_dcache_rtl.v:449$390[3:0]$1158
+   179/416: $4$bitselwrite$pos$fv_dcache_rtl.v:448$389[31:0]$1157
+   180/416: $4$bitselwrite$pos$fv_dcache_rtl.v:447$388[31:0]$1156
+   181/416: $4$bitselwrite$pos$fv_dcache_rtl.v:446$387[31:0]$1155
+   182/416: $8$lookahead\mshr$880[651:0]$1153
+   183/416: $3$lookahead\dcache_data$879[2367:0]$1152
+   184/416: $3$lookahead\lru$878[15:0]$1151
+   185/416: $3$bitselwrite$pos$fv_dcache_rtl.v:459$398[31:0]$1118
+   186/416: $3$bitselwrite$pos$fv_dcache_rtl.v:458$397[31:0]$1117
+   187/416: $3$bitselwrite$pos$fv_dcache_rtl.v:457$396[31:0]$1116
+   188/416: $3$bitselwrite$pos$fv_dcache_rtl.v:456$395[31:0]$1115
+   189/416: $3$bitselwrite$pos$fv_dcache_rtl.v:455$394[31:0]$1114
+   190/416: $3$bitselwrite$pos$fv_dcache_rtl.v:454$393[31:0]$1113
+   191/416: $3$bitselwrite$pos$fv_dcache_rtl.v:453$392[31:0]$1112
+   192/416: $3$bitselwrite$pos$fv_dcache_rtl.v:452$391[31:0]$1111
+   193/416: $3$bitselwrite$pos$fv_dcache_rtl.v:449$390[3:0]$1110
+   194/416: $3$bitselwrite$pos$fv_dcache_rtl.v:448$389[31:0]$1109
+   195/416: $3$bitselwrite$pos$fv_dcache_rtl.v:447$388[31:0]$1108
+   196/416: $3$bitselwrite$pos$fv_dcache_rtl.v:446$387[31:0]$1107
+   197/416: $3$bitselwrite$pos$fv_dcache_rtl.v:444$386[3:0]$1106
+   198/416: $3$bitselwrite$pos$fv_dcache_rtl.v:503$430[31:0]$1150
+   199/416: $3$bitselwrite$pos$fv_dcache_rtl.v:502$429[31:0]$1149
+   200/416: $3$bitselwrite$pos$fv_dcache_rtl.v:501$428[31:0]$1148
+   201/416: $3$bitselwrite$pos$fv_dcache_rtl.v:500$427[31:0]$1147
+   202/416: $3$bitselwrite$pos$fv_dcache_rtl.v:499$426[31:0]$1146
+   203/416: $3$bitselwrite$pos$fv_dcache_rtl.v:498$425[31:0]$1145
+   204/416: $3$bitselwrite$pos$fv_dcache_rtl.v:497$424[31:0]$1144
+   205/416: $3$bitselwrite$pos$fv_dcache_rtl.v:496$423[31:0]$1143
+   206/416: $3$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1142
+   207/416: $3$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1141
+   208/416: $3$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1140
+   209/416: $3$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1139
+   210/416: $3$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1138
+   211/416: $3$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1137
+   212/416: $3$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1136
+   213/416: $3$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1135
+   214/416: $3$bitselwrite$pos$fv_dcache_rtl.v:483$414[3:0]$1134
+   215/416: $3$bitselwrite$pos$fv_dcache_rtl.v:482$413[31:0]$1133
+   216/416: $3$bitselwrite$pos$fv_dcache_rtl.v:481$412[31:0]$1132
+   217/416: $3$bitselwrite$pos$fv_dcache_rtl.v:480$411[31:0]$1131
+   218/416: $3$bitselwrite$pos$fv_dcache_rtl.v:476$410[31:0]$1130
+   219/416: $3$bitselwrite$pos$fv_dcache_rtl.v:475$409[31:0]$1129
+   220/416: $3$bitselwrite$pos$fv_dcache_rtl.v:474$408[31:0]$1128
+   221/416: $3$bitselwrite$pos$fv_dcache_rtl.v:473$407[31:0]$1127
+   222/416: $3$bitselwrite$pos$fv_dcache_rtl.v:472$406[31:0]$1126
+   223/416: $3$bitselwrite$pos$fv_dcache_rtl.v:471$405[31:0]$1125
+   224/416: $3$bitselwrite$pos$fv_dcache_rtl.v:470$404[31:0]$1124
+   225/416: $3$bitselwrite$pos$fv_dcache_rtl.v:469$403[31:0]$1123
+   226/416: $3$bitselwrite$pos$fv_dcache_rtl.v:467$402[3:0]$1122
+   227/416: $3$bitselwrite$pos$fv_dcache_rtl.v:466$401[31:0]$1121
+   228/416: $3$bitselwrite$pos$fv_dcache_rtl.v:465$400[31:0]$1120
+   229/416: $3$bitselwrite$pos$fv_dcache_rtl.v:464$399[31:0]$1119
+   230/416: $7$lookahead\mshr$880[651:0]$1102
+   231/416: $2$lookahead\dcache_data$879[2367:0]$1101
+   232/416: $2$lookahead\lru$878[15:0]$1100
+   233/416: $2$bitselwrite$pos$fv_dcache_rtl.v:503$430[31:0]$1099
+   234/416: $2$bitselwrite$pos$fv_dcache_rtl.v:502$429[31:0]$1098
+   235/416: $2$bitselwrite$pos$fv_dcache_rtl.v:501$428[31:0]$1097
+   236/416: $2$bitselwrite$pos$fv_dcache_rtl.v:500$427[31:0]$1096
+   237/416: $2$bitselwrite$pos$fv_dcache_rtl.v:499$426[31:0]$1095
+   238/416: $2$bitselwrite$pos$fv_dcache_rtl.v:498$425[31:0]$1094
+   239/416: $2$bitselwrite$pos$fv_dcache_rtl.v:497$424[31:0]$1093
+   240/416: $2$bitselwrite$pos$fv_dcache_rtl.v:496$423[31:0]$1092
+   241/416: $2$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1091
+   242/416: $2$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1090
+   243/416: $2$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1089
+   244/416: $2$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1088
+   245/416: $2$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1087
+   246/416: $2$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1086
+   247/416: $2$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1085
+   248/416: $2$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1084
+   249/416: $2$bitselwrite$pos$fv_dcache_rtl.v:483$414[3:0]$1083
+   250/416: $2$bitselwrite$pos$fv_dcache_rtl.v:482$413[31:0]$1082
+   251/416: $2$bitselwrite$pos$fv_dcache_rtl.v:481$412[31:0]$1081
+   252/416: $2$bitselwrite$pos$fv_dcache_rtl.v:480$411[31:0]$1080
+   253/416: $2$bitselwrite$pos$fv_dcache_rtl.v:476$410[31:0]$1079
+   254/416: $2$bitselwrite$pos$fv_dcache_rtl.v:475$409[31:0]$1078
+   255/416: $2$bitselwrite$pos$fv_dcache_rtl.v:474$408[31:0]$1077
+   256/416: $2$bitselwrite$pos$fv_dcache_rtl.v:473$407[31:0]$1076
+   257/416: $2$bitselwrite$pos$fv_dcache_rtl.v:472$406[31:0]$1075
+   258/416: $2$bitselwrite$pos$fv_dcache_rtl.v:471$405[31:0]$1074
+   259/416: $2$bitselwrite$pos$fv_dcache_rtl.v:470$404[31:0]$1073
+   260/416: $2$bitselwrite$pos$fv_dcache_rtl.v:469$403[31:0]$1072
+   261/416: $2$bitselwrite$pos$fv_dcache_rtl.v:467$402[3:0]$1071
+   262/416: $2$bitselwrite$pos$fv_dcache_rtl.v:466$401[31:0]$1070
+   263/416: $2$bitselwrite$pos$fv_dcache_rtl.v:465$400[31:0]$1069
+   264/416: $2$bitselwrite$pos$fv_dcache_rtl.v:464$399[31:0]$1068
+   265/416: $2$bitselwrite$pos$fv_dcache_rtl.v:459$398[31:0]$1067
+   266/416: $2$bitselwrite$pos$fv_dcache_rtl.v:458$397[31:0]$1066
+   267/416: $2$bitselwrite$pos$fv_dcache_rtl.v:457$396[31:0]$1065
+   268/416: $2$bitselwrite$pos$fv_dcache_rtl.v:456$395[31:0]$1064
+   269/416: $2$bitselwrite$pos$fv_dcache_rtl.v:455$394[31:0]$1063
+   270/416: $2$bitselwrite$pos$fv_dcache_rtl.v:454$393[31:0]$1062
+   271/416: $2$bitselwrite$pos$fv_dcache_rtl.v:453$392[31:0]$1061
+   272/416: $2$bitselwrite$pos$fv_dcache_rtl.v:452$391[31:0]$1060
+   273/416: $2$bitselwrite$pos$fv_dcache_rtl.v:449$390[3:0]$1059
+   274/416: $2$bitselwrite$pos$fv_dcache_rtl.v:448$389[31:0]$1058
+   275/416: $2$bitselwrite$pos$fv_dcache_rtl.v:447$388[31:0]$1057
+   276/416: $2$bitselwrite$pos$fv_dcache_rtl.v:446$387[31:0]$1056
+   277/416: $2$bitselwrite$pos$fv_dcache_rtl.v:444$386[3:0]$1055
+   278/416: $2$lookahead\mshr$880[651:0]$1038 [651:489]
+   279/416: $5$lookahead\mshr$880[488:326]$1050
+   280/416: $4$lookahead\mshr$880[325:163]$1046
+   281/416: $3$lookahead\mshr$880[162:0]$1042
+   282/416: $2\sv2v_autoblock_10.i[31:0]
+   283/416: $2$lookahead\mshr$880[651:0]$1038 [488:326]
+   284/416: $2$lookahead\mshr$880[651:0]$1038 [325:163]
+   285/416: $2$lookahead\mshr$880[651:0]$1038 [162:0]
+   286/416: $6$lookahead\mshr$880[651:489]$1054
+   287/416: $1$lookahead\mshr$880[651:0]$1037 [651:489]
+   288/416: $1$lookahead\mshr$880[651:0]$1037 [488:326]
+   289/416: $1$lookahead\mshr$880[651:0]$1037 [325:163]
+   290/416: $1$lookahead\mshr$880[651:0]$1037 [162:0]
+   291/416: $1$lookahead\dcache_data$879[2367:0]$1036 [2367:2294]
+   292/416: $1\sv2v_autoblock_7.s[31:0]
+   293/416: $1$lookahead\lru$878[15:0]$1035 [14]
+   294/416: $1\sv2v_autoblock_7.$for_loop$12[15].sv2v_autoblock_8.w[31:0]$975
+   295/416: $1$lookahead\dcache_data$879[2367:0]$1036 [2293:2220]
+   296/416: $1$lookahead\dcache_data$879[2367:0]$1036 [2219:2146]
+   297/416: $1$lookahead\lru$878[15:0]$1035 [13]
+   298/416: $1\sv2v_autoblock_7.$for_loop$12[14].sv2v_autoblock_8.w[31:0]$974
+   299/416: $1$lookahead\dcache_data$879[2367:0]$1036 [2145:2072]
+   300/416: $1$lookahead\dcache_data$879[2367:0]$1036 [2071:1998]
+   301/416: $1$lookahead\lru$878[15:0]$1035 [12]
+   302/416: $1\sv2v_autoblock_7.$for_loop$12[13].sv2v_autoblock_8.w[31:0]$973
+   303/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1997:1924]
+   304/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1923:1850]
+   305/416: $1$lookahead\lru$878[15:0]$1035 [11]
+   306/416: $1\sv2v_autoblock_7.$for_loop$12[12].sv2v_autoblock_8.w[31:0]$972
+   307/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1849:1776]
+   308/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1775:1702]
+   309/416: $1$lookahead\lru$878[15:0]$1035 [10]
+   310/416: $1\sv2v_autoblock_7.$for_loop$12[11].sv2v_autoblock_8.w[31:0]$971
+   311/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1701:1628]
+   312/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1627:1554]
+   313/416: $1$lookahead\lru$878[15:0]$1035 [9]
+   314/416: $1\sv2v_autoblock_7.$for_loop$12[10].sv2v_autoblock_8.w[31:0]$970
+   315/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1553:1480]
+   316/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1479:1406]
+   317/416: $1$lookahead\lru$878[15:0]$1035 [8]
+   318/416: $1\sv2v_autoblock_7.$for_loop$12[9].sv2v_autoblock_8.w[31:0]$969
+   319/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1405:1332]
+   320/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1331:1258]
+   321/416: $1$lookahead\lru$878[15:0]$1035 [7]
+   322/416: $1\sv2v_autoblock_7.$for_loop$12[8].sv2v_autoblock_8.w[31:0]$968
+   323/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1257:1184]
+   324/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1183:1110]
+   325/416: $1$lookahead\lru$878[15:0]$1035 [6]
+   326/416: $1\sv2v_autoblock_7.$for_loop$12[7].sv2v_autoblock_8.w[31:0]$967
+   327/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1109:1036]
+   328/416: $1$lookahead\dcache_data$879[2367:0]$1036 [1035:962]
+   329/416: $1$lookahead\lru$878[15:0]$1035 [5]
+   330/416: $1\sv2v_autoblock_7.$for_loop$12[6].sv2v_autoblock_8.w[31:0]$966
+   331/416: $1$lookahead\dcache_data$879[2367:0]$1036 [961:888]
+   332/416: $1$lookahead\dcache_data$879[2367:0]$1036 [887:814]
+   333/416: $1$lookahead\lru$878[15:0]$1035 [4]
+   334/416: $1\sv2v_autoblock_7.$for_loop$12[5].sv2v_autoblock_8.w[31:0]$965
+   335/416: $1$lookahead\dcache_data$879[2367:0]$1036 [813:740]
+   336/416: $1$lookahead\dcache_data$879[2367:0]$1036 [739:666]
+   337/416: $1$lookahead\lru$878[15:0]$1035 [3]
+   338/416: $1\sv2v_autoblock_7.$for_loop$12[4].sv2v_autoblock_8.w[31:0]$964
+   339/416: $1$lookahead\dcache_data$879[2367:0]$1036 [665:592]
+   340/416: $1$lookahead\dcache_data$879[2367:0]$1036 [591:518]
+   341/416: $1$lookahead\lru$878[15:0]$1035 [2]
+   342/416: $1\sv2v_autoblock_7.$for_loop$12[3].sv2v_autoblock_8.w[31:0]$963
+   343/416: $1$lookahead\dcache_data$879[2367:0]$1036 [517:444]
+   344/416: $1$lookahead\dcache_data$879[2367:0]$1036 [443:370]
+   345/416: $1$lookahead\lru$878[15:0]$1035 [1]
+   346/416: $1\sv2v_autoblock_7.$for_loop$12[2].sv2v_autoblock_8.w[31:0]$962
+   347/416: $1$lookahead\dcache_data$879[2367:0]$1036 [369:296]
+   348/416: $1$lookahead\dcache_data$879[2367:0]$1036 [295:222]
+   349/416: $1$lookahead\lru$878[15:0]$1035 [0]
+   350/416: $1\sv2v_autoblock_7.$for_loop$12[1].sv2v_autoblock_8.w[31:0]$961
+   351/416: $1$lookahead\dcache_data$879[2367:0]$1036 [221:148]
+   352/416: $1$lookahead\dcache_data$879[2367:0]$1036 [147:74]
+   353/416: $1\sv2v_autoblock_9.i[31:0]
+   354/416: $1\sv2v_autoblock_7.$for_loop$12[0].sv2v_autoblock_8.w[31:0]$960
+   355/416: $1$lookahead\dcache_data$879[2367:0]$1036 [73:0]
+   356/416: $1$lookahead\lru$878[15:0]$1035 [15]
+   357/416: $1$bitselwrite$pos$fv_dcache_rtl.v:531$444[31:0]$1034
+   358/416: $1$bitselwrite$pos$fv_dcache_rtl.v:530$443[3:0]$1033
+   359/416: $1$bitselwrite$pos$fv_dcache_rtl.v:529$442[31:0]$1032
+   360/416: $1$bitselwrite$pos$fv_dcache_rtl.v:528$441[31:0]$1031
+   361/416: $1$bitselwrite$pos$fv_dcache_rtl.v:527$440[31:0]$1030
+   362/416: $1$bitselwrite$pos$fv_dcache_rtl.v:524$439[31:0]$1029
+   363/416: $1$bitselwrite$pos$fv_dcache_rtl.v:523$438[31:0]$1028
+   364/416: $1$bitselwrite$pos$fv_dcache_rtl.v:522$437[3:0]$1027
+   365/416: $1$bitselwrite$pos$fv_dcache_rtl.v:521$436[31:0]$1026
+   366/416: $1$bitselwrite$pos$fv_dcache_rtl.v:520$435[31:0]$1025
+   367/416: $1$bitselwrite$pos$fv_dcache_rtl.v:519$434[31:0]$1024
+   368/416: $1$bitselwrite$pos$fv_dcache_rtl.v:515$433[31:0]$1023
+   369/416: $1$bitselwrite$pos$fv_dcache_rtl.v:511$432[31:0]$1022
+   370/416: $1$bitselwrite$pos$fv_dcache_rtl.v:510$431[31:0]$1021
+   371/416: $1$bitselwrite$pos$fv_dcache_rtl.v:503$430[31:0]$1020
+   372/416: $1$bitselwrite$pos$fv_dcache_rtl.v:502$429[31:0]$1019
+   373/416: $1$bitselwrite$pos$fv_dcache_rtl.v:501$428[31:0]$1018
+   374/416: $1$bitselwrite$pos$fv_dcache_rtl.v:500$427[31:0]$1017
+   375/416: $1$bitselwrite$pos$fv_dcache_rtl.v:499$426[31:0]$1016
+   376/416: $1$bitselwrite$pos$fv_dcache_rtl.v:498$425[31:0]$1015
+   377/416: $1$bitselwrite$pos$fv_dcache_rtl.v:497$424[31:0]$1014
+   378/416: $1$bitselwrite$pos$fv_dcache_rtl.v:496$423[31:0]$1013
+   379/416: $1$bitselwrite$pos$fv_dcache_rtl.v:492$422[31:0]$1012
+   380/416: $1$bitselwrite$pos$fv_dcache_rtl.v:491$421[31:0]$1011
+   381/416: $1$bitselwrite$pos$fv_dcache_rtl.v:490$420[31:0]$1010
+   382/416: $1$bitselwrite$pos$fv_dcache_rtl.v:489$419[31:0]$1009
+   383/416: $1$bitselwrite$pos$fv_dcache_rtl.v:488$418[31:0]$1008
+   384/416: $1$bitselwrite$pos$fv_dcache_rtl.v:487$417[31:0]$1007
+   385/416: $1$bitselwrite$pos$fv_dcache_rtl.v:486$416[31:0]$1006
+   386/416: $1$bitselwrite$pos$fv_dcache_rtl.v:485$415[31:0]$1005
+   387/416: $1$bitselwrite$pos$fv_dcache_rtl.v:483$414[3:0]$1004
+   388/416: $1$bitselwrite$pos$fv_dcache_rtl.v:482$413[31:0]$1003
+   389/416: $1$bitselwrite$pos$fv_dcache_rtl.v:481$412[31:0]$1002
+   390/416: $1$bitselwrite$pos$fv_dcache_rtl.v:480$411[31:0]$1001
+   391/416: $1$bitselwrite$pos$fv_dcache_rtl.v:476$410[31:0]$1000
+   392/416: $1$bitselwrite$pos$fv_dcache_rtl.v:475$409[31:0]$999
+   393/416: $1$bitselwrite$pos$fv_dcache_rtl.v:474$408[31:0]$998
+   394/416: $1$bitselwrite$pos$fv_dcache_rtl.v:473$407[31:0]$997
+   395/416: $1$bitselwrite$pos$fv_dcache_rtl.v:472$406[31:0]$996
+   396/416: $1$bitselwrite$pos$fv_dcache_rtl.v:471$405[31:0]$995
+   397/416: $1$bitselwrite$pos$fv_dcache_rtl.v:470$404[31:0]$994
+   398/416: $1$bitselwrite$pos$fv_dcache_rtl.v:469$403[31:0]$993
+   399/416: $1$bitselwrite$pos$fv_dcache_rtl.v:467$402[3:0]$992
+   400/416: $1$bitselwrite$pos$fv_dcache_rtl.v:466$401[31:0]$991
+   401/416: $1$bitselwrite$pos$fv_dcache_rtl.v:465$400[31:0]$990
+   402/416: $1$bitselwrite$pos$fv_dcache_rtl.v:464$399[31:0]$989
+   403/416: $1$bitselwrite$pos$fv_dcache_rtl.v:459$398[31:0]$988
+   404/416: $1$bitselwrite$pos$fv_dcache_rtl.v:458$397[31:0]$987
+   405/416: $1$bitselwrite$pos$fv_dcache_rtl.v:457$396[31:0]$986
+   406/416: $1$bitselwrite$pos$fv_dcache_rtl.v:456$395[31:0]$985
+   407/416: $1$bitselwrite$pos$fv_dcache_rtl.v:455$394[31:0]$984
+   408/416: $1$bitselwrite$pos$fv_dcache_rtl.v:454$393[31:0]$983
+   409/416: $1$bitselwrite$pos$fv_dcache_rtl.v:453$392[31:0]$982
+   410/416: $1$bitselwrite$pos$fv_dcache_rtl.v:452$391[31:0]$981
+   411/416: $1$bitselwrite$pos$fv_dcache_rtl.v:449$390[3:0]$980
+   412/416: $1$bitselwrite$pos$fv_dcache_rtl.v:448$389[31:0]$979
+   413/416: $1$bitselwrite$pos$fv_dcache_rtl.v:447$388[31:0]$978
+   414/416: $1$bitselwrite$pos$fv_dcache_rtl.v:446$387[31:0]$977
+   415/416: $1$bitselwrite$pos$fv_dcache_rtl.v:444$386[3:0]$976
+   416/416: $1\sv2v_autoblock_10.i[31:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+     1/11: $3\vc_insert_data[63:0]
+     2/11: $3\vc_insert_key[12:0]
+     3/11: $3\vc_insert_en[0:0]
+     4/11: $2\vc_insert_data[63:0]
+     5/11: $2\vc_insert_key[12:0]
+     6/11: $2\vc_insert_en[0:0]
+     7/11: $1\vc_insert_data[63:0]
+     8/11: $1\vc_insert_key[12:0]
+     9/11: $1\vc_insert_en[0:0]
+    10/11: $1\vc_remove_idx[1:0]
+    11/11: $1\vc_remove_en[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:366$629'.
+     1/69: $3\rsp[40:0] [40]
+     2/69: $4\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:0]$780 [15:8]
+     3/69: $4\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:0]$780 [7:0]
+     4/69: $6\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:16]$796
+     5/69: $5\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:8]$786
+     6/69: $4\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:0]$780 [31:16]
+     7/69: $3\rsp[40:0] [3:0]
+     8/69: $3\rsp[40:0] [7:4]
+     9/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.$result[31:0]$760
+    10/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:0]$766
+    11/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.c[63:0]$765
+    12/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.rd_unsigned[0:0]$764
+    13/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.mem_size[1:0]$763
+    14/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.addr[31:0]$762
+    15/69: $3\extract_load_data$func$fv_dcache_rtl.v:384$385.line[63:0]$761
+    16/69: $3\rsp[40:0] [39:8]
+    17/69: $2\rsp[40:0] [40]
+    18/69: $3\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:0]$723 [15:8]
+    19/69: $3\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:0]$723 [7:0]
+    20/69: $5\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:16]$739
+    21/69: $4\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:8]$729
+    22/69: $3\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:0]$723 [31:16]
+    23/69: $2\rsp[40:0] [3:0]
+    24/69: $2\rsp[40:0] [7:4]
+    25/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.$result[31:0]$709
+    26/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:0]$715
+    27/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.c[63:0]$714
+    28/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.rd_unsigned[0:0]$713
+    29/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.mem_size[1:0]$712
+    30/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.addr[31:0]$711
+    31/69: $2\extract_load_data$func$fv_dcache_rtl.v:378$384.line[63:0]$710
+    32/69: $2\rsp[40:0] [39:8]
+    33/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:0]$722
+    34/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.c[63:0]$721
+    35/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.rd_unsigned[0:0]$720
+    36/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.mem_size[1:0]$719
+    37/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.addr[31:0]$718
+    38/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.line[63:0]$717
+    39/69: $2\extract_load_data$func$fv_dcache_rtl.v:384$385.$result[31:0]$716
+    40/69: $1\rsp[40:0] [40]
+    41/69: $2\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:0]$682 [15:8]
+    42/69: $2\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:0]$682 [7:0]
+    43/69: $4\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:16]$698
+    44/69: $3\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:8]$688
+    45/69: $2\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:0]$682 [31:16]
+    46/69: $1\rsp[40:0] [3:0]
+    47/69: $1\rsp[40:0] [7:4]
+    48/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.$result[31:0]$654
+    49/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.data_out[31:0]$660
+    50/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.c[63:0]$659
+    51/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.rd_unsigned[0:0]$658
+    52/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.mem_size[1:0]$657
+    53/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.addr[31:0]$656
+    54/69: $1\extract_load_data$func$fv_dcache_rtl.v:372$383.line[63:0]$655
+    55/69: $1\rsp[40:0] [39:8]
+    56/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.data_out[31:0]$674
+    57/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.c[63:0]$673
+    58/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.rd_unsigned[0:0]$672
+    59/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.mem_size[1:0]$671
+    60/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.addr[31:0]$670
+    61/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.line[63:0]$669
+    62/69: $1\extract_load_data$func$fv_dcache_rtl.v:384$385.$result[31:0]$668
+    63/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.data_out[31:0]$667
+    64/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.c[63:0]$666
+    65/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.rd_unsigned[0:0]$665
+    66/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.mem_size[1:0]$664
+    67/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.addr[31:0]$663
+    68/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.line[63:0]$662
+    69/69: $1\extract_load_data$func$fv_dcache_rtl.v:378$384.$result[31:0]$661
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:354$620'.
+     1/4: $4\mshr_any_store_pending[0:0]
+     2/4: $3\mshr_any_store_pending[0:0]
+     3/4: $2\mshr_any_store_pending[0:0]
+     4/4: $1\mshr_any_store_pending[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:336$603'.
+     1/6: $2\proc2Dmem_data[63:0]
+     2/6: $2\proc2Dmem_addr[31:0]
+     3/6: $2\proc2Dmem_command[1:0]
+     4/6: $1\proc2Dmem_data[63:0]
+     5/6: $1\proc2Dmem_addr[31:0]
+     6/6: $1\proc2Dmem_command[1:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:302$575'.
+     1/9: $9\req_ready[0:0]
+     2/9: $8\req_ready[0:0]
+     3/9: $7\req_ready[0:0]
+     4/9: $6\req_ready[0:0]
+     5/9: $5\req_ready[0:0]
+     6/9: $4\req_ready[0:0]
+     7/9: $3\req_ready[0:0]
+     8/9: $2\req_ready[0:0]
+     9/9: $1\req_ready[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:280$533'.
+     1/11: $5\mshr_resp_idx[1:0]
+     2/11: $5\mshr_resp_match[0:0]
+     3/11: $4\mshr_resp_idx[1:0]
+     4/11: $4\mshr_resp_match[0:0]
+     5/11: $3\mshr_resp_idx[1:0]
+     6/11: $3\mshr_resp_match[0:0]
+     7/11: $2\mshr_resp_idx[1:0]
+     8/11: $2\mshr_resp_match[0:0]
+     9/11: $1\sv2v_autoblock_5.i[31:0]
+    10/11: $1\mshr_resp_idx[1:0]
+    11/11: $1\mshr_resp_match[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+     1/24: $8\mshr_drive_cmd[1:0]
+     2/24: $8\mshr_drive_idx[1:0]
+     3/24: $8\mshr_drive_bus[0:0]
+     4/24: $7\mshr_drive_cmd[1:0]
+     5/24: $7\mshr_drive_idx[1:0]
+     6/24: $7\mshr_drive_bus[0:0]
+     7/24: $6\mshr_drive_cmd[1:0]
+     8/24: $6\mshr_drive_idx[1:0]
+     9/24: $6\mshr_drive_bus[0:0]
+    10/24: $5\mshr_drive_cmd[1:0]
+    11/24: $5\mshr_drive_idx[1:0]
+    12/24: $5\mshr_drive_bus[0:0]
+    13/24: $4\mshr_drive_cmd[1:0]
+    14/24: $4\mshr_drive_idx[1:0]
+    15/24: $4\mshr_drive_bus[0:0]
+    16/24: $3\mshr_drive_cmd[1:0]
+    17/24: $3\mshr_drive_idx[1:0]
+    18/24: $3\mshr_drive_bus[0:0]
+    19/24: $2\mshr_drive_cmd[1:0]
+    20/24: $2\mshr_drive_idx[1:0]
+    21/24: $2\mshr_drive_bus[0:0]
+    22/24: $1\mshr_drive_cmd[1:0]
+    23/24: $1\mshr_drive_idx[1:0]
+    24/24: $1\mshr_drive_bus[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:239$487'.
+     1/4: $4\mshr_inflight_line_conflict[0:0]
+     2/4: $3\mshr_inflight_line_conflict[0:0]
+     3/4: $2\mshr_inflight_line_conflict[0:0]
+     4/4: $1\mshr_inflight_line_conflict[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:224$474'.
+     1/8: $4\mshr_free_idx[1:0]
+     2/8: $4\mshr_has_free[0:0]
+     3/8: $3\mshr_free_idx[1:0]
+     4/8: $3\mshr_has_free[0:0]
+     5/8: $2\mshr_free_idx[1:0]
+     6/8: $2\mshr_has_free[0:0]
+     7/8: $1\mshr_free_idx[1:0]
+     8/8: $1\mshr_has_free[0:0]
+Creating decoders for process `\dcache.$proc$fv_dcache_rtl.v:142$459'.
+     1/2: $2\victim_way[0:0]
+     2/2: $1\victim_way[0:0]
+Creating decoders for process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:795$379'.
+Creating decoders for process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:787$363'.
+     1/3: $1\ref_extract$func$fv_dcache_rtl.v:787$40.$result[31:0]$376
+     2/3: $1\ref_extract$func$fv_dcache_rtl.v:787$40.h[15:0]$374
+     3/3: $1\ref_extract$func$fv_dcache_rtl.v:787$40.b[7:0]$373
+Creating decoders for process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+     1/102: $4\ref_extract$func$fv_dcache_rtl.v:781$38.$result[31:0]$317
+     2/102: $4\ref_extract$func$fv_dcache_rtl.v:781$38.h[15:0]$315
+     3/102: $4\ref_extract$func$fv_dcache_rtl.v:781$38.b[7:0]$314
+     4/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.$result[31:0]$306
+     5/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.w[31:0]$313
+     6/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.h[15:0]$312
+     7/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.b[7:0]$311
+     8/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.rd_u[0:0]$310
+     9/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.msz[1:0]$309
+    10/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.addr[31:0]$308
+    11/102: $3\ref_extract$func$fv_dcache_rtl.v:781$38.line[63:0]$307
+    12/102: $4$lookahead\inflight_lsq_mask$143[15:0]$288
+    13/102: $3$bitselwrite$pos$fv_dcache_rtl.v:776$37[3:0]$287
+    14/102: $3$lookahead\inflight_lsq_mask$143[15:0]$275
+    15/102: $3$bitselwrite$pos$fv_dcache_rtl.v:774$36[3:0]$274
+    16/102: $2$lookahead\inflight_lsq_mask$143[15:0]$273
+    17/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.w[31:0]$272
+    18/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.h[15:0]$271
+    19/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.b[7:0]$270
+    20/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.rd_u[0:0]$269
+    21/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.msz[1:0]$268
+    22/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.addr[31:0]$267
+    23/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.line[63:0]$266
+    24/102: $2\ref_extract$func$fv_dcache_rtl.v:781$38.$result[31:0]$265
+    25/102: $2$bitselwrite$pos$fv_dcache_rtl.v:776$37[3:0]$264
+    26/102: $2$bitselwrite$pos$fv_dcache_rtl.v:774$36[3:0]$263
+    27/102: $6\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$262 [63:32]
+    28/102: $6\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$262 [31:0]
+    29/102: $5\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$261 [47:32]
+    30/102: $5\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$261 [31:16]
+    31/102: $5\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$261 [63:48]
+    32/102: $5\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$261 [15:0]
+    33/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [55:48]
+    34/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [47:40]
+    35/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [31:24]
+    36/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [15:8]
+    37/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [63:56]
+    38/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [23:16]
+    39/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [39:32]
+    40/102: $4\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$260 [7:0]
+    41/102: $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259
+    42/102: $2\ref_merge$func$fv_dcache_rtl.v:767$35.$result[63:0]$253
+    43/102: $2\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$258
+    44/102: $2\ref_merge$func$fv_dcache_rtl.v:767$35.msz[1:0]$257
+    45/102: $2\ref_merge$func$fv_dcache_rtl.v:767$35.sdata[31:0]$256
+    46/102: $2\ref_merge$func$fv_dcache_rtl.v:767$35.addr[31:0]$255
+    47/102: $2\ref_merge$func$fv_dcache_rtl.v:767$35.line[63:0]$254
+    48/102: $3$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$226
+    49/102: $3$memwr$\tag_data$fv_dcache_rtl.v:759$45_DATA[63:0]$225
+    50/102: $3$memwr$\tag_data$fv_dcache_rtl.v:759$45_ADDR[2:0]$224
+    51/102: $3$lookahead\tag_is_watched$142[3:0]$228
+    52/102: $3$bitselwrite$pos$fv_dcache_rtl.v:758$34[2:0]$223
+    53/102: $4$lookahead\tag_busy$141[3:0]$227
+    54/102: $3$bitselwrite$pos$fv_dcache_rtl.v:757$33[2:0]$222
+    55/102: $2$lookahead\tag_is_watched$142[3:0]$220
+    56/102: $3$lookahead\tag_busy$141[3:0]$219
+    57/102: $2$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$218
+    58/102: $2$memwr$\tag_data$fv_dcache_rtl.v:759$45_DATA[63:0]$217
+    59/102: $2$memwr$\tag_data$fv_dcache_rtl.v:759$45_ADDR[2:0]$216
+    60/102: $2$bitselwrite$pos$fv_dcache_rtl.v:758$34[2:0]$215
+    61/102: $2$bitselwrite$pos$fv_dcache_rtl.v:757$33[2:0]$214
+    62/102: $2$lookahead\tag_busy$141[3:0]$204
+    63/102: $2$bitselwrite$pos$fv_dcache_rtl.v:754$32[2:0]$203
+    64/102: $1$lookahead\inflight_lsq_mask$143[15:0]$202
+    65/102: $1\sv2v_autoblock_1.t[31:0]
+    66/102: $1$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$196
+    67/102: $1$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$195
+    68/102: $1$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$194
+    69/102: $1$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$193
+    70/102: $1$lookahead\tag_is_watched$142[3:0]$201
+    71/102: $1$lookahead\tag_busy$141[3:0]$200
+    72/102: $0\prev_flush[0:0]
+    73/102: $0\past_valid[0:0]
+    74/102: $1$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$199
+    75/102: $1$memwr$\tag_data$fv_dcache_rtl.v:759$45_DATA[63:0]$198
+    76/102: $1$memwr$\tag_data$fv_dcache_rtl.v:759$45_ADDR[2:0]$197
+    77/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.w[31:0]$192
+    78/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.h[15:0]$191
+    79/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.b[7:0]$190
+    80/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.rd_u[0:0]$189
+    81/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.msz[1:0]$188
+    82/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.addr[31:0]$187
+    83/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.line[63:0]$186
+    84/102: $1\ref_extract$func$fv_dcache_rtl.v:781$38.$result[31:0]$185
+    85/102: $1$bitselwrite$pos$fv_dcache_rtl.v:776$37[3:0]$184
+    86/102: $1$bitselwrite$pos$fv_dcache_rtl.v:774$36[3:0]$183
+    87/102: $1\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$182
+    88/102: $1\ref_merge$func$fv_dcache_rtl.v:767$35.msz[1:0]$181
+    89/102: $1\ref_merge$func$fv_dcache_rtl.v:767$35.sdata[31:0]$180
+    90/102: $1\ref_merge$func$fv_dcache_rtl.v:767$35.addr[31:0]$179
+    91/102: $1\ref_merge$func$fv_dcache_rtl.v:767$35.line[63:0]$178
+    92/102: $1\ref_merge$func$fv_dcache_rtl.v:767$35.$result[63:0]$177
+    93/102: $1$bitselwrite$pos$fv_dcache_rtl.v:758$34[2:0]$176
+    94/102: $1$bitselwrite$pos$fv_dcache_rtl.v:757$33[2:0]$175
+    95/102: $1$bitselwrite$pos$fv_dcache_rtl.v:754$32[2:0]$174
+    96/102: $0\pend_ld_lsq_idx[3:0]
+    97/102: $0\pend_ld_rob_tag[3:0]
+    98/102: $0\pend_ld_expect[31:0]
+    99/102: $0\pend_ld_valid[0:0]
+   100/102: $0\mem_line[63:0]
+   101/102: $0\shadow_line[63:0]
+   102/102: $0\watched_key[12:0]
+Creating decoders for process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:591$46'.
+Creating decoders for process `\fv_dcache_top.$proc$fv_dcache_top.v:45$31'.
+Creating decoders for process `\fv_dcache_top.$proc$fv_dcache_top.v:48$18'.
+     1/9: $cover$fv_dcache_top.v:61$30_EN
+     2/9: $cover$fv_dcache_top.v:60$29_EN
+     3/9: $cover$fv_dcache_top.v:59$28_EN
+     4/9: $cover$fv_dcache_top.v:58$27_EN
+     5/9: $assert$fv_dcache_top.v:57$26_EN
+     6/9: $assert$fv_dcache_top.v:56$25_EN
+     7/9: $assert$fv_dcache_top.v:55$24_EN
+     8/9: $assume$fv_dcache_top.v:50$20_EN
+     9/9: $assume$fv_dcache_top.v:49$19_EN
+Creating decoders for process `\fv_dcache_top.$proc$fv_dcache_top.v:46$17'.
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\victim_cache.\_sv2v_0' from process `\victim_cache.$proc$fv_dcache_rtl.v:88$2332'.
+No latch inferred for signal `\victim_cache.\sv2v_autoblock_3.i' from process `\victim_cache.$proc$fv_dcache_rtl.v:54$2258'.
+No latch inferred for signal `\victim_cache.\dup_vec' from process `\victim_cache.$proc$fv_dcache_rtl.v:54$2258'.
+No latch inferred for signal `\victim_cache.\sv2v_autoblock_2.i' from process `\victim_cache.$proc$fv_dcache_rtl.v:39$2251'.
+No latch inferred for signal `\victim_cache.\lookup_idx' from process `\victim_cache.$proc$fv_dcache_rtl.v:39$2251'.
+No latch inferred for signal `\victim_cache.\sv2v_autoblock_1.i' from process `\victim_cache.$proc$fv_dcache_rtl.v:30$2238'.
+No latch inferred for signal `\victim_cache.\hit_vec' from process `\victim_cache.$proc$fv_dcache_rtl.v:30$2238'.
+No latch inferred for signal `\dcache.\_sv2v_0' from process `\dcache.$proc$fv_dcache_rtl.v:535$2233'.
+No latch inferred for signal `\dcache.\merge_store_data$func$fv_dcache_rtl.v:299$382.$result' from process `\dcache.$proc$fv_dcache_rtl.v:299$2173'.
+No latch inferred for signal `\dcache.\merge_store_data$func$fv_dcache_rtl.v:221$381.$result' from process `\dcache.$proc$fv_dcache_rtl.v:221$2128'.
+No latch inferred for signal `\dcache.\merge_store_data$func$fv_dcache_rtl.v:219$380.$result' from process `\dcache.$proc$fv_dcache_rtl.v:219$2076'.
+No latch inferred for signal `\dcache.\vc_remove_en' from process `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+No latch inferred for signal `\dcache.\vc_remove_idx' from process `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+No latch inferred for signal `\dcache.\vc_insert_en' from process `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+No latch inferred for signal `\dcache.\vc_insert_key' from process `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+No latch inferred for signal `\dcache.\vc_insert_data' from process `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+No latch inferred for signal `\dcache.\rsp' from process `\dcache.$proc$fv_dcache_rtl.v:366$629'.
+No latch inferred for signal `\dcache.\mshr_any_store_pending' from process `\dcache.$proc$fv_dcache_rtl.v:354$620'.
+No latch inferred for signal `\dcache.\sv2v_autoblock_6.i' from process `\dcache.$proc$fv_dcache_rtl.v:354$620'.
+No latch inferred for signal `\dcache.\proc2Dmem_command' from process `\dcache.$proc$fv_dcache_rtl.v:336$603'.
+No latch inferred for signal `\dcache.\proc2Dmem_addr' from process `\dcache.$proc$fv_dcache_rtl.v:336$603'.
+No latch inferred for signal `\dcache.\proc2Dmem_data' from process `\dcache.$proc$fv_dcache_rtl.v:336$603'.
+No latch inferred for signal `\dcache.\req_ready' from process `\dcache.$proc$fv_dcache_rtl.v:302$575'.
+No latch inferred for signal `\dcache.\mshr_resp_match' from process `\dcache.$proc$fv_dcache_rtl.v:280$533'.
+No latch inferred for signal `\dcache.\mshr_resp_idx' from process `\dcache.$proc$fv_dcache_rtl.v:280$533'.
+Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [1:0]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7724
+Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [2]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:557:proc_dlatch$7733
+Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [31:3]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7736
+No latch inferred for signal `\dcache.\mshr_drive_bus' from process `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+No latch inferred for signal `\dcache.\mshr_drive_idx' from process `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+No latch inferred for signal `\dcache.\mshr_drive_cmd' from process `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+No latch inferred for signal `\dcache.\sv2v_autoblock_3.i' from process `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+No latch inferred for signal `\dcache.\sv2v_autoblock_4.i' from process `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+No latch inferred for signal `\dcache.\mshr_inflight_line_conflict' from process `\dcache.$proc$fv_dcache_rtl.v:239$487'.
+No latch inferred for signal `\dcache.\sv2v_autoblock_2.i' from process `\dcache.$proc$fv_dcache_rtl.v:239$487'.
+No latch inferred for signal `\dcache.\mshr_has_free' from process `\dcache.$proc$fv_dcache_rtl.v:224$474'.
+No latch inferred for signal `\dcache.\mshr_free_idx' from process `\dcache.$proc$fv_dcache_rtl.v:224$474'.
+No latch inferred for signal `\dcache.\sv2v_autoblock_1.i' from process `\dcache.$proc$fv_dcache_rtl.v:224$474'.
+No latch inferred for signal `\dcache.\victim_way' from process `\dcache.$proc$fv_dcache_rtl.v:142$459'.
+No latch inferred for signal `\fv_dcache_wrap.\_sv2v_0' from process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:795$379'.
+No latch inferred for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:787$39.$result' from process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:787$363'.
+No latch inferred for signal `\fv_dcache_wrap.\req' from process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:591$46'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\victim_cache.\sv2v_autoblock_4.i' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7737' with positive edge clock.
+Creating register for signal `\victim_cache.\sv2v_autoblock_5.i' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7738' with positive edge clock.
+Creating register for signal `\victim_cache.\entries' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7739' with positive edge clock.
+Creating register for signal `\victim_cache.\wr_ptr' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7740' with positive edge clock.
+Creating register for signal `\victim_cache.$bitselwrite$pos$fv_dcache_rtl.v:74$2234' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7741' with positive edge clock.
+Creating register for signal `\victim_cache.$bitselwrite$pos$fv_dcache_rtl.v:82$2235' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7742' with positive edge clock.
+Creating register for signal `\victim_cache.$bitselwrite$pos$fv_dcache_rtl.v:83$2236' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7743' with positive edge clock.
+Creating register for signal `\victim_cache.$bitselwrite$pos$fv_dcache_rtl.v:84$2237' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7744' with positive edge clock.
+Creating register for signal `\victim_cache.$lookahead\entries$2271' using process `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+  created $dff cell `$procdff$7745' with positive edge clock.
+Creating register for signal `\dcache.\dcache_data' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7746' with positive edge clock.
+Creating register for signal `\dcache.\lru' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7747' with positive edge clock.
+Creating register for signal `\dcache.\mshr' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7748' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.s' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7749' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[0].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7750' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[1].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7751' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[2].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7752' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[3].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7753' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[4].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7754' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[5].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7755' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[6].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7756' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[7].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7757' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[8].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7758' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[9].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7759' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[10].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7760' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[11].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7761' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[12].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7762' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[13].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7763' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[14].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7764' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_7.$for_loop$12[15].sv2v_autoblock_8.w' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7765' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_9.i' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7766' with positive edge clock.
+Creating register for signal `\dcache.\sv2v_autoblock_10.i' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7767' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:444$386' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7768' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:446$387' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7769' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:447$388' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7770' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:448$389' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7771' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:449$390' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7772' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:452$391' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7773' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:453$392' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7774' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:454$393' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7775' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:455$394' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7776' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:456$395' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7777' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:457$396' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7778' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:458$397' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7779' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:459$398' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7780' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:464$399' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7781' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:465$400' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7782' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:466$401' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7783' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:467$402' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7784' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:469$403' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7785' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:470$404' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7786' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:471$405' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7787' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:472$406' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7788' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:473$407' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7789' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:474$408' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7790' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:475$409' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7791' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:476$410' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7792' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:480$411' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7793' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:481$412' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7794' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:482$413' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7795' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:483$414' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7796' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:485$415' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7797' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:486$416' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7798' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:487$417' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7799' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:488$418' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7800' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:489$419' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7801' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:490$420' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7802' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:491$421' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7803' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:492$422' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7804' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:496$423' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7805' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:497$424' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7806' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:498$425' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7807' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:499$426' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7808' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:500$427' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7809' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:501$428' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7810' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:502$429' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7811' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:503$430' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7812' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:510$431' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7813' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:511$432' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7814' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:515$433' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7815' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:519$434' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7816' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:520$435' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7817' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:521$436' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7818' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:522$437' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7819' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:523$438' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7820' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:524$439' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7821' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:527$440' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7822' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:528$441' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7823' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:529$442' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7824' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:530$443' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7825' with positive edge clock.
+Creating register for signal `\dcache.$bitselwrite$pos$fv_dcache_rtl.v:531$444' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7826' with positive edge clock.
+Creating register for signal `\dcache.$lookahead\lru$878' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7827' with positive edge clock.
+Creating register for signal `\dcache.$lookahead\dcache_data$879' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7828' with positive edge clock.
+Creating register for signal `\dcache.$lookahead\mshr$880' using process `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+  created $dff cell `$procdff$7829' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\watched_key' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7830' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\shadow_line' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7831' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\mem_line' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7832' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\tag_busy' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7833' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\tag_is_watched' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7834' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\past_valid' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7835' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\prev_flush' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7836' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\pend_ld_valid' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7837' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\pend_ld_expect' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7838' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\pend_ld_rob_tag' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7839' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\pend_ld_lsq_idx' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7840' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\inflight_lsq_mask' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7841' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\sv2v_autoblock_1.t' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7842' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$bitselwrite$pos$fv_dcache_rtl.v:754$32' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7843' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$bitselwrite$pos$fv_dcache_rtl.v:757$33' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7844' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$bitselwrite$pos$fv_dcache_rtl.v:758$34' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7845' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_merge$func$fv_dcache_rtl.v:767$35.$result' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7846' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_merge$func$fv_dcache_rtl.v:767$35.line' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7847' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_merge$func$fv_dcache_rtl.v:767$35.addr' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7848' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_merge$func$fv_dcache_rtl.v:767$35.sdata' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7849' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_merge$func$fv_dcache_rtl.v:767$35.msz' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7850' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_merge$func$fv_dcache_rtl.v:767$35.res' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7851' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$bitselwrite$pos$fv_dcache_rtl.v:774$36' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7852' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$bitselwrite$pos$fv_dcache_rtl.v:776$37' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7853' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.$result' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7854' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.line' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7855' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.addr' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7856' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.msz' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7857' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.rd_u' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7858' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.b' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7859' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.h' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7860' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.\ref_extract$func$fv_dcache_rtl.v:781$38.w' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7861' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7862' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7863' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7864' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7865' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:759$45_ADDR' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7866' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:759$45_DATA' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7867' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7868' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$lookahead\tag_busy$141' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7869' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$lookahead\tag_is_watched$142' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7870' with positive edge clock.
+Creating register for signal `\fv_dcache_wrap.$lookahead\inflight_lsq_mask$143' using process `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+  created $dff cell `$procdff$7871' with positive edge clock.
+Creating register for signal `\fv_dcache_top.\f_init' using process `\fv_dcache_top.$proc$fv_dcache_top.v:46$17'.
+  created $dff cell `$procdff$7872' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `victim_cache.$proc$fv_dcache_rtl.v:88$2332'.
+Found and cleaned up 7 empty switches in `\victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+Removing empty process `victim_cache.$proc$fv_dcache_rtl.v:63$2272'.
+Removing empty process `victim_cache.$proc$fv_dcache_rtl.v:54$2258'.
+Found and cleaned up 4 empty switches in `\victim_cache.$proc$fv_dcache_rtl.v:39$2251'.
+Removing empty process `victim_cache.$proc$fv_dcache_rtl.v:39$2251'.
+Removing empty process `victim_cache.$proc$fv_dcache_rtl.v:30$2238'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:535$2233'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:299$2173'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:299$2173'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:221$2128'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:221$2128'.
+Found and cleaned up 1 empty switch in `\dcache.$proc$fv_dcache_rtl.v:219$2076'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:219$2076'.
+Found and cleaned up 20 empty switches in `\dcache.$proc$fv_dcache_rtl.v:414$881'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:414$881'.
+Found and cleaned up 3 empty switches in `\dcache.$proc$fv_dcache_rtl.v:391$828'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:391$828'.
+Found and cleaned up 12 empty switches in `\dcache.$proc$fv_dcache_rtl.v:366$629'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:366$629'.
+Found and cleaned up 4 empty switches in `\dcache.$proc$fv_dcache_rtl.v:354$620'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:354$620'.
+Found and cleaned up 2 empty switches in `\dcache.$proc$fv_dcache_rtl.v:336$603'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:336$603'.
+Found and cleaned up 9 empty switches in `\dcache.$proc$fv_dcache_rtl.v:302$575'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:302$575'.
+Found and cleaned up 5 empty switches in `\dcache.$proc$fv_dcache_rtl.v:280$533'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:280$533'.
+Found and cleaned up 8 empty switches in `\dcache.$proc$fv_dcache_rtl.v:253$508'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:253$508'.
+Found and cleaned up 4 empty switches in `\dcache.$proc$fv_dcache_rtl.v:239$487'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:239$487'.
+Found and cleaned up 4 empty switches in `\dcache.$proc$fv_dcache_rtl.v:224$474'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:224$474'.
+Found and cleaned up 2 empty switches in `\dcache.$proc$fv_dcache_rtl.v:142$459'.
+Removing empty process `dcache.$proc$fv_dcache_rtl.v:142$459'.
+Removing empty process `fv_dcache_wrap.$proc$fv_dcache_rtl.v:795$379'.
+Found and cleaned up 3 empty switches in `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:787$363'.
+Removing empty process `fv_dcache_wrap.$proc$fv_dcache_rtl.v:787$363'.
+Found and cleaned up 19 empty switches in `\fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+Removing empty process `fv_dcache_wrap.$proc$fv_dcache_rtl.v:730$144'.
+Removing empty process `fv_dcache_wrap.$proc$fv_dcache_rtl.v:591$46'.
+Removing empty process `fv_dcache_top.$proc$fv_dcache_top.v:45$31'.
+Found and cleaned up 2 empty switches in `\fv_dcache_top.$proc$fv_dcache_top.v:48$18'.
+Removing empty process `fv_dcache_top.$proc$fv_dcache_top.v:48$18'.
+Removing empty process `fv_dcache_top.$proc$fv_dcache_top.v:46$17'.
+Cleaned up 111 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module victim_cache.
+Optimizing module dcache.
+<suppressed ~79 debug messages>
+Optimizing module fv_dcache_wrap.
+<suppressed ~35 debug messages>
+Optimizing module fv_dcache_top.
+<suppressed ~7 debug messages>
+
+3.4. Executing FUTURE pass.
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module victim_cache.
+Optimizing module dcache.
+Optimizing module fv_dcache_wrap.
+Optimizing module fv_dcache_top.
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module victim_cache...
+Checking module dcache...
+Checking module fv_dcache_wrap...
+Checking module fv_dcache_top...
+Found and reported 0 problems.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \victim_cache..
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 1338 unused cells and 4082 unused wires.
+<suppressed ~1361 debug messages>
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module victim_cache.
+Optimizing module dcache.
+Optimizing module fv_dcache_wrap.
+Optimizing module fv_dcache_top.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\victim_cache'.
+Computing hashes of 92 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Computing hashes of 86 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Computing hashes of 85 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\dcache'.
+Computing hashes of 1619 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1390 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1294 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1213 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1155 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1099 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1042 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 1007 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 989 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 979 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 970 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 963 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 959 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 954 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 950 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 947 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 945 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 944 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 943 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 942 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 941 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+<suppressed ~2034 debug messages>
+Finding identical cells in module `\fv_dcache_wrap'.
+Computing hashes of 486 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 338 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 326 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 322 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 321 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+<suppressed ~495 debug messages>
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 22 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 850 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \victim_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2337.
+Running muxtree optimizer on module \dcache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$6725.
+    dead port 2/2 on $mux $procmux$6728.
+    dead port 2/2 on $mux $procmux$4755.
+    dead port 2/2 on $mux $procmux$6201.
+    dead port 2/2 on $mux $procmux$4733.
+    dead port 1/2 on $mux $procmux$4604.
+    dead port 2/2 on $mux $procmux$6734.
+    dead port 1/2 on $mux $procmux$6309.
+    dead port 2/2 on $mux $procmux$4769.
+    dead port 2/2 on $mux $procmux$4601.
+    dead port 1/2 on $mux $procmux$6312.
+    dead port 2/2 on $mux $procmux$4599.
+    dead port 1/2 on $mux $procmux$6318.
+    dead port 1/2 on $mux $procmux$2627.
+    dead port 1/2 on $mux $procmux$4597.
+    dead port 2/2 on $mux $procmux$6743.
+    dead port 1/2 on $mux $procmux$3410.
+    dead port 2/2 on $mux $procmux$6185.
+    dead port 2/2 on $mux $procmux$3407.
+    dead port 1/2 on $mux $procmux$3405.
+    dead port 2/2 on $mux $procmux$3402.
+    dead port 2/2 on $mux $procmux$3400.
+    dead port 2/2 on $mux $procmux$4100.
+    dead port 2/2 on $mux $procmux$6325.
+    dead port 2/2 on $mux $procmux$6749.
+    dead port 1/2 on $mux $procmux$6328.
+    dead port 2/2 on $mux $procmux$6335.
+    dead port 1/2 on $mux $procmux$6338.
+    dead port 2/2 on $mux $procmux$6159.
+    dead port 2/2 on $mux $procmux$6345.
+    dead port 2/2 on $mux $procmux$6347.
+    dead port 1/2 on $mux $procmux$6350.
+    dead port 1/2 on $mux $procmux$6162.
+    dead port 2/2 on $mux $procmux$6358.
+    dead port 2/2 on $mux $procmux$6360.
+    dead port 1/2 on $mux $procmux$6363.
+    dead port 2/2 on $mux $procmux$6755.
+    dead port 1/2 on $mux $procmux$6165.
+    dead port 2/2 on $mux $procmux$6370.
+    dead port 1/2 on $mux $procmux$6373.
+    dead port 1/2 on $mux $procmux$6699.
+    dead port 1/2 on $mux $procmux$6379.
+    dead port 2/2 on $mux $procmux$6767.
+    dead port 1/2 on $mux $procmux$6219.
+    dead port 1/2 on $mux $procmux$6385.
+    dead port 2/2 on $mux $procmux$6203.
+    dead port 1/2 on $mux $procmux$6689.
+    dead port 2/2 on $mux $procmux$4731.
+    dead port 1/2 on $mux $procmux$6222.
+    dead port 2/2 on $mux $procmux$6707.
+    dead port 2/2 on $mux $procmux$6778.
+    dead port 1/2 on $mux $procmux$4544.
+    dead port 2/2 on $mux $procmux$4922.
+    dead port 1/2 on $mux $procmux$6098.
+    dead port 2/2 on $mux $procmux$4541.
+    dead port 2/2 on $mux $procmux$6187.
+    dead port 1/2 on $mux $procmux$4943.
+    dead port 2/2 on $mux $procmux$4940.
+    dead port 1/2 on $mux $procmux$6433.
+    dead port 2/2 on $mux $procmux$4539.
+    dead port 2/2 on $mux $procmux$6701.
+    dead port 1/2 on $mux $procmux$4537.
+    dead port 2/2 on $mux $procmux$4767.
+    dead port 2/2 on $mux $procmux$5648.
+    dead port 1/2 on $mux $procmux$2810.
+    dead port 1/2 on $mux $procmux$5651.
+    dead port 2/2 on $mux $procmux$2807.
+    dead port 1/2 on $mux $procmux$2805.
+    dead port 2/2 on $mux $procmux$2802.
+    dead port 1/2 on $mux $procmux$4934.
+    dead port 1/2 on $mux $procmux$2537.
+    dead port 1/2 on $mux $procmux$2800.
+    dead port 2/2 on $mux $procmux$2797.
+    dead port 2/2 on $mux $procmux$2534.
+    dead port 2/2 on $mux $procmux$6485.
+    dead port 2/2 on $mux $procmux$6172.
+    dead port 1/2 on $mux $procmux$6206.
+    dead port 2/2 on $mux $procmux$5657.
+    dead port 1/2 on $mux $procmux$4086.
+    dead port 2/2 on $mux $procmux$6692.
+    dead port 1/2 on $mux $procmux$3194.
+    dead port 1/2 on $mux $procmux$6190.
+    dead port 1/2 on $mux $procmux$5660.
+    dead port 2/2 on $mux $procmux$3191.
+    dead port 1/2 on $mux $procmux$6681.
+    dead port 1/2 on $mux $procmux$3189.
+    dead port 2/2 on $mux $procmux$3186.
+    dead port 1/2 on $mux $procmux$6228.
+    dead port 1/2 on $mux $procmux$6209.
+    dead port 1/2 on $mux $procmux$3184.
+    dead port 1/2 on $mux $procmux$2519.
+    dead port 1/2 on $mux $procmux$2615.
+    dead port 2/2 on $mux $procmux$2516.
+    dead port 1/2 on $mux $procmux$6175.
+    dead port 2/2 on $mux $procmux$6492.
+    dead port 2/2 on $mux $procmux$6719.
+    dead port 1/2 on $mux $procmux$6178.
+    dead port 1/2 on $mux $procmux$4103.
+    dead port 2/2 on $mux $procmux$6499.
+    dead port 2/2 on $mux $procmux$5666.
+    dead port 2/2 on $mux $procmux$6501.
+    dead port 1/2 on $mux $procmux$6231.
+    dead port 1/2 on $mux $procmux$3158.
+    dead port 1/2 on $mux $procmux$5669.
+    dead port 2/2 on $mux $procmux$3155.
+    dead port 1/2 on $mux $procmux$3153.
+    dead port 2/2 on $mux $procmux$3150.
+    dead port 1/2 on $mux $procmux$3148.
+    dead port 1/2 on $mux $procmux$4772.
+    dead port 1/2 on $mux $procmux$6152.
+    dead port 2/2 on $mux $procmux$6509.
+    dead port 2/2 on $mux $procmux$4757.
+    dead port 2/2 on $mux $procmux$6511.
+    dead port 1/2 on $mux $procmux$6684.
+    dead port 1/2 on $mux $procmux$2492.
+    dead port 1/2 on $mux $procmux$3569.
+    dead port 2/2 on $mux $procmux$6518.
+    dead port 1/2 on $mux $procmux$6193.
+    dead port 2/2 on $mux $procmux$2489.
+    dead port 1/2 on $mux $procmux$2738.
+    dead port 2/2 on $mux $procmux$2735.
+    dead port 1/2 on $mux $procmux$4760.
+    dead port 2/2 on $mux $procmux$4931.
+    dead port 1/2 on $mux $procmux$6237.
+    dead port 1/2 on $mux $procmux$2621.
+    dead port 2/2 on $mux $procmux$5699.
+    dead port 2/2 on $mux $procmux$6713.
+    dead port 1/2 on $mux $procmux$5702.
+    dead port 1/2 on $mux $procmux$6240.
+    dead port 2/2 on $mux $procmux$3566.
+    dead port 1/2 on $mux $procmux$3704.
+    dead port 1/2 on $mux $procmux$4925.
+    dead port 2/2 on $mux $procmux$3701.
+    dead port 1/2 on $mux $procmux$6716.
+    dead port 1/2 on $mux $procmux$4736.
+    dead port 2/2 on $mux $procmux$6686.
+    dead port 1/2 on $mux $procmux$3564.
+    dead port 1/2 on $mux $procmux$2705.
+    dead port 1/2 on $mux $procmux$4514.
+    dead port 2/2 on $mux $procmux$2702.
+    dead port 2/2 on $mux $procmux$2700.
+    dead port 2/2 on $mux $procmux$4511.
+    dead port 2/2 on $mux $procmux$4509.
+    dead port 1/2 on $mux $procmux$3699.
+    dead port 1/2 on $mux $procmux$4507.
+    dead port 2/2 on $mux $procmux$3696.
+    dead port 1/2 on $mux $procmux$4115.
+    dead port 1/2 on $mux $procmux$3734.
+    dead port 2/2 on $mux $procmux$3731.
+    dead port 2/2 on $mux $procmux$3561.
+    dead port 1/2 on $mux $procmux$6608.
+    dead port 1/2 on $mux $procmux$4098.
+    dead port 2/2 on $mux $procmux$6216.
+    dead port 1/2 on $mux $procmux$6614.
+    dead port 1/2 on $mux $procmux$6620.
+    dead port 1/2 on $mux $procmux$6636.
+    dead port 2/2 on $mux $procmux$6638.
+    dead port 1/2 on $mux $procmux$2996.
+    dead port 2/2 on $mux $procmux$2993.
+    dead port 1/2 on $mux $procmux$2991.
+    dead port 2/2 on $mux $procmux$2988.
+    dead port 2/2 on $mux $procmux$6905.
+    dead port 1/2 on $mux $procmux$2986.
+    dead port 1/2 on $mux $procmux$6641.
+    dead port 1/2 on $mux $procmux$6644.
+    dead port 2/2 on $mux $procmux$6647.
+    dead port 1/2 on $mux $procmux$6704.
+    dead port 1/2 on $mux $procmux$3729.
+    dead port 2/2 on $mux $procmux$3726.
+    dead port 2/2 on $mux $procmux$6653.
+    dead port 1/2 on $mux $procmux$6149.
+    dead port 2/2 on $mux $procmux$6128.
+    dead port 1/2 on $mux $procmux$6656.
+    dead port 1/2 on $mux $procmux$6104.
+    dead port 1/2 on $mux $procmux$6110.
+    dead port 1/2 on $mux $procmux$6659.
+    dead port 2/2 on $mux $procmux$6662.
+    dead port 1/2 on $mux $procmux$6668.
+    dead port 2/2 on $mux $procmux$6116.
+    dead port 2/2 on $mux $procmux$4112.
+    dead port 1/2 on $mux $procmux$6671.
+    dead port 1/2 on $mux $procmux$4091.
+    dead port 1/2 on $mux $procmux$4110.
+    dead port 2/2 on $mux $procmux$6122.
+    dead port 2/2 on $mux $procmux$6674.
+    dead port 2/2 on $mux $procmux$4088.
+Running muxtree optimizer on module \fv_dcache_wrap..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$7180.
+    dead port 1/2 on $mux $procmux$7171.
+    dead port 2/2 on $mux $procmux$7168.
+    dead port 1/3 on $pmux $procmux$7165.
+    dead port 2/3 on $pmux $procmux$7165.
+    dead port 1/2 on $mux $procmux$7158.
+    dead port 2/2 on $mux $procmux$7155.
+    dead port 1/3 on $pmux $procmux$7152.
+    dead port 2/3 on $pmux $procmux$7152.
+    dead port 1/2 on $mux $procmux$7389.
+    dead port 1/2 on $mux $procmux$7085.
+    dead port 1/2 on $mux $procmux$7052.
+    dead port 1/2 on $mux $procmux$7049.
+    dead port 1/2 on $mux $procmux$7518.
+    dead port 1/2 on $mux $procmux$7512.
+    dead port 1/2 on $mux $procmux$7506.
+    dead port 1/2 on $mux $procmux$7500.
+    dead port 1/2 on $mux $procmux$7494.
+    dead port 1/2 on $mux $procmux$7479.
+    dead port 2/2 on $mux $procmux$7476.
+    dead port 1/2 on $mux $procmux$6971.
+    dead port 1/2 on $mux $procmux$6968.
+    dead port 2/2 on $mux $procmux$6965.
+    dead port 1/2 on $mux $procmux$7303.
+    dead port 2/2 on $mux $procmux$7300.
+    dead port 2/2 on $mux $procmux$7298.
+    dead port 2/2 on $mux $procmux$7386.
+    dead port 1/2 on $mux $procmux$7379.
+    dead port 1/2 on $mux $procmux$6953.
+    dead port 1/2 on $mux $procmux$6950.
+    dead port 2/2 on $mux $procmux$6947.
+    dead port 2/2 on $mux $procmux$7376.
+    dead port 2/2 on $mux $procmux$7374.
+    dead port 1/2 on $mux $procmux$6939.
+    dead port 1/2 on $mux $procmux$6936.
+    dead port 2/2 on $mux $procmux$6933.
+    dead port 1/2 on $mux $procmux$7284.
+    dead port 2/2 on $mux $procmux$7281.
+    dead port 2/2 on $mux $procmux$7279.
+    dead port 1/2 on $mux $procmux$7360.
+    dead port 1/2 on $mux $procmux$7265.
+    dead port 2/2 on $mux $procmux$7262.
+    dead port 2/2 on $mux $procmux$7260.
+    dead port 2/2 on $mux $procmux$7357.
+    dead port 2/2 on $mux $procmux$7355.
+    dead port 2/2 on $mux $procmux$7317.
+    dead port 1/2 on $mux $procmux$7461.
+    dead port 2/2 on $mux $procmux$7458.
+    dead port 1/2 on $mux $procmux$7452.
+    dead port 2/2 on $mux $procmux$7449.
+    dead port 1/2 on $mux $procmux$7246.
+    dead port 2/2 on $mux $procmux$7243.
+    dead port 2/2 on $mux $procmux$7241.
+    dead port 2/2 on $mux $procmux$7182.
+    dead port 1/2 on $mux $procmux$7443.
+    dead port 1/2 on $mux $procmux$7199.
+    dead port 1/2 on $mux $procmux$7341.
+    dead port 2/2 on $mux $procmux$7338.
+    dead port 2/2 on $mux $procmux$7336.
+    dead port 2/2 on $mux $procmux$7196.
+    dead port 2/2 on $mux $procmux$7440.
+    dead port 1/2 on $mux $procmux$7434.
+    dead port 1/2 on $mux $procmux$7227.
+    dead port 2/2 on $mux $procmux$7194.
+    dead port 2/2 on $mux $procmux$7224.
+    dead port 2/2 on $mux $procmux$7222.
+    dead port 2/2 on $mux $procmux$7431.
+    dead port 1/2 on $mux $procmux$7322.
+    dead port 1/2 on $mux $procmux$7185.
+    dead port 2/2 on $mux $procmux$7319.
+    dead port 1/2 on $mux $procmux$7213.
+    dead port 2/2 on $mux $procmux$7210.
+    dead port 2/2 on $mux $procmux$7208.
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 260 multiplexer ports.
+<suppressed ~1044 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \victim_cache.
+  Optimizing cells in module \dcache.
+  Optimizing cells in module \dcache.
+  Optimizing cells in module \fv_dcache_wrap.
+    New ctrl vector for $pmux cell $procmux$7289: { $auto$opt_reduce.cc:137:opt_pmux$7879 $procmux$7372_CMP }
+    Consolidated identical input bits for $mux cell $procmux$7560:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111111111111111111111111111111111111111111111111111111111111, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0]
+      New connections: $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [63:1] = { $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$41_EN[63:0]$164 [0] }
+    Consolidated identical input bits for $mux cell $procmux$7557:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111111111111111111111111111111111111111111111111111111111111, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0]
+      New connections: $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [63:1] = { $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$42_EN[63:0]$165 [0] }
+    Consolidated identical input bits for $mux cell $procmux$7554:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111111111111111111111111111111111111111111111111111111111111, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0]
+      New connections: $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [63:1] = { $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$43_EN[63:0]$166 [0] }
+    New ctrl vector for $pmux cell $procmux$7365: { $auto$opt_reduce.cc:137:opt_pmux$7881 $procmux$7373_CMP }
+    New ctrl vector for $pmux cell $procmux$7270: { $auto$opt_reduce.cc:137:opt_pmux$7883 $procmux$7370_CMP }
+    Consolidated identical input bits for $mux cell $procmux$7551:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111111111111111111111111111111111111111111111111111111111111, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0]
+      New connections: $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [63:1] = { $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:742$44_EN[63:0]$167 [0] }
+    Consolidated identical input bits for $mux cell $procmux$7429:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111111111111111111111111111111111111111111111111111111111111, Y=$procmux$7429_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$7429_Y [0]
+      New connections: $procmux$7429_Y [63:1] = { $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] $procmux$7429_Y [0] }
+    New ctrl vector for $pmux cell $procmux$7251: { $auto$opt_reduce.cc:137:opt_pmux$7885 $procmux$7368_CMP }
+    New ctrl vector for $pmux cell $procmux$7189: { $auto$opt_reduce.cc:137:opt_pmux$7887 $procmux$7220_CMP }
+    New ctrl vector for $pmux cell $procmux$7203: { $procmux$7218_CMP $auto$opt_reduce.cc:137:opt_pmux$7889 }
+    New ctrl vector for $pmux cell $procmux$7346: { $auto$opt_reduce.cc:137:opt_pmux$7891 $procmux$7369_CMP }
+    New ctrl vector for $pmux cell $procmux$7327: { $auto$opt_reduce.cc:137:opt_pmux$7893 $procmux$7371_CMP }
+    New ctrl vector for $pmux cell $procmux$7232: { $auto$opt_reduce.cc:137:opt_pmux$7895 $procmux$7367_CMP }
+    New ctrl vector for $pmux cell $procmux$7175: { $auto$opt_reduce.cc:137:opt_pmux$7897 $procmux$7219_CMP }
+    New ctrl vector for $pmux cell $procmux$7308: { $procmux$7366_CMP $auto$opt_reduce.cc:137:opt_pmux$7899 }
+    New ctrl vector for $pmux cell $procmux$7217: { $auto$opt_reduce.cc:137:opt_pmux$7901 $procmux$7221_CMP }
+  Optimizing cells in module \fv_dcache_wrap.
+    Consolidated identical input bits for $mux cell $procmux$7503:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=$3$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$226, Y=$procmux$7503_Y
+      New ports: A=1'0, B=$procmux$7429_Y [0], Y=$procmux$7503_Y [0]
+      New connections: $procmux$7503_Y [63:1] = { $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] $procmux$7503_Y [0] }
+  Optimizing cells in module \fv_dcache_wrap.
+    Consolidated identical input bits for $mux cell $procmux$7575:
+      Old ports: A=$2$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$218, B=64'0000000000000000000000000000000000000000000000000000000000000000, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170
+      New ports: A=$procmux$7503_Y [0], B=1'0, Y=$0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0]
+      New connections: $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [63:1] = { $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] $0$memwr$\tag_data$fv_dcache_rtl.v:759$45_EN[63:0]$170 [0] }
+  Optimizing cells in module \fv_dcache_wrap.
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 20 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\victim_cache'.
+Computing hashes of 84 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Finding identical cells in module `\dcache'.
+Computing hashes of 754 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 753 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 752 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\fv_dcache_wrap'.
+Computing hashes of 262 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 256 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 254 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 253 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 22 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Computing hashes of 16 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+<suppressed ~18 debug messages>
+Removed a total of 17 cells.
+
+3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \victim_cache..
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 1126 unused wires.
+<suppressed ~4 debug messages>
+
+3.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module victim_cache.
+Optimizing module dcache.
+Optimizing module fv_dcache_wrap.
+Optimizing module fv_dcache_top.
+
+3.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \victim_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \dcache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv_dcache_wrap..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv_dcache_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~552 debug messages>
+
+3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \victim_cache.
+  Optimizing cells in module \dcache.
+  Optimizing cells in module \fv_dcache_wrap.
+  Optimizing cells in module \fv_dcache_top.
+Performed a total of 0 changes.
+
+3.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\victim_cache'.
+Computing hashes of 84 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Finding identical cells in module `\dcache'.
+Computing hashes of 752 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Finding identical cells in module `\fv_dcache_wrap'.
+Computing hashes of 253 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 16 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 0 cells.
+
+3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \victim_cache..
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \fv_dcache_top..
+
+3.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module victim_cache.
+Optimizing module dcache.
+Optimizing module fv_dcache_wrap.
+Optimizing module fv_dcache_top.
+
+3.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$mul$fv_dcache_rtl.v:51$2253 ($mul).
+Removed top 23 bits (of 32) from port Y of cell victim_cache.$mul$fv_dcache_rtl.v:51$2253 ($mul).
+Removed top 23 bits (of 32) from port A of cell victim_cache.$add$fv_dcache_rtl.v:51$2254 ($add).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$add$fv_dcache_rtl.v:51$2254 ($add).
+Removed top 22 bits (of 32) from port Y of cell victim_cache.$add$fv_dcache_rtl.v:51$2254 ($add).
+Removed top 22 bits (of 32) from port A of cell victim_cache.$add$fv_dcache_rtl.v:51$2255 ($add).
+Removed top 31 bits (of 32) from port B of cell victim_cache.$add$fv_dcache_rtl.v:51$2255 ($add).
+Removed top 21 bits (of 32) from port Y of cell victim_cache.$add$fv_dcache_rtl.v:51$2255 ($add).
+Removed top 21 bits (of 32) from port A of cell victim_cache.$sub$fv_dcache_rtl.v:51$2256 ($sub).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$sub$fv_dcache_rtl.v:51$2256 ($sub).
+Removed top 20 bits (of 32) from port Y of cell victim_cache.$sub$fv_dcache_rtl.v:51$2256 ($sub).
+Removed top 20 bits (of 32) from port B of cell victim_cache.$shiftx$fv_dcache_rtl.v:51$2257 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$mul$fv_dcache_rtl.v:74$2285 ($mul).
+Removed top 23 bits (of 32) from port Y of cell victim_cache.$mul$fv_dcache_rtl.v:74$2285 ($mul).
+Removed top 23 bits (of 33) from port A of cell victim_cache.$neg$fv_dcache_rtl.v:74$2290 ($neg).
+Converting cell victim_cache.$neg$fv_dcache_rtl.v:74$2290 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell victim_cache.$neg$fv_dcache_rtl.v:74$2290 ($neg).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$add$fv_dcache_rtl.v:82$2302 ($add).
+Removed top 31 bits (of 32) from port B of cell victim_cache.$add$fv_dcache_rtl.v:82$2303 ($add).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$sub$fv_dcache_rtl.v:82$2304 ($sub).
+Converting cell victim_cache.$neg$fv_dcache_rtl.v:82$2309 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell victim_cache.$neg$fv_dcache_rtl.v:82$2309 ($neg).
+Removed top 28 bits (of 32) from port B of cell victim_cache.$add$fv_dcache_rtl.v:83$2313 ($add).
+Removed top 31 bits (of 32) from port B of cell victim_cache.$add$fv_dcache_rtl.v:83$2314 ($add).
+Removed top 28 bits (of 32) from port B of cell victim_cache.$sub$fv_dcache_rtl.v:83$2315 ($sub).
+Converting cell victim_cache.$neg$fv_dcache_rtl.v:83$2320 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell victim_cache.$neg$fv_dcache_rtl.v:83$2320 ($neg).
+Removed top 25 bits (of 32) from port B of cell victim_cache.$mul$fv_dcache_rtl.v:84$2323 ($mul).
+Removed top 23 bits (of 32) from port Y of cell victim_cache.$mul$fv_dcache_rtl.v:84$2323 ($mul).
+Removed top 23 bits (of 33) from port A of cell victim_cache.$neg$fv_dcache_rtl.v:84$2328 ($neg).
+Converting cell victim_cache.$neg$fv_dcache_rtl.v:84$2328 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell victim_cache.$neg$fv_dcache_rtl.v:84$2328 ($neg).
+Removed top 1 bits (of 2) from mux cell victim_cache.$procmux$2436 ($mux).
+Removed top 23 bits (of 32) from wire victim_cache.$mul$fv_dcache_rtl.v:74$2285_Y.
+Removed top 21 bits (of 32) from wire victim_cache.$add$fv_dcache_rtl.v:51$2255_Y.
+Removed top 22 bits (of 32) from wire victim_cache.$add$fv_dcache_rtl.v:51$2254_Y.
+Removed top 23 bits (of 32) from wire victim_cache.$mul$fv_dcache_rtl.v:51$2253_Y.
+Removed top 1 bits (of 2) from wire victim_cache.$2\lookup_idx[1:0].
+Removed top 23 bits (of 32) from wire victim_cache.$mul$fv_dcache_rtl.v:82$2301_Y.
+Removed top 25 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:145$461 ($mul).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:271$522 ($eq).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:271$525 ($eq).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:271$528 ($eq).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:271$531 ($eq).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:344$605 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:344$606 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:344$607 ($sub).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:344$610 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:344$611 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:344$612 ($sub).
+Removed top 26 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:345$615 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:345$616 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:345$617 ($sub).
+Removed top 29 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:168$731 ($add).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:168$732 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:173$741 ($add).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:173$742 ($add).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:382$754 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:382$755 ($add).
+Removed top 30 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:382$756 ($sub).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:382$758 ($eq).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:384$778 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:168$788 ($add).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:168$789 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:173$798 ($add).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:173$799 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:385$806 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:385$807 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:385$808 ($sub).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:386$811 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:386$812 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:386$813 ($sub).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:442$1103 ($eq).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:464$1397 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:464$1402 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:464$1402 ($neg).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:465$1408 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:465$1409 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:465$1410 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:465$1415 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:465$1415 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:466$1425 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:466$1425 ($neg).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:480$1556 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:480$1557 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:480$1558 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:480$1563 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:480$1563 ($neg).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:481$1569 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:481$1570 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:481$1571 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:481$1576 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:481$1576 ($neg).
+Removed top 25 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:482$1581 ($mul).
+Converting cell dcache.$neg$fv_dcache_rtl.v:482$1586 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:482$1586 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:483$1594 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell dcache.$neg$fv_dcache_rtl.v:483$1594 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:496$1692 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:496$1693 ($add).
+Removed top 30 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:496$1694 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:496$1699 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:496$1699 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:497$1703 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:497$1704 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:497$1705 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:497$1710 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:497$1710 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:498$1714 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:498$1715 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:498$1716 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:498$1721 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:498$1721 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:499$1725 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:499$1726 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:499$1727 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:499$1732 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:499$1732 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:500$1736 ($add).
+Converting cell dcache.$neg$fv_dcache_rtl.v:500$1741 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:500$1741 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:501$1745 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:501$1746 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:501$1747 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:501$1752 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:501$1752 ($neg).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:502$1756 ($add).
+Converting cell dcache.$neg$fv_dcache_rtl.v:502$1761 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:502$1761 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:503$1764 ($mul).
+Removed top 22 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:503$1764 ($mul).
+Removed top 22 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:503$1765 ($add).
+Removed top 26 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:503$1765 ($add).
+Removed top 21 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:503$1765 ($add).
+Removed top 21 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:503$1766 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:503$1766 ($add).
+Removed top 20 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:503$1766 ($add).
+Removed top 20 bits (of 32) from port A of cell dcache.$sub$fv_dcache_rtl.v:503$1767 ($sub).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:503$1767 ($sub).
+Removed top 19 bits (of 32) from port Y of cell dcache.$sub$fv_dcache_rtl.v:503$1767 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:503$1772 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:503$1772 ($neg).
+Removed top 1 bits (of 2) from port B of cell dcache.$eq$fv_dcache_rtl.v:508$1781 ($eq).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:509$1787 ($add).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:510$1796 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:510$1797 ($add).
+Removed top 30 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:510$1798 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:510$1803 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:510$1803 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:511$1807 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:511$1808 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:511$1809 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:511$1814 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:511$1814 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:515$1817 ($mul).
+Removed top 22 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:515$1817 ($mul).
+Removed top 22 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:515$1818 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:515$1818 ($add).
+Removed top 21 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:515$1818 ($add).
+Removed top 21 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:515$1823 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:515$1823 ($neg) from signed to unsigned.
+Removed top 1 bits (of 12) from port A of cell dcache.$neg$fv_dcache_rtl.v:515$1823 ($neg).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:518$1841 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:519$1868 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:519$1869 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:519$1870 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:519$1875 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:519$1875 ($neg).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:520$1889 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:520$1890 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:520$1891 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:520$1901 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:520$1901 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:521$1919 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:521$1919 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:523$1939 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:523$1940 ($add).
+Removed top 30 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:523$1941 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:523$1946 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:523$1946 ($neg).
+Removed top 26 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:524$1950 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:524$1951 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:524$1952 ($sub).
+Converting cell dcache.$neg$fv_dcache_rtl.v:524$1957 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:524$1957 ($neg).
+Removed top 25 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:527$1970 ($mul).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:528$2000 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:528$2001 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:528$2002 ($sub).
+Removed top 30 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:529$2012 ($mul).
+Removed top 26 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:529$2012 ($mul).
+Removed top 26 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:529$2016 ($add).
+Removed top 25 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:529$2016 ($add).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:530$2026 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:530$2027 ($add).
+Removed top 29 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:530$2028 ($sub).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:530$2035 ($add).
+Converting cell dcache.$neg$fv_dcache_rtl.v:530$2038 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell dcache.$neg$fv_dcache_rtl.v:530$2038 ($neg).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:531$2042 ($add).
+Converting cell dcache.$neg$fv_dcache_rtl.v:531$2047 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:531$2047 ($neg).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:136$2055 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:136$2056 ($mul).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:136$2057 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:136$2058 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:136$2059 ($sub).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:136$2068 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:136$2069 ($mul).
+Removed top 28 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:136$2070 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:136$2071 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:136$2072 ($sub).
+Removed top 30 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:219$2087 ($mul).
+Removed top 26 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:219$2087 ($mul).
+Removed top 26 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:219$2088 ($add).
+Removed top 25 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:219$2088 ($add).
+Removed top 25 bits (of 32) from port A of cell dcache.$mul$fv_dcache_rtl.v:219$2089 ($mul).
+Removed top 25 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:219$2089 ($mul).
+Removed top 18 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:219$2089 ($mul).
+Removed top 18 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:219$2090 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:219$2090 ($add).
+Removed top 17 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:219$2090 ($add).
+Removed top 17 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:219$2091 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:219$2091 ($add).
+Removed top 16 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:219$2091 ($add).
+Removed top 28 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:189$2143 ($mul).
+Removed top 25 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:189$2143 ($mul).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:189$2144 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:189$2144 ($add).
+Removed top 24 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:189$2144 ($add).
+Removed top 24 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:189$2145 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:189$2145 ($add).
+Removed top 23 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:189$2145 ($add).
+Removed top 23 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:189$2150 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:189$2150 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell dcache.$neg$fv_dcache_rtl.v:189$2150 ($neg).
+Removed top 27 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:190$2153 ($mul).
+Removed top 25 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:190$2153 ($mul).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:190$2154 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:190$2154 ($add).
+Removed top 24 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:190$2154 ($add).
+Removed top 24 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:190$2155 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:190$2155 ($add).
+Removed top 23 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:190$2155 ($add).
+Removed top 23 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:190$2160 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:190$2160 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell dcache.$neg$fv_dcache_rtl.v:190$2160 ($neg).
+Removed top 26 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:191$2163 ($mul).
+Removed top 25 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:191$2163 ($mul).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:191$2164 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:191$2164 ($add).
+Removed top 24 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:191$2164 ($add).
+Removed top 24 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:191$2165 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:191$2165 ($add).
+Removed top 23 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:191$2165 ($add).
+Removed top 23 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:191$2170 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:191$2170 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell dcache.$neg$fv_dcache_rtl.v:191$2170 ($neg).
+Removed top 24 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:299$2185 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:299$2186 ($add).
+Removed top 26 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:299$2187 ($sub).
+Removed top 29 bits (of 32) from port Y of cell dcache.$shiftx$fv_dcache_rtl.v:299$2188 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:299$2190 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:299$2191 ($add).
+Removed top 26 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:299$2192 ($sub).
+Removed top 24 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:299$2194 ($mul).
+Removed top 22 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:299$2194 ($mul).
+Removed top 22 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:299$2195 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:299$2195 ($add).
+Removed top 21 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:299$2195 ($add).
+Removed top 21 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:299$2196 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:299$2196 ($add).
+Removed top 20 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:299$2196 ($add).
+Removed top 20 bits (of 32) from port A of cell dcache.$sub$fv_dcache_rtl.v:299$2197 ($sub).
+Removed top 30 bits (of 32) from port B of cell dcache.$sub$fv_dcache_rtl.v:299$2197 ($sub).
+Removed top 19 bits (of 32) from port Y of cell dcache.$sub$fv_dcache_rtl.v:299$2197 ($sub).
+Removed top 19 bits (of 32) from port B of cell dcache.$shiftx$fv_dcache_rtl.v:299$2198 ($shiftx).
+Removed top 28 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:189$2203 ($mul).
+Removed top 25 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:189$2203 ($mul).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:189$2204 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:189$2204 ($add).
+Removed top 24 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:189$2204 ($add).
+Removed top 24 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:189$2205 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:189$2205 ($add).
+Removed top 23 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:189$2205 ($add).
+Removed top 23 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:189$2210 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:189$2210 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell dcache.$neg$fv_dcache_rtl.v:189$2210 ($neg).
+Removed top 27 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:190$2213 ($mul).
+Removed top 25 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:190$2213 ($mul).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:190$2214 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:190$2214 ($add).
+Removed top 24 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:190$2214 ($add).
+Removed top 24 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:190$2215 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:190$2215 ($add).
+Removed top 23 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:190$2215 ($add).
+Removed top 23 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:190$2220 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:190$2220 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell dcache.$neg$fv_dcache_rtl.v:190$2220 ($neg).
+Removed top 26 bits (of 32) from port B of cell dcache.$mul$fv_dcache_rtl.v:191$2223 ($mul).
+Removed top 25 bits (of 32) from port Y of cell dcache.$mul$fv_dcache_rtl.v:191$2223 ($mul).
+Removed top 31 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:191$2224 ($add).
+Removed top 25 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:191$2224 ($add).
+Removed top 24 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:191$2224 ($add).
+Removed top 24 bits (of 32) from port A of cell dcache.$add$fv_dcache_rtl.v:191$2225 ($add).
+Removed top 31 bits (of 32) from port B of cell dcache.$add$fv_dcache_rtl.v:191$2225 ($add).
+Removed top 23 bits (of 32) from port Y of cell dcache.$add$fv_dcache_rtl.v:191$2225 ($add).
+Removed top 23 bits (of 33) from port A of cell dcache.$neg$fv_dcache_rtl.v:191$2230 ($neg).
+Converting cell dcache.$neg$fv_dcache_rtl.v:191$2230 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell dcache.$neg$fv_dcache_rtl.v:191$2230 ($neg).
+Removed top 1 bits (of 2) from port B of cell dcache.$procmux$2442_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell dcache.$procmux$6323_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell dcache.$procmux$6765 ($mux).
+Removed top 1 bits (of 2) from mux cell dcache.$procmux$6853 ($mux).
+Removed top 1 bits (of 2) from mux cell dcache.$procmux$6891 ($mux).
+Removed top 21 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:459$1311_Y.
+Removed top 20 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:459$1312_Y.
+Removed top 29 bits (of 32) from wire dcache.$0\merge_store_data$func$fv_dcache_rtl.v:299$453.addr[31:0]$2177.
+Removed top 22 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:452$1237_Y.
+Removed top 21 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:299$2195_Y.
+Removed top 20 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:299$2196_Y.
+Removed top 25 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:390$824_Y.
+Removed top 26 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:390$820_Y.
+Removed top 23 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:175$803_Y.
+Removed top 24 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:175$802_Y.
+Removed top 25 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:175$801_Y.
+Removed top 23 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:171$793_Y.
+Removed top 24 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:171$792_Y.
+Removed top 25 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:171$791_Y.
+Removed top 23 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:166$783_Y.
+Removed top 24 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:166$782_Y.
+Removed top 25 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:166$781_Y.
+Removed top 16 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:219$2091_Y.
+Removed top 17 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:219$2090_Y.
+Removed top 23 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:175$705_Y.
+Removed top 24 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:175$704_Y.
+Removed top 25 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:175$703_Y.
+Removed top 23 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:171$695_Y.
+Removed top 24 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:171$694_Y.
+Removed top 25 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:171$693_Y.
+Removed top 23 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:166$685_Y.
+Removed top 24 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:166$684_Y.
+Removed top 25 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:166$683_Y.
+Removed top 18 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:219$2089_Y.
+Removed top 25 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:219$2088_Y.
+Removed top 22 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:344$604_Y.
+Removed top 22 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:295$555_Y.
+Removed top 1 bits (of 2) from wire dcache.$3\mshr_resp_idx[1:0].
+Removed top 26 bits (of 32) from wire dcache.$mul$fv_dcache_rtl.v:136$2050_Y.
+Removed top 1 bits (of 2) from wire dcache.$2\mshr_drive_idx[1:0].
+Removed top 1 bits (of 2) from wire dcache.$2\mshr_free_idx[1:0].
+Removed top 21 bits (of 32) from wire dcache.$add$fv_dcache_rtl.v:515$1818_Y.
+Removed top 29 address bits (of 32) from memory init port fv_dcache_wrap.$auto$proc_memwr.cc:45:proc_memwr$7873 (tag_data).
+Removed top 29 address bits (of 32) from memory init port fv_dcache_wrap.$auto$proc_memwr.cc:45:proc_memwr$7874 (tag_data).
+Removed top 29 address bits (of 32) from memory init port fv_dcache_wrap.$auto$proc_memwr.cc:45:proc_memwr$7875 (tag_data).
+Removed top 29 address bits (of 32) from memory init port fv_dcache_wrap.$auto$proc_memwr.cc:45:proc_memwr$7876 (tag_data).
+Removed top 31 bits (of 32) from port B of cell fv_dcache_wrap.$auto$genrtlil.cc:1643:genRTLIL$130 ($sub).
+Removed top 28 bits (of 32) from port Y of cell fv_dcache_wrap.$auto$genrtlil.cc:1643:genRTLIL$130 ($sub).
+Removed top 31 bits (of 32) from port B of cell fv_dcache_wrap.$auto$genrtlil.cc:1643:genRTLIL$123 ($sub).
+Removed top 28 bits (of 32) from port Y of cell fv_dcache_wrap.$auto$genrtlil.cc:1643:genRTLIL$123 ($sub).
+Removed top 15 bits (of 32) from port B of cell fv_dcache_wrap.$lt$fv_dcache_rtl.v:705$51 ($lt).
+Removed top 3 bits (of 4) from port B of cell fv_dcache_wrap.$ge$fv_dcache_rtl.v:706$53 ($ge).
+Removed top 1 bits (of 4) from port B of cell fv_dcache_wrap.$le$fv_dcache_rtl.v:706$54 ($le).
+Removed top 3 bits (of 4) from port B of cell fv_dcache_wrap.$ge$fv_dcache_rtl.v:707$56 ($ge).
+Removed top 1 bits (of 4) from port B of cell fv_dcache_wrap.$le$fv_dcache_rtl.v:707$57 ($le).
+Removed top 28 bits (of 32) from port B of cell fv_dcache_wrap.$shiftx$fv_dcache_rtl.v:712$76 ($shiftx).
+Removed top 28 bits (of 32) from port B of cell fv_dcache_wrap.$shiftx$fv_dcache_rtl.v:728$125 ($shiftx).
+Removed top 28 bits (of 32) from port B of cell fv_dcache_wrap.$shiftx$fv_dcache_rtl.v:728$132 ($shiftx).
+Removed top 28 bits (of 32) from port A of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub).
+Removed top 30 bits (of 32) from port B of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub).
+Converting cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub).
+Removed top 1 bits (of 4) from port A of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:754$210 ($sub).
+Removed top 28 bits (of 32) from port A of cell fv_dcache_wrap.$neg$fv_dcache_rtl.v:754$211 ($neg).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$eq$fv_dcache_rtl.v:756$221 ($eq).
+Removed top 28 bits (of 32) from port A of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub).
+Removed top 30 bits (of 32) from port B of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub).
+Converting cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub).
+Removed top 1 bits (of 4) from port A of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fv_dcache_wrap.$sub$fv_dcache_rtl.v:758$244 ($sub).
+Removed top 28 bits (of 32) from port A of cell fv_dcache_wrap.$neg$fv_dcache_rtl.v:758$245 ($neg).
+Converting cell fv_dcache_wrap.$neg$fv_dcache_rtl.v:774$280 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fv_dcache_wrap.$neg$fv_dcache_rtl.v:774$280 ($neg).
+Converting cell fv_dcache_wrap.$neg$fv_dcache_rtl.v:776$293 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fv_dcache_wrap.$neg$fv_dcache_rtl.v:776$293 ($neg).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$eq$fv_dcache_rtl.v:779$301 ($eq).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$ne$fv_dcache_rtl.v:790$344 ($ne).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$procmux$7220_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell fv_dcache_wrap.$procmux$7370_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell fv_dcache_wrap.$procmux$7371_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell fv_dcache_wrap.$procmux$7372_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell fv_dcache_wrap.$procmux$7384_CMP0 ($eq).
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \victim_cache..
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 43 unused wires.
+<suppressed ~2 debug messages>
+
+3.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module victim_cache.
+Optimizing module dcache.
+Optimizing module fv_dcache_wrap.
+Optimizing module fv_dcache_top.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\victim_cache'.
+Computing hashes of 84 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Finding identical cells in module `\dcache'.
+Computing hashes of 752 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Finding identical cells in module `\fv_dcache_wrap'.
+Computing hashes of 248 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 246 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 16 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Removed a total of 2 cells.
+
+3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \victim_cache..
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \fv_dcache_top..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12.4. Finished fast OPT passes.
+
+3.13. Executing SORT pass.
+
+3.14. Printing statistics.
+
+=== dcache ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      738 wires
+   244164 wire bits
+       92 public wires
+     5103 public wire bits
+       14 ports
+      295 port bits
+      751 cells
+       91   $add
+       49   $and
+        3   $dff
+       33   $eq
+       56   $logic_and
+       30   $logic_not
+        3   $logic_or
+       17   $mul
+      194   $mux
+       31   $neg
+       34   $not
+       55   $or
+       12   $pmux
+        6   $reduce_bool
+        1   $reduce_or
+       64   $shift
+       43   $shiftx
+       29   $sub
+        1 submodules
+        1   victim_cache
+
+=== fv_dcache_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       30 wires
+      165 wire bits
+       26 public wires
+      161 public wire bits
+       17 ports
+      152 port bits
+       15 cells
+       10   $check
+        1   $dff
+        1   $logic_not
+        3   $mux
+        1 submodules
+        1   fv_dcache_wrap
+
+=== fv_dcache_wrap ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      266 wires
+     2978 wire bits
+       71 public wires
+      862 public wire bits
+       25 ports
+      160 port bits
+      245 cells
+        5   $and
+       12   $dff
+       25   $eq
+        2   $ge
+        2   $le
+       49   $logic_and
+       17   $logic_not
+       19   $logic_or
+        1   $lt
+        1   $mem_v2
+       56   $mux
+        1   $ne
+        4   $neg
+        5   $not
+        5   $or
+       16   $pmux
+       12   $reduce_or
+        7   $shift
+        4   $shiftx
+        2   $sub
+        1 submodules
+        1   dcache
+
+=== victim_cache ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       88 wires
+     8265 wire bits
+       20 public wires
+      583 public wire bits
+       12 ports
+      164 port bits
+       84 cells
+        7   $add
+        4   $and
+        2   $dff
+        8   $eq
+       16   $logic_and
+        3   $mul
+       20   $mux
+        4   $neg
+        4   $not
+        4   $or
+        1   $reduce_or
+        7   $shift
+        1   $shiftx
+        3   $sub
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1095 fv_dcache_top
+      245 fv_dcache_wrap
+      751   dcache
+       84     victim_cache
+
+        +----------Count including submodules.
+        | 
+     1122 wires
+   255572 wire bits
+      209 public wires
+     6709 public wire bits
+       68 ports
+      771 port bits
+        - memories
+        - memory bits
+        - processes
+     1095 cells
+       98   $add
+       58   $and
+       10   $check
+       18   $dff
+       66   $eq
+        2   $ge
+        2   $le
+      121   $logic_and
+       48   $logic_not
+       22   $logic_or
+        1   $lt
+        1   $mem_v2
+       20   $mul
+      273   $mux
+        1   $ne
+       39   $neg
+       43   $not
+       64   $or
+       28   $pmux
+        6   $reduce_bool
+       14   $reduce_or
+       78   $shift
+       48   $shiftx
+       34   $sub
+        1 submodules
+        1   fv_dcache_wrap
+
+3.15. Executing CHECK pass (checking for obvious problems).
+Checking module dcache...
+Checking module fv_dcache_top...
+Checking module fv_dcache_wrap...
+Checking module victim_cache...
+Found and reported 0 problems.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dcache.
+<suppressed ~42 debug messages>
+Optimizing module fv_dcache_top.
+Optimizing module fv_dcache_wrap.
+Optimizing module victim_cache.
+<suppressed ~3 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dcache'.
+Computing hashes of 744 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 16 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Finding identical cells in module `\fv_dcache_wrap'.
+Computing hashes of 246 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Finding identical cells in module `\victim_cache'.
+Computing hashes of 84 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$7748 ($dff) from module dcache (D = $19$lookahead\mshr$880[651:0]$1839, Q = \mshr, rval = 652'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$7747 ($dff) from module dcache (D = $9$lookahead\lru$878[15:0]$1837, Q = \lru, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$7746 ($dff) from module dcache (D = $9$lookahead\dcache_data$879[2367:0]$1838, Q = \dcache_data, rval = 2368'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$7841 ($dff) from module fv_dcache_wrap (D = $4$lookahead\inflight_lsq_mask$143[15:0]$288, Q = \inflight_lsq_mask, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$7840 ($dff) from module fv_dcache_wrap (D = $procmux$7644_Y, Q = \pend_ld_lsq_idx, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$7951 ($sdff) from module fv_dcache_wrap (D = \req_lsq_idx, Q = \pend_ld_lsq_idx).
+Adding SRST signal on $procdff$7839 ($dff) from module fv_dcache_wrap (D = $procmux$7653_Y, Q = \pend_ld_rob_tag, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$7957 ($sdff) from module fv_dcache_wrap (D = \req_rob_tag, Q = \pend_ld_rob_tag).
+Adding SRST signal on $procdff$7838 ($dff) from module fv_dcache_wrap (D = $procmux$7662_Y, Q = \pend_ld_expect, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$7963 ($sdff) from module fv_dcache_wrap (D = \expect_same_cycle, Q = \pend_ld_expect).
+Adding SRST signal on $procdff$7837 ($dff) from module fv_dcache_wrap (D = $procmux$7670_Y, Q = \pend_ld_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$7969 ($sdff) from module fv_dcache_wrap (D = $procmux$7670_Y, Q = \pend_ld_valid).
+Adding SRST signal on $procdff$7836 ($dff) from module fv_dcache_wrap (D = \flush, Q = \prev_flush, rval = 1'0).
+Adding SRST signal on $procdff$7834 ($dff) from module fv_dcache_wrap (D = $2$lookahead\tag_is_watched$142[3:0]$220, Q = \tag_is_watched, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$7976 ($sdff) from module fv_dcache_wrap (D = $or$fv_dcache_rtl.v:758$247_Y, Q = \tag_is_watched).
+Adding SRST signal on $procdff$7833 ($dff) from module fv_dcache_wrap (D = $3$lookahead\tag_busy$141[3:0]$219, Q = \tag_busy, rval = 4'0000).
+Adding SRST signal on $procdff$7832 ($dff) from module fv_dcache_wrap (D = $procmux$7686_Y, Q = \mem_line, rval = 64'0000000100100011010001010110011110001001101010111100110111101111).
+Adding EN signal on $auto$ff.cc:337:slice$7981 ($sdff) from module fv_dcache_wrap (D = \proc2Dmem_data, Q = \mem_line).
+Adding SRST signal on $procdff$7831 ($dff) from module fv_dcache_wrap (D = $procmux$7692_Y, Q = \shadow_line, rval = 64'0000000100100011010001010110011110001001101010111100110111101111).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [7:0], Q = \shadow_line [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [15:8], Q = \shadow_line [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [63:56], Q = \shadow_line [63:56]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [39:32], Q = \shadow_line [39:32]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [47:40], Q = \shadow_line [47:40]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [55:48], Q = \shadow_line [55:48]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [23:16], Q = \shadow_line [23:16]).
+Adding EN signal on $auto$ff.cc:337:slice$7987 ($sdff) from module fv_dcache_wrap (D = $3\ref_merge$func$fv_dcache_rtl.v:767$35.res[63:0]$259 [31:24], Q = \shadow_line [31:24]).
+Adding EN signal on $procdff$7830 ($dff) from module fv_dcache_wrap (D = \sym_line_key, Q = \watched_key).
+Adding SRST signal on $procdff$7740 ($dff) from module victim_cache (D = $procmux$2424_Y, Q = \wr_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$8061 ($sdff) from module victim_cache (D = $add$fv_dcache_rtl.v:85$2331_Y, Q = \wr_ptr).
+Adding SRST signal on $procdff$7739 ($dff) from module victim_cache (D = $7$lookahead\entries$2271[311:0]$2300, Q = \entries, rval = 312'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_top..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \victim_cache..
+Removed 84 unused cells and 59 unused wires.
+<suppressed ~106 debug messages>
+
+4.5. Rerunning OPT passes. (Removed registers in this run.)
+
+4.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dcache.
+<suppressed ~1 debug messages>
+Optimizing module fv_dcache_top.
+Optimizing module fv_dcache_wrap.
+<suppressed ~5 debug messages>
+Optimizing module victim_cache.
+
+4.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dcache'.
+Computing hashes of 673 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 672 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+Computing hashes of 671 cells of `\dcache'.
+Finding duplicate cells in `\dcache'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\fv_dcache_top'.
+Computing hashes of 16 cells of `\fv_dcache_top'.
+Finding duplicate cells in `\fv_dcache_top'.
+Finding identical cells in module `\fv_dcache_wrap'.
+Computing hashes of 271 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 258 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+Computing hashes of 256 cells of `\fv_dcache_wrap'.
+Finding duplicate cells in `\fv_dcache_wrap'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `\victim_cache'.
+Computing hashes of 78 cells of `\victim_cache'.
+Finding duplicate cells in `\victim_cache'.
+Removed a total of 17 cells.
+
+4.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dcache..
+Finding unused cells or wires in module \fv_dcache_top..
+Finding unused cells or wires in module \fv_dcache_wrap..
+Finding unused cells or wires in module \victim_cache..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~2 debug messages>
+
+4.10. Finished fast OPT passes.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_dcache_top'. Setting top module to fv_dcache_top.
+
+5.1. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+
+5.2. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+Removed 0 unused modules.
+Module fv_dcache_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+6. Executing jny backend.
+
+7. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+Warnings: 3 unique messages, 3 total
+End of script. Logfile hash: fe9758d4df, time: 5.66s, user: 5.22s, system: 0.22s, MEM: 510.25 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 54% 2x check (2 sec), 14% 7x opt_clean (0 sec), ...

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-11-29T17:05:58" hostname="YiwendeMacBook-Pro-7.local" package="fv_frontend" id="0" name="prove" tests="6" errors="0" failures="0" time="1" skipped="2">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="prove" name="build execution" time="0">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in fv_frontend_top at fv_frontend_top.v:50.13-50.48" time="0" type="ASSERT" location="fv_frontend_top.v:50.13-50.48" id="_witness_.check_assert_fv_frontend_top_v_50_778">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in fv_frontend_top at fv_frontend_top.v:51.13-51.42" time="0" type="ASSERT" location="fv_frontend_top.v:51.13-51.42" id="_witness_.check_assert_fv_frontend_top_v_51_779">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in fv_frontend_top at fv_frontend_top.v:52.13-52.58" time="0" type="ASSERT" location="fv_frontend_top.v:52.13-52.58" id="_witness_.check_assert_fv_frontend_top_v_52_780">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in fv_frontend_top at fv_frontend_top.v:53.13-53.56" time="0" type="ASSERT" location="fv_frontend_top.v:53.13-53.56" id="_witness_.check_assert_fv_frontend_top_v_53_781">
+</testcase>
+<testcase classname="prove" name="Property COVER in fv_frontend_top at fv_frontend_top.v:55.13-55.39" time="0" type="COVER" location="fv_frontend_top.v:55.13-55.39" id="_witness_.check_cover_fv_frontend_top_v_55_782">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in fv_frontend_top at fv_frontend_top.v:56.13-56.39" time="0" type="COVER" location="fv_frontend_top.v:56.13-56.39" id="_witness_.check_cover_fv_frontend_top_v_56_783">
+<skipped />
+</testcase>
+<system-out>SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_prove'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_frontend_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_prove/src/fv_frontend_rtl.v'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_frontend_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_frontend_prove/src/fv_frontend_top.v'.
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] engine_0: smtbmc z3
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] base: starting process &quot;cd fv/results_2026_11_29/sby_frontend_prove/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] base: finished (returncode=0)
+SBY 17:05:57 [fv/results_2026_11_29/sby_frontend_prove] prep: starting process &quot;cd fv/results_2026_11_29/sby_frontend_prove/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] prep: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] smt2: starting process &quot;cd fv/results_2026_11_29/sby_frontend_prove/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] smt2: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: starting process &quot;cd fv/results_2026_11_29/sby_frontend_prove; yosys-smtbmc -s z3 --presat --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: starting process &quot;cd fv/results_2026_11_29/sby_frontend_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: finished (returncode=0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] summary: engine_0 did not produce any traces
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] summary: successful proof by k-induction.
+SBY 17:05:58 [fv/results_2026_11_29/sby_frontend_prove] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

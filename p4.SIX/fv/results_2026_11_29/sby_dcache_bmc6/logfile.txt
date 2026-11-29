@@ -1,0 +1,29 @@
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc6'.
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_dcache_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc6/src/fv_dcache_rtl.v'.
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_dcache_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc6/src/fv_dcache_top.v'.
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: smtbmc z3
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] base: starting process "cd fv/results_2026_11_29/sby_dcache_bmc6/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [1:0]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7724
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [2]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:557:proc_dlatch$7733
+SBY 17:23:52 [fv/results_2026_11_29/sby_dcache_bmc6] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [31:3]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7736
+SBY 17:23:58 [fv/results_2026_11_29/sby_dcache_bmc6] base: finished (returncode=0)
+SBY 17:23:58 [fv/results_2026_11_29/sby_dcache_bmc6] prep: starting process "cd fv/results_2026_11_29/sby_dcache_bmc6/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:24:00 [fv/results_2026_11_29/sby_dcache_bmc6] prep: finished (returncode=0)
+SBY 17:24:00 [fv/results_2026_11_29/sby_dcache_bmc6] smt2: starting process "cd fv/results_2026_11_29/sby_dcache_bmc6/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 17:24:00 [fv/results_2026_11_29/sby_dcache_bmc6] smt2: finished (returncode=0)
+SBY 17:24:00 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: starting process "cd fv/results_2026_11_29/sby_dcache_bmc6; yosys-smtbmc -s z3 --presat --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 17:24:00 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:00  Solver: z3
+SBY 17:24:08 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:07  Checking assumptions in step 0..
+SBY 17:24:12 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:11  Checking assertions in step 0..
+SBY 17:24:12 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:12  Checking assumptions in step 1..
+SBY 17:24:17 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:16  Checking assertions in step 1..
+SBY 17:24:17 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:16  Checking assumptions in step 2..
+SBY 17:24:21 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:21  Checking assertions in step 2..
+SBY 17:24:21 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:21  Checking assumptions in step 3..
+SBY 17:24:31 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:30  Checking assertions in step 3..
+SBY 17:24:31 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:31  Checking assumptions in step 4..
+SBY 17:24:53 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:53  Checking assertions in step 4..
+SBY 17:24:58 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:00:58  Checking assumptions in step 5..
+SBY 17:25:47 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:01:47  Checking assertions in step 5..
+SBY 17:26:47 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:02:47  waiting for solver (1 minute)
+SBY 17:30:47 [fv/results_2026_11_29/sby_dcache_bmc6] engine_0: ##   0:06:47  waiting for solver (5 minutes)

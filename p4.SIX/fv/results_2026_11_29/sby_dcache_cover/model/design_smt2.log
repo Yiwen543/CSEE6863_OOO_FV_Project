@@ -1,0 +1,221 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_dcache_top'. Setting top module to fv_dcache_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+
+2.2. Analyzing design hierarchy..
+Top module:  \fv_dcache_top
+Used module:     \fv_dcache_wrap
+Used module:         \dcache
+Used module:             \victim_cache
+Removed 0 unused modules.
+Module fv_dcache_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== dcache ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      688 wires
+   246754 wire bits
+       70 public wires
+     8279 public wire bits
+       14 ports
+      295 port bits
+      686 cells
+       72   $add
+       49   $and
+        3   $anyinit
+       11   $anyseq
+        1   $assume
+       33   $eq
+       56   $logic_and
+       30   $logic_not
+        3   $logic_or
+        8   $mul
+      145   $mux
+       31   $neg
+       35   $not
+       55   $or
+       12   $pmux
+        6   $reduce_bool
+        1   $reduce_or
+       64   $shift
+       42   $shiftx
+       29   $sub
+        1 submodules
+        1   victim_cache
+
+=== fv_dcache_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      171 wire bits
+       26 public wires
+      161 public wire bits
+       17 ports
+      152 port bits
+       19 cells
+        4   $assume
+        4   $cover
+        6   $ff
+        1   $logic_not
+        3   $mux
+        1   $not
+        1 submodules
+        1   fv_dcache_wrap
+
+=== fv_dcache_wrap ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      333 wires
+     3183 wire bits
+      102 public wires
+     1289 public wire bits
+       25 ports
+      160 port bits
+      327 cells
+        5   $and
+       19   $anyinit
+       38   $anyseq
+        1   $assume
+       25   $eq
+        2   $ge
+        2   $le
+       49   $logic_and
+       17   $logic_not
+       19   $logic_or
+        1   $lt
+        1   $mem_v2
+       62   $mux
+       14   $ne
+        4   $neg
+        8   $not
+        5   $or
+       16   $pmux
+       11   $reduce_and
+        2   $reduce_bool
+       13   $reduce_or
+        7   $shift
+        4   $shiftx
+        2   $sub
+        1 submodules
+        1   dcache
+
+=== victim_cache ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       94 wires
+     8582 wire bits
+       25 public wires
+      899 public wire bits
+       12 ports
+      164 port bits
+       88 cells
+        7   $add
+        4   $and
+        2   $anyinit
+        5   $anyseq
+        1   $assume
+        8   $eq
+       16   $logic_and
+        3   $mul
+       17   $mux
+        4   $neg
+        5   $not
+        4   $or
+        1   $reduce_or
+        7   $shift
+        1   $shiftx
+        3   $sub
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1120 fv_dcache_top
+      327 fv_dcache_wrap
+      686   dcache
+       88     victim_cache
+
+        +----------Count including submodules.
+        | 
+     1151 wires
+   258690 wire bits
+      223 public wires
+    10628 public wire bits
+       68 ports
+      771 port bits
+        - memories
+        - memory bits
+        - processes
+     1120 cells
+       79   $add
+       58   $and
+       24   $anyinit
+       54   $anyseq
+        7   $assume
+        4   $cover
+       66   $eq
+        6   $ff
+        2   $ge
+        2   $le
+      121   $logic_and
+       48   $logic_not
+       22   $logic_or
+        1   $lt
+        1   $mem_v2
+       11   $mul
+      227   $mux
+       14   $ne
+       39   $neg
+       49   $not
+       64   $or
+       28   $pmux
+       11   $reduce_and
+        8   $reduce_bool
+       15   $reduce_or
+       78   $shift
+       47   $shiftx
+       34   $sub
+        1 submodules
+        1   fv_dcache_wrap
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module victim_cache.
+Creating SMT-LIBv2 representation of module dcache.
+Creating SMT-LIBv2 representation of module fv_dcache_wrap.
+Creating SMT-LIBv2 representation of module fv_dcache_top.
+
+End of script. Logfile hash: f6edd12045, time: 0.26s, user: 0.24s, system: 0.02s, MEM: 76.53 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 98% 2x write_smt2 (0 sec), 0% 2x read_rtlil (0 sec), ...

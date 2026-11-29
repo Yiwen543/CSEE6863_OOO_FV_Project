@@ -1,0 +1,19 @@
+# running in fv/results_2026_11_29/sby_lsq_FIND_FLUSH_RET/src/
+read_verilog -formal fv_lsq_rtl.v
+read_verilog -formal -DFIND_FLUSH_RET fv_lsq_witness_top.v
+hierarchy -check -top fv_lsq_witness_top
+proc_clean
+proc_rmdead
+proc_prune
+proc_init
+proc_arst
+proc_rom
+proc_mux
+proc_dff
+proc_clean
+prep -top fv_lsq_witness_top -flatten
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

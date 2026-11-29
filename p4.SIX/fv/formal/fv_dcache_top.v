@@ -51,15 +51,10 @@ module fv_dcache_top (
         assume(env_ok);
 
         if (!reset) begin
-`ifdef CHECK_P10_LOAD
+            // All 3 P9/P10 assertions unconditionally enabled (discharges LSQ.sv:562 visibility contract)
             assert(p10_load_rsp_coherent);
-`endif
-`ifdef CHECK_P10_STORE
             assert(p10_mem_store_coherent);
-`endif
-`ifdef CHECK_P9_FLUSH
             assert(p9_no_phantom_bus_after_flush);
-`endif
             cover(c_load_hit);
             cover(c_store_hit_bp);
             cover(c_low_addr_zero_load);

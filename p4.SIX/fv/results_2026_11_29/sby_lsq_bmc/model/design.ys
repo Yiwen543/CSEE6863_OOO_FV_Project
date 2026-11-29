@@ -1,0 +1,20 @@
+# running in fv/results_2026_11_29/sby_lsq_bmc/src/
+read_verilog -formal fv_lsq_rtl.v
+read_verilog -formal fv_lsq_top.v
+hierarchy -check -top fv_lsq_top
+proc_clean
+proc_rmdead
+proc_prune
+proc_init
+proc_arst
+proc_rom
+proc_mux
+proc_dff
+proc_clean
+prep -top fv_lsq_top -flatten
+stat
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

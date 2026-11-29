@@ -1,0 +1,162 @@
+`include "verilog/sys_defs.svh"
+
+module v_stage_fetch (
+    input  logic                clock,
+    input  logic                reset,
+    input  FETCH_CTRL_PACKET    fetch_ctrl,
+    input  FETCH_MEM_IN_PACKET  fetch_mem_in,
+    input  logic                fetch_mem_grant,
+    input  logic                bp_update_en,
+    input  logic [`XLEN-1:0]    bp_update_pc,
+    input  logic                bp_actual_taken,
+    input  logic [`XLEN-1:0]    bp_actual_target,
+    input  logic                bp_update_pred_taken,
+    input  logic [`GHR_W-1:0]   bp_update_ghr,
+    input  logic [`RAS_PTR_W:0] ras_update_tos,
+    input  FETCH_MEM_OUT_PACKET fetch_mem_out,
+    input  FETCH_PACKET         fetch_pkt [1:0]
+);
+    wire [6:0] op0 = fetch_pkt[0].inst.inst[6:0];
+    wire [6:0] op1 = fetch_pkt[1].inst.inst[6:0];
+    wire pkt0_is_br = (op0 == 7'b1100011) || (op0 == 7'b1101111) || (op0 == 7'b1100111);
+    wire pkt1_is_br = (op1 == 7'b1100011) || (op1 == 7'b1101111) || (op1 == 7'b1100111);
+    wire pkt0_is_pure_call = fetch_pkt[0].valid &&
+                             ((op0 == 7'b1101111) || (op0 == 7'b1100111)) &&
+                             (fetch_pkt[0].inst.inst[11:7] == 5'd1) &&
+                             !((op0 == 7'b1100111) && (fetch_pkt[0].inst.inst[19:15] == 5'd1));
+
+    wire signed [`RAS_PTR_W:0] ras_upd_s = ras_update_tos;
+    wire signed [`RAS_PTR_W:0] tos0_s    = fetch_pkt[0].pred_tos;
+    wire [`RAS_PTR_W:0] next_call_tos    = (tos0_s == -5'sd1) ? 5'd0 : {1'b0, fetch_pkt[0].pred_tos[3:0] + 4'd1};
+
+    // Shadow BTB trained-entry tracker for non-vacuous BTB alias cover
+    logic        btb_sh_trained;
+    logic [31:0] btb_sh_pc, btb_sh_target;
+    logic [4:0]  btb_sh_ghr;
+    logic        await_redir_fetch;
+    logic [31:0] await_redir_pc;
+
+    wire target_only_mispred = fetch_ctrl.redirect_valid && bp_update_en &&
+                               bp_actual_taken && bp_update_pred_taken;
+    wire bus_load_issued     = (fetch_mem_out.command == BUS_LOAD) && fetch_mem_grant;
+    wire btb_idx_match       = ((fetch_pkt[0].PC[6:2] ^ fetch_pkt[0].pred_ghr) == (btb_sh_pc[6:2] ^ btb_sh_ghr));
+    wire btb_tag_match       = (fetch_pkt[0].PC[31:7] == btb_sh_pc[31:7]);
+
+    always_ff @(posedge clock) begin
+        if (reset) begin
+            btb_sh_trained    <= 1'b0;
+            btb_sh_pc         <= 32'b0;
+            btb_sh_ghr        <= 5'b0;
+            btb_sh_target     <= 32'b0;
+            await_redir_fetch <= 1'b0;
+            await_redir_pc    <= 32'b0;
+        end else begin
+            if (bp_update_en && bp_actual_taken && (bp_actual_target != 32'b0)) begin
+                btb_sh_trained <= 1'b1;
+                btb_sh_pc      <= bp_update_pc;
+                btb_sh_ghr     <= bp_update_ghr;
+                btb_sh_target  <= bp_actual_target;
+            end
+            if (target_only_mispred) begin
+                await_redir_fetch <= 1'b1;
+                await_redir_pc    <= fetch_ctrl.redirect_target;
+            end else if (fetch_ctrl.redirect_valid || fetch_pkt[0].valid) begin
+                await_redir_fetch <= 1'b0;
+            end
+        end
+    end
+
+    // =========================================================================
+    // Assumptions (64KB aligned PCs, legal RAS checkpoint range, legal I-mem bus)
+    // =========================================================================
+    asm_addr_64kb_aligned:
+        assume property (@(posedge clock) disable iff (reset)
+            (fetch_ctrl.redirect_target[31:16] == 16'b0) && (fetch_ctrl.redirect_target[1:0] == 2'b00) &&
+            (bp_update_pc[31:16] == 16'b0)               && (bp_update_pc[1:0] == 2'b00) &&
+            (bp_actual_target[31:16] == 16'b0)           && (bp_actual_target[1:0] == 2'b00)
+        );
+
+    asm_ras_tos_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            fetch_ctrl.redirect_valid |-> ((ras_upd_s >= -5'sd1) && (ras_upd_s <= 5'sd15))
+        );
+
+    asm_imem_bus_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            ((fetch_mem_in.response == 4'd0) || bus_load_issued) &&
+            ((fetch_mem_in.response == 4'd0) || (fetch_mem_in.tag != fetch_mem_in.response))
+        );
+
+    // =========================================================================
+    // Cross-Module Assertions (stage_fetch + branch_predictor + ras + icache)
+    // =========================================================================
+    a_p5_h2_nonbranch_no_pred_taken:
+        assert property (@(posedge clock) disable iff (reset)
+            (!fetch_pkt[0].valid || pkt0_is_br || !fetch_pkt[0].pred_taken) &&
+            (!fetch_pkt[1].valid || pkt1_is_br || !fetch_pkt[1].pred_taken)
+        );
+
+    a_p5_h2_nonbranch_seq_pc:
+        assert property (@(posedge clock) disable iff (reset)
+            (fetch_pkt[0].valid && !pkt0_is_br &&
+             !(fetch_pkt[1].valid && fetch_pkt[1].pred_taken) && !fetch_ctrl.redirect_valid)
+            |=> (fetch_ctrl.redirect_valid ||
+                 (fetch_pkt[0].PC == ($past(fetch_pkt[1].valid) ? ($past(fetch_pkt[0].PC) + 32'd8)
+                                                                 : ($past(fetch_pkt[0].PC) + 32'd4))))
+        );
+
+    a_p5_slot0_taken_squashes_slot1:
+        assert property (@(posedge clock) disable iff (reset)
+            (fetch_pkt[0].valid && fetch_pkt[0].pred_taken) |-> !fetch_pkt[1].valid
+        );
+
+    a_p5_stall_holds_pc_ghr_tos:
+        assert property (@(posedge clock) disable iff (reset)
+            (!fetch_ctrl.redirect_valid && !bp_update_en && !fetch_pkt[0].valid)
+            |=> (fetch_ctrl.redirect_valid ||
+                 ((fetch_pkt[0].PC       == $past(fetch_pkt[0].PC)) &&
+                  (fetch_pkt[0].pred_ghr == $past(fetch_pkt[0].pred_ghr)) &&
+                  (fetch_pkt[0].pred_tos == $past(fetch_pkt[0].pred_tos))))
+        );
+
+    a_p5_f2_target_only_mispred_recovery:
+        assert property (@(posedge clock) disable iff (reset)
+            target_only_mispred
+            |=> (fetch_ctrl.redirect_valid ||
+                 ((fetch_pkt[0].PC       == $past(fetch_ctrl.redirect_target)) &&
+                  (fetch_pkt[0].pred_ghr == {$past(bp_update_ghr[3:0]), 1'b1}) &&
+                  (fetch_pkt[0].pred_tos == $past(ras_update_tos))))
+        );
+
+    a_p5_f2_next_accepted_fetch_matches_redirect:
+        assert property (@(posedge clock) disable iff (reset)
+            (await_redir_fetch && fetch_pkt[0].valid) |-> (fetch_pkt[0].PC == await_redir_pc)
+        );
+
+    a_p5_f1_good_retire_preserves_ras:
+        assert property (@(posedge clock) disable iff (reset)
+            (pkt0_is_pure_call && !fetch_pkt[1].valid && bp_update_en && !fetch_ctrl.redirect_valid)
+            |=> (fetch_ctrl.redirect_valid || (fetch_pkt[0].pred_tos == $past(next_call_tos)))
+        );
+
+    // =========================================================================
+    // Cross-Module Covers
+    // =========================================================================
+    c_true_btb_alias_blocked:
+        cover property (@(posedge clock) disable iff (reset)
+            btb_sh_trained && fetch_pkt[0].valid && !pkt0_is_br &&
+            btb_idx_match && btb_tag_match && !fetch_pkt[0].pred_taken
+        );
+
+    c_target_only_mispred_recover_fetch:
+        cover property (@(posedge clock) disable iff (reset)
+            await_redir_fetch && fetch_pkt[0].valid &&
+            (fetch_pkt[0].PC == await_redir_pc) && (await_redir_pc != 32'b0)
+        );
+
+    c_stall_freezes_history:
+        cover property (@(posedge clock) disable iff (reset)
+            (!fetch_ctrl.redirect_valid && !bp_update_en && !fetch_pkt[0].valid && (fetch_pkt[0].PC != 32'b0))
+            ##1 (!fetch_ctrl.redirect_valid && (fetch_pkt[0].pred_ghr == $past(fetch_pkt[0].pred_ghr)))
+        );
+endmodule

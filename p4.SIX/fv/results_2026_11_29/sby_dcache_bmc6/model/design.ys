@@ -1,0 +1,9 @@
+# running in fv/results_2026_11_29/sby_dcache_bmc6/src/
+read -formal fv_dcache_rtl.v fv_dcache_top.v
+prep -top fv_dcache_top
+opt -fast
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

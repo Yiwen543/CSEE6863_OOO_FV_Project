@@ -1,0 +1,247 @@
+`include "verilog/sys_defs.svh"
+
+// JasperGold SVA checker bound to dcache (P9 flush safety, P10 watched-line coherence,
+// and compositional store-to-load visibility obligation discharging LSQ.sv:562).
+module v_dcache (
+    input logic             clock,
+    input logic             reset,
+    input logic             flush,
+    input logic             req_valid,
+    input DCACHE_REQ_PACKET req,
+    input logic             req_ready,
+    input DCACHE_RSP_PACKET rsp,
+    input logic [3:0]       Dmem2proc_response,
+    input logic [63:0]      Dmem2proc_data,
+    input logic [3:0]       Dmem2proc_tag,
+    input logic [1:0]       proc2Dmem_command,
+    input logic [`XLEN-1:0] proc2Dmem_addr,
+    input logic [63:0]      proc2Dmem_data,
+    input logic             store_pending
+);
+
+    function automatic logic [63:0] ref_merge(
+        input logic [63:0] line, input logic [31:0] addr,
+        input logic [31:0] sdata, input MEM_SIZE msz);
+        logic [63:0] res;
+        begin
+            res = line;
+            case (msz)
+                BYTE: begin
+                    case (addr[2:0])
+                        3'd0: res[7:0]   = sdata[7:0];
+                        3'd1: res[15:8]  = sdata[7:0];
+                        3'd2: res[23:16] = sdata[7:0];
+                        3'd3: res[31:24] = sdata[7:0];
+                        3'd4: res[39:32] = sdata[7:0];
+                        3'd5: res[47:40] = sdata[7:0];
+                        3'd6: res[55:48] = sdata[7:0];
+                        3'd7: res[63:56] = sdata[7:0];
+                    endcase
+                end
+                HALF: begin
+                    case (addr[2:1])
+                        2'd0: res[15:0]  = sdata[15:0];
+                        2'd1: res[31:16] = sdata[15:0];
+                        2'd2: res[47:32] = sdata[15:0];
+                        2'd3: res[63:48] = sdata[15:0];
+                    endcase
+                end
+                default: begin
+                    if (addr[2]) res[63:32] = sdata;
+                    else         res[31:0]  = sdata;
+                end
+            endcase
+            ref_merge = res;
+        end
+    endfunction
+
+    function automatic logic [31:0] ref_extract(
+        input logic [63:0] line, input logic [31:0] addr,
+        input MEM_SIZE msz, input logic rd_u);
+        logic [7:0]  b;
+        logic [15:0] h;
+        logic [31:0] w;
+        begin
+            case (addr[2:0])
+                3'd0: b = line[7:0];
+                3'd1: b = line[15:8];
+                3'd2: b = line[23:16];
+                3'd3: b = line[31:24];
+                3'd4: b = line[39:32];
+                3'd5: b = line[47:40];
+                3'd6: b = line[55:48];
+                3'd7: b = line[63:56];
+            endcase
+            case (addr[2:1])
+                2'd0: h = line[15:0];
+                2'd1: h = line[31:16];
+                2'd2: h = line[47:32];
+                2'd3: h = line[63:48];
+            endcase
+            w = addr[2] ? line[63:32] : line[31:0];
+            case (msz)
+                BYTE:    ref_extract = rd_u ? {24'b0, b} : {{24{b[7]}}, b};
+                HALF:    ref_extract = rd_u ? {16'b0, h} : {{16{h[15]}}, h};
+                default: ref_extract = w;
+            endcase
+        end
+    endfunction
+
+    // Symbolic watched cache line (13-bit line key in 64KB memory space)
+    logic [12:0] watched_key;
+    logic [63:0] shadow_line;
+    logic [63:0] mem_line;
+    logic [4:1]  tag_busy;
+    logic [4:1]  tag_is_watched;
+    logic [63:0] tag_data [4:1];
+
+    logic        past_valid, prev_flush;
+    logic        pend_ld_valid;
+    logic [31:0] pend_ld_expect;
+    logic [3:0]  pend_ld_rob_tag;
+    logic [3:0]  pend_ld_lsq_idx;
+    logic [15:0] inflight_lsq_mask;
+    logic        watched_store_seen;
+
+    wire req_fire = req_valid && req_ready;
+    wire req_watched = (req.addr[15:3] == watched_key);
+    wire same_cycle_ld_rsp = req_fire && (req.command == BUS_LOAD) && rsp.valid &&
+                             (rsp.rob_tag == req.rob_tag) && (rsp.lsq_idx == req.lsq_idx);
+    wire bus_valid_cmd = (proc2Dmem_command == BUS_LOAD) || (proc2Dmem_command == BUS_STORE);
+    wire alloc_ok = bus_valid_cmd && (Dmem2proc_response >= 4'd1) && (Dmem2proc_response <= 4'd4);
+    wire ret_ok   = (Dmem2proc_tag >= 4'd1) && (Dmem2proc_tag <= 4'd4);
+
+    always_ff @(posedge clock) begin
+        if (reset) begin
+            past_valid         <= 1'b0;
+            prev_flush         <= 1'b0;
+            shadow_line        <= 64'h0123_4567_89ab_cdef;
+            mem_line           <= 64'h0123_4567_89ab_cdef;
+            tag_busy           <= '0;
+            tag_is_watched     <= '0;
+            for (int t = 1; t <= 4; t++) tag_data[t] <= '0;
+            pend_ld_valid      <= 1'b0;
+            pend_ld_expect     <= '0;
+            pend_ld_rob_tag    <= '0;
+            pend_ld_lsq_idx    <= '0;
+            inflight_lsq_mask  <= 16'b0;
+            watched_store_seen <= 1'b0;
+        end else begin
+            past_valid <= 1'b1;
+            prev_flush <= flush;
+            if (ret_ok && tag_busy[Dmem2proc_tag[2:0]]) begin
+                tag_busy[Dmem2proc_tag[2:0]] <= 1'b0;
+            end
+            if (alloc_ok && !tag_busy[Dmem2proc_response[2:0]]) begin
+                if (proc2Dmem_command == BUS_LOAD) begin
+                    tag_busy[Dmem2proc_response[2:0]]       <= 1'b1;
+                    tag_is_watched[Dmem2proc_response[2:0]] <= (proc2Dmem_addr[15:3] == watched_key);
+                    tag_data[Dmem2proc_response[2:0]]       <= mem_line;
+                end else if (proc2Dmem_command == BUS_STORE) begin
+                    if (proc2Dmem_addr[15:3] == watched_key) begin
+                        mem_line <= proc2Dmem_data;
+                    end
+                end
+            end
+            if (req_fire && (req.command == BUS_STORE) && req_watched) begin
+                shadow_line        <= ref_merge(shadow_line, req.addr, req.store_data, req.mem_size);
+                watched_store_seen <= 1'b1;
+            end
+            if (flush) begin
+                pend_ld_valid     <= 1'b0;
+                inflight_lsq_mask <= 16'b0;
+            end else begin
+                if (rsp.valid) inflight_lsq_mask[rsp.lsq_idx] <= 1'b0;
+                if (req_fire && (req.command == BUS_LOAD) && !same_cycle_ld_rsp)
+                    inflight_lsq_mask[req.lsq_idx] <= 1'b1;
+                if (rsp.valid && pend_ld_valid &&
+                    (rsp.rob_tag == pend_ld_rob_tag) && (rsp.lsq_idx == pend_ld_lsq_idx))
+                    pend_ld_valid <= 1'b0;
+                if (req_fire && (req.command == BUS_LOAD) && req_watched && !same_cycle_ld_rsp) begin
+                    pend_ld_valid   <= 1'b1;
+                    pend_ld_expect  <= ref_extract(shadow_line, req.addr, req.mem_size, req.rd_unsigned);
+                    pend_ld_rob_tag <= req.rob_tag;
+                    pend_ld_lsq_idx <= req.lsq_idx;
+                end
+            end
+        end
+    end
+
+    wire [31:0] expect_same_cycle = ref_extract(shadow_line, req.addr, req.mem_size, req.rd_unsigned);
+
+    // Environment Assumptions (LSQ request + compliant test/mem.sv protocol)
+    asm_watched_key_stable:
+        assume property (@(posedge clock) disable iff (reset) $stable(watched_key));
+
+    asm_req_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            req_valid |-> (
+                req.valid &&
+                (req.addr[31:16] == 16'b0) &&
+                ((req.command == BUS_LOAD) || (req.command == BUS_STORE)) &&
+                ((req.mem_size == BYTE) || (req.mem_size == HALF) || (req.mem_size == WORD)) &&
+                ((req.mem_size == BYTE) ||
+                 (req.mem_size == HALF && req.addr[0] == 1'b0) ||
+                 (req.mem_size == WORD && req.addr[1:0] == 2'b00)) &&
+                !((req.command == BUS_LOAD) && req_watched && pend_ld_valid) &&
+                !((req.command == BUS_LOAD) && inflight_lsq_mask[req.lsq_idx])
+            )
+        );
+
+    asm_mem_rsp_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            ((Dmem2proc_response == 4'd0) ||
+             (bus_valid_cmd && (proc2Dmem_addr[2:0] == 3'b0) && (proc2Dmem_addr < `MEM_SIZE_IN_BYTES) &&
+              (Dmem2proc_response >= 4'd1) && (Dmem2proc_response <= 4'd4) &&
+              !tag_busy[Dmem2proc_response[2:0]])) &&
+            ((Dmem2proc_tag == 4'd0) ||
+             ((Dmem2proc_tag >= 4'd1) && (Dmem2proc_tag <= 4'd4) && tag_busy[Dmem2proc_tag[2:0]] &&
+              (!tag_is_watched[Dmem2proc_tag[2:0]] || (Dmem2proc_data == tag_data[Dmem2proc_tag[2:0]]))))
+        );
+
+    // P10 Load Coherence & LSQ.sv:562 Store-to-Load Visibility Obligation
+    a_p10_load_rsp_coherent:
+        assert property (@(posedge clock) disable iff (reset)
+            past_valid |-> (
+                (!same_cycle_ld_rsp || !req_watched || (rsp.load_data == expect_same_cycle)) &&
+                (!(rsp.valid && pend_ld_valid && (rsp.rob_tag == pend_ld_rob_tag) && (rsp.lsq_idx == pend_ld_lsq_idx)) ||
+                 (rsp.load_data == pend_ld_expect))
+            )
+        );
+
+    // P10 Backing-Memory Store Coherence (C1)
+    a_p10_mem_store_coherent:
+        assert property (@(posedge clock) disable iff (reset)
+            (past_valid && !store_pending) |-> (mem_line == shadow_line)
+        );
+
+    // P9 Flush Safety (N2): no speculative BUS_LOAD from zombie MSHR on cycle after flush
+    a_p9_no_phantom_bus_after_flush:
+        assert property (@(posedge clock) disable iff (reset)
+            (past_valid && prev_flush && !store_pending) |-> (proc2Dmem_command != BUS_LOAD)
+        );
+
+    // Covers
+    c_load_hit:
+        cover property (@(posedge clock) disable iff (reset)
+            past_valid && same_cycle_ld_rsp && req_watched
+        );
+
+    c_store_then_load_visible:
+        cover property (@(posedge clock) disable iff (reset)
+            past_valid && watched_store_seen &&
+            ((same_cycle_ld_rsp && req_watched) ||
+             (rsp.valid && pend_ld_valid && (rsp.rob_tag == pend_ld_rob_tag) && (rsp.lsq_idx == pend_ld_lsq_idx)))
+        );
+
+    c_store_miss_drain:
+        cover property (@(posedge clock) disable iff (reset)
+            past_valid && (proc2Dmem_command == BUS_STORE) && alloc_ok && (proc2Dmem_addr[15:3] == watched_key)
+        );
+
+    c_flush_with_inflight_load:
+        cover property (@(posedge clock) disable iff (reset)
+            past_valid && flush && pend_ld_valid
+        );
+
+endmodule

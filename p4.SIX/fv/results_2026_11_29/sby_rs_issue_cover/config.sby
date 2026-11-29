@@ -1,0 +1,15 @@
+[options]
+mode cover
+depth 10
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal fv_rs_issue_rtl.v fv_rs_issue_top.v
+prep -top fv_rs_issue_top
+opt -fast
+
+[files]
+fv/results_2026_11_29/fv_rs_issue_rtl.v
+fv/formal/fv_rs_issue_top.v

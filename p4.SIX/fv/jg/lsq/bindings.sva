@@ -1,0 +1,23 @@
+bind LSQ v_lsq i_lsq (
+    .clock                  (clock),
+    .reset                  (reset),
+    .flush                  (flush),
+    .lsq_dispatch_en        (lsq_dispatch_en),
+    .dispatch_pkt           (dispatch_pkt),
+    .lq_full                (lq_full),
+    .sq_full                (sq_full),
+    .dispatch_lq_idx        (dispatch_lq_idx),
+    .dispatch_sq_idx        (dispatch_sq_idx),
+    .ex_lsq_pkt             (ex_lsq_pkt),
+    .dcache_req_ready       (dcache_req_ready),
+    .dcache_req_valid       (dcache_req_valid),
+    .dcache_req_pkt         (dcache_req_pkt),
+    .dcache_rsp_pkt         (dcache_rsp_pkt),
+    .load_complete_valid    (load_complete_valid),
+    .load_complete_tag      (load_complete_tag),
+    .load_complete_value    (load_complete_value),
+    .store_retire_en        (store_retire_en),
+    .store_retire_rob_tag   (store_retire_rob_tag),
+    .sq_empty               (sq_empty),
+    .sq_has_committed_stores(sq_has_committed_stores)
+);

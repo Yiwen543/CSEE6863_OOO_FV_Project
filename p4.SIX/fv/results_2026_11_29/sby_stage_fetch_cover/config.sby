@@ -1,0 +1,16 @@
+[options]
+mode cover
+depth 8
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal fv_stage_fetch_rtl.v
+read_verilog -formal fv_stage_fetch_top.v
+prep -top fv_stage_fetch_top -flatten
+memory_map
+
+[files]
+fv/results_2026_11_29/fv_stage_fetch_rtl.v
+fv/formal/fv_stage_fetch_top.v

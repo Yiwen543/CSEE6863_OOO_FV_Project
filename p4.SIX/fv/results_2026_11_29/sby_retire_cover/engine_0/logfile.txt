@@ -1,0 +1,25 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:90.13-90.44 (_witness_.check_cover_fv_retire_top_v_90_209)
+##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:93.13-93.36 (_witness_.check_cover_fv_retire_top_v_93_212)
+##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:89.13-89.33 (_witness_.check_cover_fv_retire_top_v_89_208)
+##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:91.13-91.51 (_witness_.check_cover_fv_retire_top_v_91_210)
+##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Reached cover statement in step 3 at fv_retire_top: fv_retire_top.v:92.13-92.47 (_witness_.check_cover_fv_retire_top_v_92_211)
+##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+##   0:00:00  Status: passed

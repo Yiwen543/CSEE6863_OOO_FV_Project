@@ -1,0 +1,196 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_rs_issue_top'. Setting top module to fv_rs_issue_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+
+2.2. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+Removed 0 unused modules.
+Module fv_rs_issue_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== fv_rs_issue_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       39 wires
+      125 wire bits
+       31 public wires
+      117 public wire bits
+       24 ports
+      110 port bits
+       15 cells
+        4   $assume
+        2   $cover
+        4   $ff
+        1   $logic_not
+        3   $mux
+        1   $not
+        1 submodules
+        1   fv_rs_issue_wrap
+
+=== fv_rs_issue_wrap ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      115 wires
+     2574 wire bits
+       53 public wires
+     2500 public wire bits
+       30 ports
+      116 port bits
+       80 cells
+        1   $add
+        4   $anyinit
+        1   $anyseq
+        1   $assume
+        3   $eq
+        2   $ge
+       28   $logic_and
+       11   $logic_not
+       10   $logic_or
+        1   $lt
+        9   $mux
+        2   $ne
+        3   $not
+        2   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+        2 submodules
+        1   rs
+        1   stage_is
+
+=== rs ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      838 wires
+   156839 wire bits
+       72 public wires
+    14419 public wire bits
+       13 ports
+     2178 port bits
+      860 cells
+       41   $add
+       38   $and
+        3   $anyinit
+       54   $anyseq
+        1   $assume
+       54   $eq
+      128   $logic_and
+       39   $logic_not
+       17   $logic_or
+       16   $lt
+        3   $mul
+      234   $mux
+       15   $ne
+       38   $neg
+       39   $not
+       58   $or
+        2   $reduce_bool
+       76   $shift
+        4   $sub
+
+=== stage_is ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      457 wires
+     5479 wire bits
+       62 public wires
+     2544 public wire bits
+       12 ports
+     1960 port bits
+      605 cells
+       31   $anyseq
+       32   $eq
+      151   $logic_and
+       31   $logic_not
+      360   $mux
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1560 fv_rs_issue_top
+       80 fv_rs_issue_wrap
+      860   rs
+      605   stage_is
+
+        +----------Count including submodules.
+        | 
+     1449 wires
+   165017 wire bits
+      218 public wires
+    19580 public wire bits
+       79 ports
+     4364 port bits
+        - memories
+        - memory bits
+        - processes
+     1560 cells
+       42   $add
+       38   $and
+        7   $anyinit
+       86   $anyseq
+        6   $assume
+        2   $cover
+       89   $eq
+        4   $ff
+        2   $ge
+      307   $logic_and
+       82   $logic_not
+       27   $logic_or
+       17   $lt
+        3   $mul
+      606   $mux
+       17   $ne
+       38   $neg
+       43   $not
+       58   $or
+        2   $reduce_and
+        3   $reduce_bool
+        1   $reduce_or
+       76   $shift
+        4   $sub
+        1 submodules
+        1   fv_rs_issue_wrap
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module stage_is.
+Creating SMT-LIBv2 representation of module rs.
+Creating SMT-LIBv2 representation of module fv_rs_issue_wrap.
+Creating SMT-LIBv2 representation of module fv_rs_issue_top.
+
+End of script. Logfile hash: be44ef2ed8, time: 0.14s, user: 0.13s, system: 0.01s, MEM: 52.77 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 95% 2x write_smt2 (0 sec), 3% 2x read_rtlil (0 sec), ...

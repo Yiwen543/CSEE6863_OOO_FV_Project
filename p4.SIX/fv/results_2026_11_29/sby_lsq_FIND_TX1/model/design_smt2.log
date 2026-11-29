@@ -1,0 +1,80 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_lsq_witness_top'. Setting top module to fv_lsq_witness_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fv_lsq_witness_top
+
+2.2. Analyzing design hierarchy..
+Top module:  \fv_lsq_witness_top
+Removed 0 unused modules.
+Module fv_lsq_witness_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== fv_lsq_witness_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    10504 wires
+    94983 wire bits
+     2751 public wires
+    22500 public wire bits
+       21 ports
+      155 port bits
+    10645 cells
+       10   $add
+       73   $and
+       28   $anyinit
+     2549   $anyseq
+        1   $assert
+        4   $assume
+      187   $eq
+        3   $ff
+       65   $ge
+       93   $gt
+      285   $logic_and
+      602   $logic_not
+      206   $logic_or
+      119   $lt
+       17   $mem_v2
+     5798   $mux
+      146   $ne
+        9   $neg
+        3   $not
+        1   $or
+      325   $pmux
+        8   $reduce_bool
+       73   $reduce_or
+        2   $scopeinfo
+       10   $shift
+        2   $shiftx
+       25   $shl
+        1   $xor
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module fv_lsq_witness_top.
+
+End of script. Logfile hash: 12c71c2329, time: 0.17s, user: 0.19s, system: 0.02s, MEM: 55.62 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 82% 2x write_smt2 (0 sec), 13% 2x read_rtlil (0 sec), ...

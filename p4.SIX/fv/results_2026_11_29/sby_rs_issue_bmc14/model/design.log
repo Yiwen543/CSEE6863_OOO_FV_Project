@@ -1,0 +1,3096 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: fv_rs_issue_rtl.v
+Parsing formal SystemVerilog input from `fv_rs_issue_rtl.v' to AST representation.
+Storing AST representation for module `$abstract\rs'.
+Storing AST representation for module `$abstract\stage_is'.
+Storing AST representation for module `$abstract\fv_rs_issue_wrap'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fv_rs_issue_top.v
+Parsing formal SystemVerilog input from `fv_rs_issue_top.v' to AST representation.
+Storing AST representation for module `$abstract\fv_rs_issue_top'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fv_rs_issue_top'.
+Generating RTLIL representation for module `\fv_rs_issue_top'.
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+
+3.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fv_rs_issue_wrap'.
+Generating RTLIL representation for module `\fv_rs_issue_wrap'.
+
+3.2.3. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+
+3.2.4. Executing AST frontend in derive mode using pre-parsed AST for module `\stage_is'.
+Generating RTLIL representation for module `\stage_is'.
+Warning: Replacing memory \slot_src2_val with list of registers. See fv_rs_issue_rtl.v:236
+Warning: Replacing memory \slot_src1_val with list of registers. See fv_rs_issue_rtl.v:235
+
+3.2.5. Executing AST frontend in derive mode using pre-parsed AST for module `\rs'.
+Generating RTLIL representation for module `\rs'.
+
+3.2.6. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+
+3.2.7. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+Removing unused module `$abstract\fv_rs_issue_top'.
+Removing unused module `$abstract\fv_rs_issue_wrap'.
+Removing unused module `$abstract\stage_is'.
+Removing unused module `$abstract\rs'.
+Removed 4 unused modules.
+Module fv_rs_issue_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+Found and cleaned up 1 empty switch in `\rs.$proc$fv_rs_issue_rtl.v:32$407'.
+Found and cleaned up 1 empty switch in `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+Found and cleaned up 1 empty switch in `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+Found and cleaned up 1 empty switch in `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:403$24'.
+Cleaned up 5 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 68 switch rules as full_case in process $proc$fv_rs_issue_rtl.v:92$555 in module rs.
+Marked 37 switch rules as full_case in process $proc$fv_rs_issue_rtl.v:46$449 in module rs.
+Marked 8 switch rules as full_case in process $proc$fv_rs_issue_rtl.v:32$407 in module rs.
+Marked 73 switch rules as full_case in process $proc$fv_rs_issue_rtl.v:273$231 in module stage_is.
+Marked 40 switch rules as full_case in process $proc$fv_rs_issue_rtl.v:223$94 in module stage_is.
+Marked 3 switch rules as full_case in process $proc$fv_rs_issue_rtl.v:461$68 in module fv_rs_issue_wrap.
+Marked 1 switch rules as full_case in process $proc$fv_rs_issue_top.v:47$13 in module fv_rs_issue_top.
+Removed a total of 0 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 143 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fv_rs_issue_top.$proc$fv_rs_issue_top.v:44$23'.
+  Set init value: \f_init = 1'1
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~233 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\rs.$proc$fv_rs_issue_rtl.v:190$1727'.
+Creating decoders for process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+     1/322: $20$lookahead\rs_older$554[63:0]$1710
+     2/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$405[31:0]$1708
+     3/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$406[31:0]$1709
+     4/322: $19$lookahead\rs_older$554[63:0]$1682
+     5/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$403[31:0]$1680
+     6/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$404[31:0]$1681
+     7/322: $18$lookahead\rs_older$554[63:0]$1654
+     8/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$401[31:0]$1652
+     9/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$402[31:0]$1653
+    10/322: $17$lookahead\rs_older$554[63:0]$1626
+    11/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$399[31:0]$1624
+    12/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$400[31:0]$1625
+    13/322: $16$lookahead\rs_older$554[63:0]$1598
+    14/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$397[31:0]$1596
+    15/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$398[31:0]$1597
+    16/322: $15$lookahead\rs_older$554[63:0]$1570
+    17/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$395[31:0]$1568
+    18/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$396[31:0]$1569
+    19/322: $14$lookahead\rs_older$554[63:0]$1542
+    20/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$393[31:0]$1540
+    21/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$394[31:0]$1541
+    22/322: $13$lookahead\rs_older$554[63:0]$1514
+    23/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:184$391[31:0]$1512
+    24/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:186$392[31:0]$1513
+    25/322: $60$lookahead\rs_table$553[1623:0]$1473
+    26/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:177$389[31:0]$1472
+    27/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:176$388[31:0]$1471
+    28/322: $59$lookahead\rs_table$553[1623:0]$1446
+    29/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:173$387[31:0]$1443
+    30/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:172$386[31:0]$1442
+    31/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:177$389[31:0]$1445
+    32/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:176$388[31:0]$1444
+    33/322: $58$lookahead\rs_table$553[1623:0]$1417
+    34/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:169$385[31:0]$1416
+    35/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:168$384[31:0]$1415
+    36/322: $57$lookahead\rs_table$553[1623:0]$1390
+    37/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:165$383[31:0]$1387
+    38/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:164$382[31:0]$1386
+    39/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:169$385[31:0]$1389
+    40/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:168$384[31:0]$1388
+    41/322: $2\sv2v_autoblock_11.i[31:0]
+    42/322: $12$lookahead\rs_older$554[63:0]$1372
+    43/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$406[31:0]$1370
+    44/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$405[31:0]$1369
+    45/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$404[31:0]$1368
+    46/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$403[31:0]$1367
+    47/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$402[31:0]$1366
+    48/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$401[31:0]$1365
+    49/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$400[31:0]$1364
+    50/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$399[31:0]$1363
+    51/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$398[31:0]$1362
+    52/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$397[31:0]$1361
+    53/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$396[31:0]$1360
+    54/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$395[31:0]$1359
+    55/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$394[31:0]$1358
+    56/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$393[31:0]$1357
+    57/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:186$392[31:0]$1356
+    58/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:184$391[31:0]$1355
+    59/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:179$390[31:0]$1354
+    60/322: $56$lookahead\rs_table$553[1623:0]$1371
+    61/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:177$389[31:0]$1353
+    62/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:176$388[31:0]$1352
+    63/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:173$387[31:0]$1351
+    64/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:172$386[31:0]$1350
+    65/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:169$385[31:0]$1349
+    66/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:168$384[31:0]$1348
+    67/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:165$383[31:0]$1347
+    68/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:164$382[31:0]$1346
+    69/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:162$381[31:0]$1345
+    70/322: $11$lookahead\rs_older$554[63:0]$1328
+    71/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$379[31:0]$1326
+    72/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$380[31:0]$1327
+    73/322: $10$lookahead\rs_older$554[63:0]$1303
+    74/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$377[31:0]$1301
+    75/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$378[31:0]$1302
+    76/322: $9$lookahead\rs_older$554[63:0]$1278
+    77/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$375[31:0]$1276
+    78/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$376[31:0]$1277
+    79/322: $8$lookahead\rs_older$554[63:0]$1253
+    80/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$373[31:0]$1251
+    81/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$374[31:0]$1252
+    82/322: $7$lookahead\rs_older$554[63:0]$1228
+    83/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$371[31:0]$1226
+    84/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$372[31:0]$1227
+    85/322: $6$lookahead\rs_older$554[63:0]$1203
+    86/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$369[31:0]$1201
+    87/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$370[31:0]$1202
+    88/322: $5$lookahead\rs_older$554[63:0]$1178
+    89/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$367[31:0]$1176
+    90/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$368[31:0]$1177
+    91/322: $4$lookahead\rs_older$554[63:0]$1153
+    92/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:156$365[31:0]$1151
+    93/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:158$366[31:0]$1152
+    94/322: $55$lookahead\rs_table$553[1623:0]$1115
+    95/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:149$363[31:0]$1114
+    96/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:148$362[31:0]$1113
+    97/322: $54$lookahead\rs_table$553[1623:0]$1088
+    98/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:145$361[31:0]$1085
+    99/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:144$360[31:0]$1084
+   100/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:149$363[31:0]$1087
+   101/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:148$362[31:0]$1086
+   102/322: $53$lookahead\rs_table$553[1623:0]$1059
+   103/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:141$359[31:0]$1058
+   104/322: $4$bitselwrite$pos$fv_rs_issue_rtl.v:140$358[31:0]$1057
+   105/322: $52$lookahead\rs_table$553[1623:0]$1032
+   106/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:137$357[31:0]$1029
+   107/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:136$356[31:0]$1028
+   108/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:141$359[31:0]$1031
+   109/322: $3$bitselwrite$pos$fv_rs_issue_rtl.v:140$358[31:0]$1030
+   110/322: $2\sv2v_autoblock_10.i[31:0]
+   111/322: $3$lookahead\rs_older$554[63:0]$1014
+   112/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$380[31:0]$1012
+   113/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$379[31:0]$1011
+   114/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$378[31:0]$1010
+   115/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$377[31:0]$1009
+   116/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$376[31:0]$1008
+   117/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$375[31:0]$1007
+   118/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$374[31:0]$1006
+   119/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$373[31:0]$1005
+   120/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$372[31:0]$1004
+   121/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$371[31:0]$1003
+   122/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$370[31:0]$1002
+   123/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$369[31:0]$1001
+   124/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$368[31:0]$1000
+   125/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$367[31:0]$999
+   126/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:158$366[31:0]$998
+   127/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:156$365[31:0]$997
+   128/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:151$364[31:0]$996
+   129/322: $51$lookahead\rs_table$553[1623:0]$1013
+   130/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:149$363[31:0]$995
+   131/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:148$362[31:0]$994
+   132/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:145$361[31:0]$993
+   133/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:144$360[31:0]$992
+   134/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:141$359[31:0]$991
+   135/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:140$358[31:0]$990
+   136/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:137$357[31:0]$989
+   137/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:136$356[31:0]$988
+   138/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:134$355[31:0]$987
+   139/322: $50$lookahead\rs_table$553[1461:1429]$986 [32]
+   140/322: $50$lookahead\rs_table$553[1461:1429]$986 [31:0]
+   141/322: $49$lookahead\rs_table$553[1461:1429]$981 [32]
+   142/322: $49$lookahead\rs_table$553[1461:1429]$981 [31:0]
+   143/322: $48$lookahead\rs_table$553[1498:1466]$976 [32]
+   144/322: $48$lookahead\rs_table$553[1498:1466]$976 [31:0]
+   145/322: $47$lookahead\rs_table$553[1498:1466]$971 [32]
+   146/322: $47$lookahead\rs_table$553[1498:1466]$971 [31:0]
+   147/322: $45$lookahead\rs_table$553[1461:1429]$965
+   148/322: $46$lookahead\rs_table$553[1498:1466]$966
+   149/322: $44$lookahead\rs_table$553[1258:1226]$960 [32]
+   150/322: $44$lookahead\rs_table$553[1258:1226]$960 [31:0]
+   151/322: $43$lookahead\rs_table$553[1258:1226]$955 [32]
+   152/322: $43$lookahead\rs_table$553[1258:1226]$955 [31:0]
+   153/322: $42$lookahead\rs_table$553[1295:1263]$950 [32]
+   154/322: $42$lookahead\rs_table$553[1295:1263]$950 [31:0]
+   155/322: $41$lookahead\rs_table$553[1295:1263]$945 [32]
+   156/322: $41$lookahead\rs_table$553[1295:1263]$945 [31:0]
+   157/322: $39$lookahead\rs_table$553[1258:1226]$939
+   158/322: $40$lookahead\rs_table$553[1295:1263]$940
+   159/322: $38$lookahead\rs_table$553[1055:1023]$934 [32]
+   160/322: $38$lookahead\rs_table$553[1055:1023]$934 [31:0]
+   161/322: $37$lookahead\rs_table$553[1055:1023]$929 [32]
+   162/322: $37$lookahead\rs_table$553[1055:1023]$929 [31:0]
+   163/322: $36$lookahead\rs_table$553[1092:1060]$924 [32]
+   164/322: $36$lookahead\rs_table$553[1092:1060]$924 [31:0]
+   165/322: $35$lookahead\rs_table$553[1092:1060]$919 [32]
+   166/322: $35$lookahead\rs_table$553[1092:1060]$919 [31:0]
+   167/322: $33$lookahead\rs_table$553[1055:1023]$913
+   168/322: $34$lookahead\rs_table$553[1092:1060]$914
+   169/322: $32$lookahead\rs_table$553[852:820]$908 [32]
+   170/322: $32$lookahead\rs_table$553[852:820]$908 [31:0]
+   171/322: $31$lookahead\rs_table$553[852:820]$903 [32]
+   172/322: $31$lookahead\rs_table$553[852:820]$903 [31:0]
+   173/322: $30$lookahead\rs_table$553[889:857]$898 [32]
+   174/322: $30$lookahead\rs_table$553[889:857]$898 [31:0]
+   175/322: $29$lookahead\rs_table$553[889:857]$893 [32]
+   176/322: $29$lookahead\rs_table$553[889:857]$893 [31:0]
+   177/322: $27$lookahead\rs_table$553[852:820]$887
+   178/322: $28$lookahead\rs_table$553[889:857]$888
+   179/322: $26$lookahead\rs_table$553[649:617]$882 [32]
+   180/322: $26$lookahead\rs_table$553[649:617]$882 [31:0]
+   181/322: $25$lookahead\rs_table$553[649:617]$877 [32]
+   182/322: $25$lookahead\rs_table$553[649:617]$877 [31:0]
+   183/322: $24$lookahead\rs_table$553[686:654]$872 [32]
+   184/322: $24$lookahead\rs_table$553[686:654]$872 [31:0]
+   185/322: $23$lookahead\rs_table$553[686:654]$867 [32]
+   186/322: $23$lookahead\rs_table$553[686:654]$867 [31:0]
+   187/322: $21$lookahead\rs_table$553[649:617]$861
+   188/322: $22$lookahead\rs_table$553[686:654]$862
+   189/322: $20$lookahead\rs_table$553[446:414]$856 [32]
+   190/322: $20$lookahead\rs_table$553[446:414]$856 [31:0]
+   191/322: $19$lookahead\rs_table$553[446:414]$851 [32]
+   192/322: $19$lookahead\rs_table$553[446:414]$851 [31:0]
+   193/322: $18$lookahead\rs_table$553[483:451]$846 [32]
+   194/322: $18$lookahead\rs_table$553[483:451]$846 [31:0]
+   195/322: $17$lookahead\rs_table$553[483:451]$841 [32]
+   196/322: $17$lookahead\rs_table$553[483:451]$841 [31:0]
+   197/322: $15$lookahead\rs_table$553[446:414]$835
+   198/322: $16$lookahead\rs_table$553[483:451]$836
+   199/322: $14$lookahead\rs_table$553[243:211]$830 [32]
+   200/322: $14$lookahead\rs_table$553[243:211]$830 [31:0]
+   201/322: $13$lookahead\rs_table$553[243:211]$825 [32]
+   202/322: $13$lookahead\rs_table$553[243:211]$825 [31:0]
+   203/322: $12$lookahead\rs_table$553[280:248]$820 [32]
+   204/322: $12$lookahead\rs_table$553[280:248]$820 [31:0]
+   205/322: $11$lookahead\rs_table$553[280:248]$815 [32]
+   206/322: $11$lookahead\rs_table$553[280:248]$815 [31:0]
+   207/322: $9$lookahead\rs_table$553[243:211]$809
+   208/322: $10$lookahead\rs_table$553[280:248]$810
+   209/322: $8$lookahead\rs_table$553[40:8]$804 [32]
+   210/322: $8$lookahead\rs_table$553[40:8]$804 [31:0]
+   211/322: $7$lookahead\rs_table$553[40:8]$799 [32]
+   212/322: $7$lookahead\rs_table$553[40:8]$799 [31:0]
+   213/322: $6$lookahead\rs_table$553[77:45]$794 [32]
+   214/322: $6$lookahead\rs_table$553[77:45]$794 [31:0]
+   215/322: $5$lookahead\rs_table$553[77:45]$789 [32]
+   216/322: $5$lookahead\rs_table$553[77:45]$789 [31:0]
+   217/322: $3$lookahead\rs_table$553[40:8]$783
+   218/322: $4$lookahead\rs_table$553[77:45]$784
+   219/322: $2\sv2v_autoblock_8.i[31:0]
+   220/322: $2$lookahead\rs_older$554[63:0]$696
+   221/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$354[31:0]$694
+   222/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$353[31:0]$693
+   223/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$352[31:0]$692
+   224/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$351[31:0]$691
+   225/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$350[31:0]$690
+   226/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$349[31:0]$689
+   227/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$348[31:0]$688
+   228/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:108$347[31:0]$687
+   229/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:104$346[31:0]$686
+   230/322: $2$lookahead\rs_table$553[1623:0]$695
+   231/322: $2$bitselwrite$pos$fv_rs_issue_rtl.v:103$345[31:0]$685
+   232/322: $1$lookahead\rs_older$554[63:0]$684 [63:56]
+   233/322: $1$lookahead\rs_table$553[1623:0]$683 [1419:1218]
+   234/322: $1$lookahead\rs_table$553[1623:0]$683 [1216:1015]
+   235/322: $1$lookahead\rs_table$553[1623:0]$683 [1013:812]
+   236/322: $1$lookahead\rs_table$553[1623:0]$683 [810:609]
+   237/322: $1$lookahead\rs_table$553[1623:0]$683 [607:406]
+   238/322: $1$lookahead\rs_table$553[1623:0]$683 [404:203]
+   239/322: $1$lookahead\rs_table$553[1623:0]$683 [201:0]
+   240/322: $1$lookahead\rs_older$554[63:0]$684 [55:48]
+   241/322: $1$lookahead\rs_table$553[1623:0]$683 [1622:1421]
+   242/322: $1$lookahead\rs_older$554[63:0]$684 [47:40]
+   243/322: $1$lookahead\rs_table$553[1623:0]$683 [1420]
+   244/322: $1$lookahead\rs_older$554[63:0]$684 [39:32]
+   245/322: $1$lookahead\rs_table$553[1623:0]$683 [1217]
+   246/322: $1$lookahead\rs_older$554[63:0]$684 [31:24]
+   247/322: $1$lookahead\rs_table$553[1623:0]$683 [1014]
+   248/322: $1$lookahead\rs_older$554[63:0]$684 [23:16]
+   249/322: $1$lookahead\rs_table$553[1623:0]$683 [811]
+   250/322: $1$lookahead\rs_older$554[63:0]$684 [15:8]
+   251/322: $1$lookahead\rs_table$553[1623:0]$683 [608]
+   252/322: $1$lookahead\rs_older$554[63:0]$684 [7:0]
+   253/322: $1$lookahead\rs_table$553[1623:0]$683 [405]
+   254/322: $1$lookahead\rs_table$553[1623:0]$683 [1623]
+   255/322: $1$lookahead\rs_table$553[1623:0]$683 [202]
+   256/322: $1\sv2v_autoblock_7.i[31:0]
+   257/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$406[31:0]$682
+   258/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$405[31:0]$681
+   259/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$404[31:0]$680
+   260/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$403[31:0]$679
+   261/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$402[31:0]$678
+   262/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$401[31:0]$677
+   263/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$400[31:0]$676
+   264/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$399[31:0]$675
+   265/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$398[31:0]$674
+   266/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$397[31:0]$673
+   267/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$396[31:0]$672
+   268/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$395[31:0]$671
+   269/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$394[31:0]$670
+   270/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$393[31:0]$669
+   271/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:186$392[31:0]$668
+   272/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:184$391[31:0]$667
+   273/322: $1\sv2v_autoblock_11.i[31:0]
+   274/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:179$390[31:0]$666
+   275/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:177$389[31:0]$665
+   276/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:176$388[31:0]$664
+   277/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:173$387[31:0]$663
+   278/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:172$386[31:0]$662
+   279/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:169$385[31:0]$661
+   280/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:168$384[31:0]$660
+   281/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:165$383[31:0]$659
+   282/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:164$382[31:0]$658
+   283/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:162$381[31:0]$657
+   284/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$380[31:0]$656
+   285/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$379[31:0]$655
+   286/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$378[31:0]$654
+   287/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$377[31:0]$653
+   288/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$376[31:0]$652
+   289/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$375[31:0]$651
+   290/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$374[31:0]$650
+   291/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$373[31:0]$649
+   292/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$372[31:0]$648
+   293/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$371[31:0]$647
+   294/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$370[31:0]$646
+   295/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$369[31:0]$645
+   296/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$368[31:0]$644
+   297/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$367[31:0]$643
+   298/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:158$366[31:0]$642
+   299/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:156$365[31:0]$641
+   300/322: $1\sv2v_autoblock_10.i[31:0]
+   301/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:151$364[31:0]$640
+   302/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:149$363[31:0]$639
+   303/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:148$362[31:0]$638
+   304/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:145$361[31:0]$637
+   305/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:144$360[31:0]$636
+   306/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:141$359[31:0]$635
+   307/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:140$358[31:0]$634
+   308/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:137$357[31:0]$633
+   309/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:136$356[31:0]$632
+   310/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:134$355[31:0]$631
+   311/322: $1\sv2v_autoblock_9.i[31:0]
+   312/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$354[31:0]$630
+   313/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$353[31:0]$629
+   314/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$352[31:0]$628
+   315/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$351[31:0]$627
+   316/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$350[31:0]$626
+   317/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$349[31:0]$625
+   318/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$348[31:0]$624
+   319/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:108$347[31:0]$623
+   320/322: $1\sv2v_autoblock_8.i[31:0]
+   321/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:104$346[31:0]$622
+   322/322: $1$bitselwrite$pos$fv_rs_issue_rtl.v:103$345[31:0]$621
+Creating decoders for process `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+     1/88: $35\sv2v_autoblock_2._sv2v_jump[1:0]
+     2/88: $2\sv2v_autoblock_2.sv2v_autoblock_5.i[31:0]
+     3/88: $34\sv2v_autoblock_2._sv2v_jump[1:0]
+     4/88: $17\free_idx_1[2:0]
+     5/88: $9\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+     6/88: $33\sv2v_autoblock_2._sv2v_jump[1:0]
+     7/88: $16\free_idx_1[2:0]
+     8/88: $32\sv2v_autoblock_2._sv2v_jump[1:0]
+     9/88: $15\free_idx_1[2:0]
+    10/88: $8\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    11/88: $31\sv2v_autoblock_2._sv2v_jump[1:0]
+    12/88: $14\free_idx_1[2:0]
+    13/88: $30\sv2v_autoblock_2._sv2v_jump[1:0]
+    14/88: $13\free_idx_1[2:0]
+    15/88: $7\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    16/88: $29\sv2v_autoblock_2._sv2v_jump[1:0]
+    17/88: $12\free_idx_1[2:0]
+    18/88: $28\sv2v_autoblock_2._sv2v_jump[1:0]
+    19/88: $11\free_idx_1[2:0]
+    20/88: $6\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    21/88: $27\sv2v_autoblock_2._sv2v_jump[1:0]
+    22/88: $10\free_idx_1[2:0]
+    23/88: $26\sv2v_autoblock_2._sv2v_jump[1:0]
+    24/88: $9\free_idx_1[2:0]
+    25/88: $5\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    26/88: $25\sv2v_autoblock_2._sv2v_jump[1:0]
+    27/88: $8\free_idx_1[2:0]
+    28/88: $24\sv2v_autoblock_2._sv2v_jump[1:0]
+    29/88: $7\free_idx_1[2:0]
+    30/88: $4\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    31/88: $23\sv2v_autoblock_2._sv2v_jump[1:0]
+    32/88: $6\free_idx_1[2:0]
+    33/88: $22\sv2v_autoblock_2._sv2v_jump[1:0]
+    34/88: $5\free_idx_1[2:0]
+    35/88: $3\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    36/88: $21\sv2v_autoblock_2._sv2v_jump[1:0]
+    37/88: $4\free_idx_1[2:0]
+    38/88: $20\sv2v_autoblock_2._sv2v_jump[1:0]
+    39/88: $3\free_idx_1[2:0]
+    40/88: $2\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    41/88: $19\sv2v_autoblock_2._sv2v_jump[1:0]
+    42/88: $2\free_idx_1[2:0]
+    43/88: $18\sv2v_autoblock_2._sv2v_jump[1:0]
+    44/88: $1\sv2v_autoblock_2.sv2v_autoblock_5.i[31:0]
+    45/88: $1\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break[31:0]
+    46/88: $1\free_idx_1[2:0]
+    47/88: $17\sv2v_autoblock_2._sv2v_jump[1:0]
+    48/88: $1\sv2v_autoblock_2.sv2v_autoblock_3.i[31:0]
+    49/88: $16\sv2v_autoblock_2._sv2v_jump[1:0]
+    50/88: $16\free_idx_0[2:0]
+    51/88: $8\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    52/88: $15\sv2v_autoblock_2._sv2v_jump[1:0]
+    53/88: $15\free_idx_0[2:0]
+    54/88: $14\sv2v_autoblock_2._sv2v_jump[1:0]
+    55/88: $14\free_idx_0[2:0]
+    56/88: $7\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    57/88: $13\sv2v_autoblock_2._sv2v_jump[1:0]
+    58/88: $13\free_idx_0[2:0]
+    59/88: $12\sv2v_autoblock_2._sv2v_jump[1:0]
+    60/88: $12\free_idx_0[2:0]
+    61/88: $6\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    62/88: $11\sv2v_autoblock_2._sv2v_jump[1:0]
+    63/88: $11\free_idx_0[2:0]
+    64/88: $10\sv2v_autoblock_2._sv2v_jump[1:0]
+    65/88: $10\free_idx_0[2:0]
+    66/88: $5\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    67/88: $9\sv2v_autoblock_2._sv2v_jump[1:0]
+    68/88: $9\free_idx_0[2:0]
+    69/88: $8\sv2v_autoblock_2._sv2v_jump[1:0]
+    70/88: $8\free_idx_0[2:0]
+    71/88: $4\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    72/88: $7\sv2v_autoblock_2._sv2v_jump[1:0]
+    73/88: $7\free_idx_0[2:0]
+    74/88: $6\sv2v_autoblock_2._sv2v_jump[1:0]
+    75/88: $6\free_idx_0[2:0]
+    76/88: $3\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    77/88: $5\sv2v_autoblock_2._sv2v_jump[1:0]
+    78/88: $5\free_idx_0[2:0]
+    79/88: $4\sv2v_autoblock_2._sv2v_jump[1:0]
+    80/88: $4\free_idx_0[2:0]
+    81/88: $2\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    82/88: $3\sv2v_autoblock_2._sv2v_jump[1:0]
+    83/88: $3\free_idx_0[2:0]
+    84/88: $2\sv2v_autoblock_2._sv2v_jump[1:0]
+    85/88: $2\free_idx_0[2:0]
+    86/88: $1\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break[31:0]
+    87/88: $1\sv2v_autoblock_2._sv2v_jump[1:0]
+    88/88: $1\free_idx_0[2:0]
+Creating decoders for process `\rs.$proc$fv_rs_issue_rtl.v:32$407'.
+     1/8: $8\free_count[3:0]
+     2/8: $7\free_count[3:0]
+     3/8: $6\free_count[3:0]
+     4/8: $5\free_count[3:0]
+     5/8: $4\free_count[3:0]
+     6/8: $3\free_count[3:0]
+     7/8: $2\free_count[3:0]
+     8/8: $1\free_count[3:0]
+Creating decoders for process `\stage_is.$proc$fv_rs_issue_rtl.v:319$344'.
+Creating decoders for process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+     1/253: $9\is_packet[192:0] [192]
+     2/253: $9\is_packet[192:0] [35:4]
+     3/253: $9\is_packet[192:0] [3:0]
+     4/253: $9\is_packet[192:0] [67:36]
+     5/253: $9\is_packet[192:0] [68]
+     6/253: $9\is_packet[192:0] [69]
+     7/253: $9\is_packet[192:0] [70]
+     8/253: $9\is_packet[192:0] [71]
+     9/253: $9\is_packet[192:0] [72]
+    10/253: $9\is_packet[192:0] [73]
+    11/253: $9\is_packet[192:0] [74]
+    12/253: $9\is_packet[192:0] [78:75]
+    13/253: $9\is_packet[192:0] [83:79]
+    14/253: $9\is_packet[192:0] [84]
+    15/253: $9\is_packet[192:0] [89:85]
+    16/253: $9\is_packet[192:0] [93:90]
+    17/253: $9\is_packet[192:0] [95:94]
+    18/253: $9\is_packet[192:0] [127:96]
+    19/253: $9\is_packet[192:0] [159:128]
+    20/253: $9\is_packet[192:0] [191:160]
+    21/253: $9\issue_idx[2:0]
+    22/253: $9\issue_en[0:0]
+    23/253: $65\sv2v_autoblock_3.has_older_ready[0:0]
+    24/253: $64\sv2v_autoblock_3.has_older_ready[0:0]
+    25/253: $63\sv2v_autoblock_3.has_older_ready[0:0]
+    26/253: $62\sv2v_autoblock_3.has_older_ready[0:0]
+    27/253: $61\sv2v_autoblock_3.has_older_ready[0:0]
+    28/253: $60\sv2v_autoblock_3.has_older_ready[0:0]
+    29/253: $59\sv2v_autoblock_3.has_older_ready[0:0]
+    30/253: $58\sv2v_autoblock_3.has_older_ready[0:0]
+    31/253: $8\is_packet[192:0] [192]
+    32/253: $8\is_packet[192:0] [35:4]
+    33/253: $8\is_packet[192:0] [3:0]
+    34/253: $8\is_packet[192:0] [67:36]
+    35/253: $8\is_packet[192:0] [68]
+    36/253: $8\is_packet[192:0] [69]
+    37/253: $8\is_packet[192:0] [70]
+    38/253: $8\is_packet[192:0] [71]
+    39/253: $8\is_packet[192:0] [72]
+    40/253: $8\is_packet[192:0] [73]
+    41/253: $8\is_packet[192:0] [74]
+    42/253: $8\is_packet[192:0] [78:75]
+    43/253: $8\is_packet[192:0] [83:79]
+    44/253: $8\is_packet[192:0] [84]
+    45/253: $8\is_packet[192:0] [89:85]
+    46/253: $8\is_packet[192:0] [93:90]
+    47/253: $8\is_packet[192:0] [95:94]
+    48/253: $8\is_packet[192:0] [127:96]
+    49/253: $8\is_packet[192:0] [159:128]
+    50/253: $8\is_packet[192:0] [191:160]
+    51/253: $8\issue_idx[2:0]
+    52/253: $8\issue_en[0:0]
+    53/253: $57\sv2v_autoblock_3.has_older_ready[0:0]
+    54/253: $56\sv2v_autoblock_3.has_older_ready[0:0]
+    55/253: $55\sv2v_autoblock_3.has_older_ready[0:0]
+    56/253: $54\sv2v_autoblock_3.has_older_ready[0:0]
+    57/253: $53\sv2v_autoblock_3.has_older_ready[0:0]
+    58/253: $52\sv2v_autoblock_3.has_older_ready[0:0]
+    59/253: $51\sv2v_autoblock_3.has_older_ready[0:0]
+    60/253: $50\sv2v_autoblock_3.has_older_ready[0:0]
+    61/253: $7\is_packet[192:0] [192]
+    62/253: $7\is_packet[192:0] [35:4]
+    63/253: $7\is_packet[192:0] [3:0]
+    64/253: $7\is_packet[192:0] [67:36]
+    65/253: $7\is_packet[192:0] [68]
+    66/253: $7\is_packet[192:0] [69]
+    67/253: $7\is_packet[192:0] [70]
+    68/253: $7\is_packet[192:0] [71]
+    69/253: $7\is_packet[192:0] [72]
+    70/253: $7\is_packet[192:0] [73]
+    71/253: $7\is_packet[192:0] [74]
+    72/253: $7\is_packet[192:0] [78:75]
+    73/253: $7\is_packet[192:0] [83:79]
+    74/253: $7\is_packet[192:0] [84]
+    75/253: $7\is_packet[192:0] [89:85]
+    76/253: $7\is_packet[192:0] [93:90]
+    77/253: $7\is_packet[192:0] [95:94]
+    78/253: $7\is_packet[192:0] [127:96]
+    79/253: $7\is_packet[192:0] [159:128]
+    80/253: $7\is_packet[192:0] [191:160]
+    81/253: $7\issue_idx[2:0]
+    82/253: $7\issue_en[0:0]
+    83/253: $49\sv2v_autoblock_3.has_older_ready[0:0]
+    84/253: $48\sv2v_autoblock_3.has_older_ready[0:0]
+    85/253: $47\sv2v_autoblock_3.has_older_ready[0:0]
+    86/253: $46\sv2v_autoblock_3.has_older_ready[0:0]
+    87/253: $45\sv2v_autoblock_3.has_older_ready[0:0]
+    88/253: $44\sv2v_autoblock_3.has_older_ready[0:0]
+    89/253: $43\sv2v_autoblock_3.has_older_ready[0:0]
+    90/253: $42\sv2v_autoblock_3.has_older_ready[0:0]
+    91/253: $6\is_packet[192:0] [192]
+    92/253: $6\is_packet[192:0] [35:4]
+    93/253: $6\is_packet[192:0] [3:0]
+    94/253: $6\is_packet[192:0] [67:36]
+    95/253: $6\is_packet[192:0] [68]
+    96/253: $6\is_packet[192:0] [69]
+    97/253: $6\is_packet[192:0] [70]
+    98/253: $6\is_packet[192:0] [71]
+    99/253: $6\is_packet[192:0] [72]
+   100/253: $6\is_packet[192:0] [73]
+   101/253: $6\is_packet[192:0] [74]
+   102/253: $6\is_packet[192:0] [78:75]
+   103/253: $6\is_packet[192:0] [83:79]
+   104/253: $6\is_packet[192:0] [84]
+   105/253: $6\is_packet[192:0] [89:85]
+   106/253: $6\is_packet[192:0] [93:90]
+   107/253: $6\is_packet[192:0] [95:94]
+   108/253: $6\is_packet[192:0] [127:96]
+   109/253: $6\is_packet[192:0] [159:128]
+   110/253: $6\is_packet[192:0] [191:160]
+   111/253: $6\issue_idx[2:0]
+   112/253: $6\issue_en[0:0]
+   113/253: $41\sv2v_autoblock_3.has_older_ready[0:0]
+   114/253: $40\sv2v_autoblock_3.has_older_ready[0:0]
+   115/253: $39\sv2v_autoblock_3.has_older_ready[0:0]
+   116/253: $38\sv2v_autoblock_3.has_older_ready[0:0]
+   117/253: $37\sv2v_autoblock_3.has_older_ready[0:0]
+   118/253: $36\sv2v_autoblock_3.has_older_ready[0:0]
+   119/253: $35\sv2v_autoblock_3.has_older_ready[0:0]
+   120/253: $34\sv2v_autoblock_3.has_older_ready[0:0]
+   121/253: $5\is_packet[192:0] [192]
+   122/253: $5\is_packet[192:0] [35:4]
+   123/253: $5\is_packet[192:0] [3:0]
+   124/253: $5\is_packet[192:0] [67:36]
+   125/253: $5\is_packet[192:0] [68]
+   126/253: $5\is_packet[192:0] [69]
+   127/253: $5\is_packet[192:0] [70]
+   128/253: $5\is_packet[192:0] [71]
+   129/253: $5\is_packet[192:0] [72]
+   130/253: $5\is_packet[192:0] [73]
+   131/253: $5\is_packet[192:0] [74]
+   132/253: $5\is_packet[192:0] [78:75]
+   133/253: $5\is_packet[192:0] [83:79]
+   134/253: $5\is_packet[192:0] [84]
+   135/253: $5\is_packet[192:0] [89:85]
+   136/253: $5\is_packet[192:0] [93:90]
+   137/253: $5\is_packet[192:0] [95:94]
+   138/253: $5\is_packet[192:0] [127:96]
+   139/253: $5\is_packet[192:0] [159:128]
+   140/253: $5\is_packet[192:0] [191:160]
+   141/253: $5\issue_idx[2:0]
+   142/253: $5\issue_en[0:0]
+   143/253: $33\sv2v_autoblock_3.has_older_ready[0:0]
+   144/253: $32\sv2v_autoblock_3.has_older_ready[0:0]
+   145/253: $31\sv2v_autoblock_3.has_older_ready[0:0]
+   146/253: $30\sv2v_autoblock_3.has_older_ready[0:0]
+   147/253: $29\sv2v_autoblock_3.has_older_ready[0:0]
+   148/253: $28\sv2v_autoblock_3.has_older_ready[0:0]
+   149/253: $27\sv2v_autoblock_3.has_older_ready[0:0]
+   150/253: $26\sv2v_autoblock_3.has_older_ready[0:0]
+   151/253: $4\is_packet[192:0] [192]
+   152/253: $4\is_packet[192:0] [35:4]
+   153/253: $4\is_packet[192:0] [3:0]
+   154/253: $4\is_packet[192:0] [67:36]
+   155/253: $4\is_packet[192:0] [68]
+   156/253: $4\is_packet[192:0] [69]
+   157/253: $4\is_packet[192:0] [70]
+   158/253: $4\is_packet[192:0] [71]
+   159/253: $4\is_packet[192:0] [72]
+   160/253: $4\is_packet[192:0] [73]
+   161/253: $4\is_packet[192:0] [74]
+   162/253: $4\is_packet[192:0] [78:75]
+   163/253: $4\is_packet[192:0] [83:79]
+   164/253: $4\is_packet[192:0] [84]
+   165/253: $4\is_packet[192:0] [89:85]
+   166/253: $4\is_packet[192:0] [93:90]
+   167/253: $4\is_packet[192:0] [95:94]
+   168/253: $4\is_packet[192:0] [127:96]
+   169/253: $4\is_packet[192:0] [159:128]
+   170/253: $4\is_packet[192:0] [191:160]
+   171/253: $4\issue_idx[2:0]
+   172/253: $4\issue_en[0:0]
+   173/253: $25\sv2v_autoblock_3.has_older_ready[0:0]
+   174/253: $24\sv2v_autoblock_3.has_older_ready[0:0]
+   175/253: $23\sv2v_autoblock_3.has_older_ready[0:0]
+   176/253: $22\sv2v_autoblock_3.has_older_ready[0:0]
+   177/253: $21\sv2v_autoblock_3.has_older_ready[0:0]
+   178/253: $20\sv2v_autoblock_3.has_older_ready[0:0]
+   179/253: $19\sv2v_autoblock_3.has_older_ready[0:0]
+   180/253: $18\sv2v_autoblock_3.has_older_ready[0:0]
+   181/253: $3\is_packet[192:0] [192]
+   182/253: $3\is_packet[192:0] [35:4]
+   183/253: $3\is_packet[192:0] [3:0]
+   184/253: $3\is_packet[192:0] [67:36]
+   185/253: $3\is_packet[192:0] [68]
+   186/253: $3\is_packet[192:0] [69]
+   187/253: $3\is_packet[192:0] [70]
+   188/253: $3\is_packet[192:0] [71]
+   189/253: $3\is_packet[192:0] [72]
+   190/253: $3\is_packet[192:0] [73]
+   191/253: $3\is_packet[192:0] [74]
+   192/253: $3\is_packet[192:0] [78:75]
+   193/253: $3\is_packet[192:0] [83:79]
+   194/253: $3\is_packet[192:0] [84]
+   195/253: $3\is_packet[192:0] [89:85]
+   196/253: $3\is_packet[192:0] [93:90]
+   197/253: $3\is_packet[192:0] [95:94]
+   198/253: $3\is_packet[192:0] [127:96]
+   199/253: $3\is_packet[192:0] [159:128]
+   200/253: $3\is_packet[192:0] [191:160]
+   201/253: $3\issue_idx[2:0]
+   202/253: $3\issue_en[0:0]
+   203/253: $17\sv2v_autoblock_3.has_older_ready[0:0]
+   204/253: $16\sv2v_autoblock_3.has_older_ready[0:0]
+   205/253: $15\sv2v_autoblock_3.has_older_ready[0:0]
+   206/253: $14\sv2v_autoblock_3.has_older_ready[0:0]
+   207/253: $13\sv2v_autoblock_3.has_older_ready[0:0]
+   208/253: $12\sv2v_autoblock_3.has_older_ready[0:0]
+   209/253: $11\sv2v_autoblock_3.has_older_ready[0:0]
+   210/253: $10\sv2v_autoblock_3.has_older_ready[0:0]
+   211/253: $2\is_packet[192:0] [192]
+   212/253: $2\is_packet[192:0] [35:4]
+   213/253: $2\is_packet[192:0] [3:0]
+   214/253: $2\is_packet[192:0] [67:36]
+   215/253: $2\is_packet[192:0] [68]
+   216/253: $2\is_packet[192:0] [69]
+   217/253: $2\is_packet[192:0] [70]
+   218/253: $2\is_packet[192:0] [71]
+   219/253: $2\is_packet[192:0] [72]
+   220/253: $2\is_packet[192:0] [73]
+   221/253: $2\is_packet[192:0] [74]
+   222/253: $2\is_packet[192:0] [78:75]
+   223/253: $2\is_packet[192:0] [83:79]
+   224/253: $2\is_packet[192:0] [84]
+   225/253: $2\is_packet[192:0] [89:85]
+   226/253: $2\is_packet[192:0] [93:90]
+   227/253: $2\is_packet[192:0] [95:94]
+   228/253: $2\is_packet[192:0] [127:96]
+   229/253: $2\is_packet[192:0] [159:128]
+   230/253: $2\is_packet[192:0] [191:160]
+   231/253: $2\issue_idx[2:0]
+   232/253: $2\issue_en[0:0]
+   233/253: $9\sv2v_autoblock_3.has_older_ready[0:0]
+   234/253: $8\sv2v_autoblock_3.has_older_ready[0:0]
+   235/253: $7\sv2v_autoblock_3.has_older_ready[0:0]
+   236/253: $6\sv2v_autoblock_3.has_older_ready[0:0]
+   237/253: $5\sv2v_autoblock_3.has_older_ready[0:0]
+   238/253: $4\sv2v_autoblock_3.has_older_ready[0:0]
+   239/253: $3\sv2v_autoblock_3.has_older_ready[0:0]
+   240/253: $2\sv2v_autoblock_3.has_older_ready[0:0]
+   241/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.i[31:0]
+   242/253: $1\is_packet[192:0]
+   243/253: $1\issue_idx[2:0]
+   244/253: $1\issue_en[0:0]
+   245/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j[31:0]$247
+   246/253: $1\sv2v_autoblock_3.has_older_ready[0:0]
+   247/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j[31:0]$246
+   248/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j[31:0]$245
+   249/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j[31:0]$244
+   250/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j[31:0]$243
+   251/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j[31:0]$242
+   252/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j[31:0]$241
+   253/253: $1\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j[31:0]$240
+Creating decoders for process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+     1/120: $24\sv2v_autoblock_1.s2_val[31:0]
+     2/120: $24\sv2v_autoblock_1.s2_rdy[0:0]
+     3/120: $23\sv2v_autoblock_1.s2_val[31:0]
+     4/120: $23\sv2v_autoblock_1.s2_rdy[0:0]
+     5/120: $24\sv2v_autoblock_1.s1_val[31:0]
+     6/120: $24\sv2v_autoblock_1.s1_rdy[0:0]
+     7/120: $23\sv2v_autoblock_1.s1_val[31:0]
+     8/120: $23\sv2v_autoblock_1.s1_rdy[0:0]
+     9/120: $1\slot_src2_val[7][31:0]
+    10/120: $1\slot_src1_val[7][31:0]
+    11/120: $8\slot_ready[7:7]
+    12/120: $22\sv2v_autoblock_1.s2_val[31:0]
+    13/120: $22\sv2v_autoblock_1.s2_rdy[0:0]
+    14/120: $22\sv2v_autoblock_1.s1_val[31:0]
+    15/120: $22\sv2v_autoblock_1.s1_rdy[0:0]
+    16/120: $21\sv2v_autoblock_1.s2_val[31:0]
+    17/120: $21\sv2v_autoblock_1.s2_rdy[0:0]
+    18/120: $20\sv2v_autoblock_1.s2_val[31:0]
+    19/120: $20\sv2v_autoblock_1.s2_rdy[0:0]
+    20/120: $21\sv2v_autoblock_1.s1_val[31:0]
+    21/120: $21\sv2v_autoblock_1.s1_rdy[0:0]
+    22/120: $20\sv2v_autoblock_1.s1_val[31:0]
+    23/120: $20\sv2v_autoblock_1.s1_rdy[0:0]
+    24/120: $1\slot_src2_val[6][31:0]
+    25/120: $1\slot_src1_val[6][31:0]
+    26/120: $7\slot_ready[6:6]
+    27/120: $19\sv2v_autoblock_1.s2_val[31:0]
+    28/120: $19\sv2v_autoblock_1.s2_rdy[0:0]
+    29/120: $19\sv2v_autoblock_1.s1_val[31:0]
+    30/120: $19\sv2v_autoblock_1.s1_rdy[0:0]
+    31/120: $18\sv2v_autoblock_1.s2_val[31:0]
+    32/120: $18\sv2v_autoblock_1.s2_rdy[0:0]
+    33/120: $17\sv2v_autoblock_1.s2_val[31:0]
+    34/120: $17\sv2v_autoblock_1.s2_rdy[0:0]
+    35/120: $18\sv2v_autoblock_1.s1_val[31:0]
+    36/120: $18\sv2v_autoblock_1.s1_rdy[0:0]
+    37/120: $17\sv2v_autoblock_1.s1_val[31:0]
+    38/120: $17\sv2v_autoblock_1.s1_rdy[0:0]
+    39/120: $1\slot_src2_val[5][31:0]
+    40/120: $1\slot_src1_val[5][31:0]
+    41/120: $6\slot_ready[5:5]
+    42/120: $16\sv2v_autoblock_1.s2_val[31:0]
+    43/120: $16\sv2v_autoblock_1.s2_rdy[0:0]
+    44/120: $16\sv2v_autoblock_1.s1_val[31:0]
+    45/120: $16\sv2v_autoblock_1.s1_rdy[0:0]
+    46/120: $15\sv2v_autoblock_1.s2_val[31:0]
+    47/120: $15\sv2v_autoblock_1.s2_rdy[0:0]
+    48/120: $14\sv2v_autoblock_1.s2_val[31:0]
+    49/120: $14\sv2v_autoblock_1.s2_rdy[0:0]
+    50/120: $15\sv2v_autoblock_1.s1_val[31:0]
+    51/120: $15\sv2v_autoblock_1.s1_rdy[0:0]
+    52/120: $14\sv2v_autoblock_1.s1_val[31:0]
+    53/120: $14\sv2v_autoblock_1.s1_rdy[0:0]
+    54/120: $1\slot_src2_val[4][31:0]
+    55/120: $1\slot_src1_val[4][31:0]
+    56/120: $5\slot_ready[4:4]
+    57/120: $13\sv2v_autoblock_1.s2_val[31:0]
+    58/120: $13\sv2v_autoblock_1.s2_rdy[0:0]
+    59/120: $13\sv2v_autoblock_1.s1_val[31:0]
+    60/120: $13\sv2v_autoblock_1.s1_rdy[0:0]
+    61/120: $12\sv2v_autoblock_1.s2_val[31:0]
+    62/120: $12\sv2v_autoblock_1.s2_rdy[0:0]
+    63/120: $11\sv2v_autoblock_1.s2_val[31:0]
+    64/120: $11\sv2v_autoblock_1.s2_rdy[0:0]
+    65/120: $12\sv2v_autoblock_1.s1_val[31:0]
+    66/120: $12\sv2v_autoblock_1.s1_rdy[0:0]
+    67/120: $11\sv2v_autoblock_1.s1_val[31:0]
+    68/120: $11\sv2v_autoblock_1.s1_rdy[0:0]
+    69/120: $1\slot_src2_val[3][31:0]
+    70/120: $1\slot_src1_val[3][31:0]
+    71/120: $4\slot_ready[3:3]
+    72/120: $10\sv2v_autoblock_1.s2_val[31:0]
+    73/120: $10\sv2v_autoblock_1.s2_rdy[0:0]
+    74/120: $10\sv2v_autoblock_1.s1_val[31:0]
+    75/120: $10\sv2v_autoblock_1.s1_rdy[0:0]
+    76/120: $9\sv2v_autoblock_1.s2_val[31:0]
+    77/120: $9\sv2v_autoblock_1.s2_rdy[0:0]
+    78/120: $8\sv2v_autoblock_1.s2_val[31:0]
+    79/120: $8\sv2v_autoblock_1.s2_rdy[0:0]
+    80/120: $9\sv2v_autoblock_1.s1_val[31:0]
+    81/120: $9\sv2v_autoblock_1.s1_rdy[0:0]
+    82/120: $8\sv2v_autoblock_1.s1_val[31:0]
+    83/120: $8\sv2v_autoblock_1.s1_rdy[0:0]
+    84/120: $1\slot_src2_val[2][31:0]
+    85/120: $1\slot_src1_val[2][31:0]
+    86/120: $3\slot_ready[2:2]
+    87/120: $7\sv2v_autoblock_1.s2_val[31:0]
+    88/120: $7\sv2v_autoblock_1.s2_rdy[0:0]
+    89/120: $7\sv2v_autoblock_1.s1_val[31:0]
+    90/120: $7\sv2v_autoblock_1.s1_rdy[0:0]
+    91/120: $6\sv2v_autoblock_1.s2_val[31:0]
+    92/120: $6\sv2v_autoblock_1.s2_rdy[0:0]
+    93/120: $5\sv2v_autoblock_1.s2_val[31:0]
+    94/120: $5\sv2v_autoblock_1.s2_rdy[0:0]
+    95/120: $6\sv2v_autoblock_1.s1_val[31:0]
+    96/120: $6\sv2v_autoblock_1.s1_rdy[0:0]
+    97/120: $5\sv2v_autoblock_1.s1_val[31:0]
+    98/120: $5\sv2v_autoblock_1.s1_rdy[0:0]
+    99/120: $1\slot_src2_val[1][31:0]
+   100/120: $1\slot_src1_val[1][31:0]
+   101/120: $2\slot_ready[1:1]
+   102/120: $4\sv2v_autoblock_1.s2_val[31:0]
+   103/120: $4\sv2v_autoblock_1.s2_rdy[0:0]
+   104/120: $4\sv2v_autoblock_1.s1_val[31:0]
+   105/120: $4\sv2v_autoblock_1.s1_rdy[0:0]
+   106/120: $3\sv2v_autoblock_1.s2_val[31:0]
+   107/120: $3\sv2v_autoblock_1.s2_rdy[0:0]
+   108/120: $2\sv2v_autoblock_1.s2_val[31:0]
+   109/120: $2\sv2v_autoblock_1.s2_rdy[0:0]
+   110/120: $3\sv2v_autoblock_1.s1_val[31:0]
+   111/120: $3\sv2v_autoblock_1.s1_rdy[0:0]
+   112/120: $2\sv2v_autoblock_1.s1_val[31:0]
+   113/120: $2\sv2v_autoblock_1.s1_rdy[0:0]
+   114/120: $1\slot_src2_val[0][31:0]
+   115/120: $1\slot_src1_val[0][31:0]
+   116/120: $1\slot_ready[0:0]
+   117/120: $1\sv2v_autoblock_1.s2_val[31:0]
+   118/120: $1\sv2v_autoblock_1.s2_rdy[0:0]
+   119/120: $1\sv2v_autoblock_1.s1_val[31:0]
+   120/120: $1\sv2v_autoblock_1.s1_rdy[0:0]
+Creating decoders for process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:488$93'.
+Creating decoders for process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+     1/4: $0\past_valid[0:0]
+     2/4: $0\watch_already_issued[0:0]
+     3/4: $0\wait_ex_ready_cnt[4:0]
+     4/4: $0\watch_active[0:0]
+Creating decoders for process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:403$24'.
+Creating decoders for process `\fv_rs_issue_top.$proc$fv_rs_issue_top.v:44$23'.
+Creating decoders for process `\fv_rs_issue_top.$proc$fv_rs_issue_top.v:47$13'.
+     1/6: $cover$fv_rs_issue_top.v:55$22_EN
+     2/6: $cover$fv_rs_issue_top.v:54$21_EN
+     3/6: $assert$fv_rs_issue_top.v:53$20_EN
+     4/6: $assert$fv_rs_issue_top.v:52$19_EN
+     5/6: $assume$fv_rs_issue_top.v:49$15_EN
+     6/6: $assume$fv_rs_issue_top.v:48$14_EN
+Creating decoders for process `\fv_rs_issue_top.$proc$fv_rs_issue_top.v:45$12'.
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\rs.\_sv2v_0' from process `\rs.$proc$fv_rs_issue_rtl.v:190$1727'.
+No latch inferred for signal `\rs.\free_idx_0' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+No latch inferred for signal `\rs.\free_idx_1' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+No latch inferred for signal `\rs.\sv2v_autoblock_2._sv2v_jump' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+No latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_3.i' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break [2:0]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:559:proc_dlatch$6699
+Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break [31:3]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:555:proc_dlatch$6718
+Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.i [3:0]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:559:proc_dlatch$6819
+Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.i [31:4]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:555:proc_dlatch$6822
+Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [2:0]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:559:proc_dlatch$7073
+Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [31:3]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:555:proc_dlatch$7076
+No latch inferred for signal `\rs.\rs_full' from process `\rs.$proc$fv_rs_issue_rtl.v:32$407'.
+No latch inferred for signal `\rs.\free_count' from process `\rs.$proc$fv_rs_issue_rtl.v:32$407'.
+No latch inferred for signal `\rs.\sv2v_autoblock_1.i' from process `\rs.$proc$fv_rs_issue_rtl.v:32$407'.
+No latch inferred for signal `\stage_is.\_sv2v_0' from process `\stage_is.$proc$fv_rs_issue_rtl.v:319$344'.
+No latch inferred for signal `\stage_is.\issue_en' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+No latch inferred for signal `\stage_is.\issue_idx' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+No latch inferred for signal `\stage_is.\is_packet' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+No latch inferred for signal `\stage_is.\sv2v_autoblock_3.has_older_ready' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.i [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7087
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.i [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7096
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.i [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7099
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7102
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7105
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7108
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7111
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7114
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7117
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7120
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7123
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7126
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7129
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7132
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7135
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7138
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7141
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7144
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7147
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7150
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7153
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7156
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7159
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7162
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7165
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7168
+Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7171
+No latch inferred for signal `\stage_is.\slot_ready' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\sv2v_autoblock_1.s1_rdy' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\sv2v_autoblock_1.s2_rdy' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\sv2v_autoblock_1.s1_val' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\sv2v_autoblock_1.s2_val' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\sv2v_autoblock_1.sv2v_autoblock_2.i' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[1]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[2]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[5]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[6]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src1_val[7]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[1]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[2]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[5]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[6]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\stage_is.\slot_src2_val[7]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+No latch inferred for signal `\fv_rs_issue_wrap.\_sv2v_0' from process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:488$93'.
+No latch inferred for signal `\fv_rs_issue_wrap.\issue_pkt_in' from process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:403$24'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\rs.\rs_table' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7172' with positive edge clock.
+Creating register for signal `\rs.\rs_older' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7173' with positive edge clock.
+Creating register for signal `\rs.\sv2v_autoblock_7.i' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7174' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:103$345' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7175' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:104$346' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7176' with positive edge clock.
+Creating register for signal `\rs.\sv2v_autoblock_8.i' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7177' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$347' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7178' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$348' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7179' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$349' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7180' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$350' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7181' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$351' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7182' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$352' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7183' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$353' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7184' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:108$354' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7185' with positive edge clock.
+Creating register for signal `\rs.\sv2v_autoblock_9.i' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7186' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:134$355' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7187' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:136$356' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7188' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:137$357' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7189' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:140$358' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7190' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:141$359' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7191' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:144$360' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7192' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:145$361' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7193' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:148$362' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7194' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:149$363' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7195' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:151$364' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7196' with positive edge clock.
+Creating register for signal `\rs.\sv2v_autoblock_10.i' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7197' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$365' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7198' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$366' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7199' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$367' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7200' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$368' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7201' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$369' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7202' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$370' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7203' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$371' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7204' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$372' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7205' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$373' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7206' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$374' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7207' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$375' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7208' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$376' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7209' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$377' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7210' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$378' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7211' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:156$379' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7212' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:158$380' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7213' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:162$381' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7214' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:164$382' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7215' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:165$383' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7216' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:168$384' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7217' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:169$385' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7218' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:172$386' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7219' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:173$387' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7220' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:176$388' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7221' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:177$389' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7222' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:179$390' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7223' with positive edge clock.
+Creating register for signal `\rs.\sv2v_autoblock_11.i' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7224' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$391' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7225' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$392' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7226' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$393' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7227' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$394' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7228' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$395' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7229' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$396' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7230' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$397' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7231' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$398' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7232' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$399' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7233' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$400' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7234' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$401' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7235' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$402' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7236' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$403' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7237' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$404' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7238' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:184$405' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7239' with positive edge clock.
+Creating register for signal `\rs.$bitselwrite$pos$fv_rs_issue_rtl.v:186$406' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7240' with positive edge clock.
+Creating register for signal `\rs.$lookahead\rs_table$553' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7241' with positive edge clock.
+Creating register for signal `\rs.$lookahead\rs_older$554' using process `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+  created $dff cell `$procdff$7242' with positive edge clock.
+Creating register for signal `\fv_rs_issue_wrap.\past_valid' using process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+  created $dff cell `$procdff$7243' with positive edge clock.
+Creating register for signal `\fv_rs_issue_wrap.\watch_active' using process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+  created $dff cell `$procdff$7244' with positive edge clock.
+Creating register for signal `\fv_rs_issue_wrap.\wait_ex_ready_cnt' using process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+  created $dff cell `$procdff$7245' with positive edge clock.
+Creating register for signal `\fv_rs_issue_wrap.\watch_already_issued' using process `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+  created $dff cell `$procdff$7246' with positive edge clock.
+Creating register for signal `\fv_rs_issue_top.\f_init' using process `\fv_rs_issue_top.$proc$fv_rs_issue_top.v:45$12'.
+  created $dff cell `$procdff$7247' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `rs.$proc$fv_rs_issue_rtl.v:190$1727'.
+Found and cleaned up 68 empty switches in `\rs.$proc$fv_rs_issue_rtl.v:92$555'.
+Removing empty process `rs.$proc$fv_rs_issue_rtl.v:92$555'.
+Found and cleaned up 37 empty switches in `\rs.$proc$fv_rs_issue_rtl.v:46$449'.
+Removing empty process `rs.$proc$fv_rs_issue_rtl.v:46$449'.
+Found and cleaned up 8 empty switches in `\rs.$proc$fv_rs_issue_rtl.v:32$407'.
+Removing empty process `rs.$proc$fv_rs_issue_rtl.v:32$407'.
+Removing empty process `stage_is.$proc$fv_rs_issue_rtl.v:319$344'.
+Found and cleaned up 73 empty switches in `\stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+Removing empty process `stage_is.$proc$fv_rs_issue_rtl.v:273$231'.
+Found and cleaned up 40 empty switches in `\stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+Removing empty process `stage_is.$proc$fv_rs_issue_rtl.v:223$94'.
+Removing empty process `fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:488$93'.
+Found and cleaned up 5 empty switches in `\fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+Removing empty process `fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:461$68'.
+Removing empty process `fv_rs_issue_wrap.$proc$fv_rs_issue_rtl.v:403$24'.
+Removing empty process `fv_rs_issue_top.$proc$fv_rs_issue_top.v:44$23'.
+Found and cleaned up 2 empty switches in `\fv_rs_issue_top.$proc$fv_rs_issue_top.v:47$13'.
+Removing empty process `fv_rs_issue_top.$proc$fv_rs_issue_top.v:47$13'.
+Removing empty process `fv_rs_issue_top.$proc$fv_rs_issue_top.v:45$12'.
+Cleaned up 233 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rs.
+<suppressed ~231 debug messages>
+Optimizing module stage_is.
+<suppressed ~69 debug messages>
+Optimizing module fv_rs_issue_wrap.
+Optimizing module fv_rs_issue_top.
+<suppressed ~4 debug messages>
+
+3.4. Executing FUTURE pass.
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rs.
+Optimizing module stage_is.
+Optimizing module fv_rs_issue_wrap.
+Optimizing module fv_rs_issue_top.
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module rs...
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:559:proc_dlatch$7073 ($dlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[0] --> Q[0]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [0] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[0] --> Y[0]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:559:proc_dlatch$7073 ($dlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[1] --> Q[1]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [1] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[1] --> Y[1]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:559:proc_dlatch$7073 ($dlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[2] --> Q[2]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [2] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[2] --> Y[2]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[0] --> Q[0]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [3] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[3] --> Y[3]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[1] --> Q[1]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [4] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[4] --> Y[4]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[2] --> Q[2]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [5] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[5] --> Y[5]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[3] --> Q[3]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [6] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[6] --> Y[6]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[4] --> Q[4]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [7] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[7] --> Y[7]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[5] --> Q[5]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [8] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[8] --> Y[8]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[6] --> Q[6]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [9] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[9] --> Y[9]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[7] --> Q[7]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [10] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[10] --> Y[10]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[8] --> Q[8]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [11] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[11] --> Y[11]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[9] --> Q[9]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [12] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[12] --> Y[12]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[10] --> Q[10]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [13] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[13] --> Y[13]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[11] --> Q[11]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [14] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[14] --> Y[14]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[12] --> Q[12]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [15] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[15] --> Y[15]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[13] --> Q[13]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [16] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[16] --> Y[16]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[14] --> Q[14]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [17] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[17] --> Y[17]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[15] --> Q[15]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [18] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[18] --> Y[18]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[16] --> Q[16]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [19] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[19] --> Y[19]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[17] --> Q[17]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [20] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[20] --> Y[20]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[18] --> Q[18]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [21] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[21] --> Y[21]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[19] --> Q[19]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [22] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[22] --> Y[22]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[20] --> Q[20]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [23] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[23] --> Y[23]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[21] --> Q[21]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [24] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[24] --> Y[24]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[22] --> Q[22]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [25] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[25] --> Y[25]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[23] --> Q[23]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [26] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[26] --> Y[26]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[24] --> Q[24]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [27] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[27] --> Y[27]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[25] --> Q[25]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [28] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[28] --> Y[28]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[26] --> Q[26]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [29] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[29] --> Y[29]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[27] --> Q[27]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [30] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[30] --> Y[30]
+Warning: found logic loop in module rs:
+    cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+      D[28] --> Q[28]
+    wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [31] source: fv_rs_issue_rtl.v:75.23-75.43
+    cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+    cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+      A[31] --> Y[31]
+Checking module stage_is...
+Checking module fv_rs_issue_wrap...
+Checking module fv_rs_issue_top...
+Found and reported 32 problems.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 604 unused cells and 3444 unused wires.
+<suppressed ~624 debug messages>
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rs.
+Optimizing module stage_is.
+Optimizing module fv_rs_issue_wrap.
+Optimizing module fv_rs_issue_top.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rs'.
+Computing hashes of 1446 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1268 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1180 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1124 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1084 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1060 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1052 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1044 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Computing hashes of 1040 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+<suppressed ~1218 debug messages>
+Finding identical cells in module `\stage_is'.
+Computing hashes of 896 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+Computing hashes of 880 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+<suppressed ~48 debug messages>
+Finding identical cells in module `\fv_rs_issue_wrap'.
+Computing hashes of 85 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+Computing hashes of 76 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 16 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Removed a total of 431 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \rs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$3106.
+    dead port 2/2 on $mux $procmux$3127.
+    dead port 2/2 on $mux $procmux$3103.
+    dead port 1/2 on $mux $procmux$3130.
+    dead port 2/2 on $mux $procmux$3169.
+    dead port 1/2 on $mux $procmux$3167.
+    dead port 1/2 on $mux $procmux$3202.
+    dead port 2/2 on $mux $procmux$3190.
+    dead port 2/2 on $mux $procmux$3094.
+    dead port 2/2 on $mux $procmux$3253.
+    dead port 1/2 on $mux $procmux$1735.
+    dead port 2/2 on $mux $procmux$1732.
+    dead port 1/2 on $mux $procmux$3343.
+    dead port 1/2 on $mux $procmux$3317.
+    dead port 2/2 on $mux $procmux$3199.
+    dead port 1/2 on $mux $procmux$3439.
+    dead port 1/2 on $mux $procmux$3088.
+    dead port 2/2 on $mux $procmux$3085.
+    dead port 1/2 on $mux $procmux$3083.
+    dead port 1/2 on $mux $procmux$3280.
+    dead port 2/2 on $mux $procmux$3436.
+    dead port 1/2 on $mux $procmux$3076.
+    dead port 2/2 on $mux $procmux$3073.
+    dead port 1/2 on $mux $procmux$2287.
+    dead port 1/2 on $mux $procmux$3430.
+    dead port 2/2 on $mux $procmux$3427.
+    dead port 1/2 on $mux $procmux$3071.
+    dead port 1/2 on $mux $procmux$3064.
+    dead port 2/2 on $mux $procmux$2284.
+    dead port 1/2 on $mux $procmux$2539.
+    dead port 1/2 on $mux $procmux$2116.
+    dead port 2/2 on $mux $procmux$2536.
+    dead port 2/2 on $mux $procmux$3061.
+    dead port 1/2 on $mux $procmux$3055.
+    dead port 1/2 on $mux $procmux$3425.
+    dead port 2/2 on $mux $procmux$3052.
+    dead port 1/2 on $mux $procmux$3046.
+    dead port 1/2 on $mux $procmux$3418.
+    dead port 2/2 on $mux $procmux$3043.
+    dead port 1/2 on $mux $procmux$3041.
+    dead port 2/2 on $mux $procmux$3295.
+    dead port 2/2 on $mux $procmux$3415.
+    dead port 1/2 on $mux $procmux$1987.
+    dead port 1/2 on $mux $procmux$3413.
+    dead port 1/2 on $mux $procmux$3034.
+    dead port 2/2 on $mux $procmux$3031.
+    dead port 1/2 on $mux $procmux$3029.
+    dead port 2/2 on $mux $procmux$1984.
+    dead port 2/2 on $mux $procmux$3157.
+    dead port 1/2 on $mux $procmux$3010.
+    dead port 1/2 on $mux $procmux$3137.
+    dead port 2/2 on $mux $procmux$3007.
+    dead port 2/2 on $mux $procmux$4228.
+    dead port 2/2 on $mux $procmux$4069.
+    dead port 1/2 on $mux $procmux$2506.
+    dead port 2/2 on $mux $procmux$4230.
+    dead port 2/2 on $mux $procmux$2503.
+    dead port 1/2 on $mux $procmux$3001.
+    dead port 1/2 on $mux $procmux$2501.
+    dead port 2/2 on $mux $procmux$2998.
+    dead port 1/2 on $mux $procmux$2992.
+    dead port 2/2 on $mux $procmux$2989.
+    dead port 1/2 on $mux $procmux$2987.
+    dead port 1/2 on $mux $procmux$2980.
+    dead port 1/2 on $mux $procmux$3329.
+    dead port 2/2 on $mux $procmux$3265.
+    dead port 2/2 on $mux $procmux$2977.
+    dead port 1/2 on $mux $procmux$3268.
+    dead port 1/2 on $mux $procmux$2975.
+    dead port 1/2 on $mux $procmux$3394.
+    dead port 1/2 on $mux $procmux$2968.
+    dead port 2/2 on $mux $procmux$2965.
+    dead port 1/2 on $mux $procmux$2959.
+    dead port 2/2 on $mux $procmux$3391.
+    dead port 2/2 on $mux $procmux$2956.
+    dead port 1/2 on $mux $procmux$3160.
+    dead port 2/2 on $mux $procmux$4085.
+    dead port 1/2 on $mux $procmux$3385.
+    dead port 1/2 on $mux $procmux$2950.
+    dead port 2/2 on $mux $procmux$2947.
+    dead port 2/2 on $mux $procmux$4087.
+    dead port 1/2 on $mux $procmux$2945.
+    dead port 2/2 on $mux $procmux$4248.
+    dead port 2/2 on $mux $procmux$3340.
+    dead port 1/2 on $mux $procmux$2938.
+    dead port 2/2 on $mux $procmux$2935.
+    dead port 2/2 on $mux $procmux$3382.
+    dead port 1/2 on $mux $procmux$2933.
+    dead port 1/2 on $mux $procmux$3376.
+    dead port 2/2 on $mux $procmux$3373.
+    dead port 1/2 on $mux $procmux$3371.
+    dead port 1/2 on $mux $procmux$2914.
+    dead port 2/2 on $mux $procmux$2911.
+    dead port 2/2 on $mux $procmux$4105.
+    dead port 1/2 on $mux $procmux$3142.
+    dead port 1/2 on $mux $procmux$2905.
+    dead port 2/2 on $mux $procmux$2902.
+    dead port 1/2 on $mux $procmux$3364.
+    dead port 1/2 on $mux $procmux$1954.
+    dead port 2/2 on $mux $procmux$3361.
+    dead port 1/2 on $mux $procmux$2896.
+    dead port 2/2 on $mux $procmux$2893.
+    dead port 1/2 on $mux $procmux$2224.
+    dead port 1/2 on $mux $procmux$3359.
+    dead port 1/2 on $mux $procmux$2891.
+    dead port 2/2 on $mux $procmux$1951.
+    dead port 1/2 on $mux $procmux$3322.
+    dead port 1/2 on $mux $procmux$2884.
+    dead port 2/2 on $mux $procmux$2881.
+    dead port 2/2 on $mux $procmux$3244.
+    dead port 1/2 on $mux $procmux$2879.
+    dead port 1/2 on $mux $procmux$1949.
+    dead port 1/2 on $mux $procmux$3125.
+    dead port 1/2 on $mux $procmux$2872.
+    dead port 2/2 on $mux $procmux$2869.
+    dead port 2/2 on $mux $procmux$4121.
+    dead port 1/2 on $mux $procmux$2863.
+    dead port 2/2 on $mux $procmux$2860.
+    dead port 1/2 on $mux $procmux$3263.
+    dead port 1/2 on $mux $procmux$2854.
+    dead port 2/2 on $mux $procmux$2851.
+    dead port 1/2 on $mux $procmux$3151.
+    dead port 2/2 on $mux $procmux$4123.
+    dead port 1/2 on $mux $procmux$2849.
+    dead port 2/2 on $mux $procmux$3319.
+    dead port 2/2 on $mux $procmux$3977.
+    dead port 2/2 on $mux $procmux$3979.
+    dead port 1/2 on $mux $procmux$2842.
+    dead port 2/2 on $mux $procmux$2839.
+    dead port 1/2 on $mux $procmux$2837.
+    dead port 1/2 on $mux $procmux$3352.
+    dead port 2/2 on $mux $procmux$3139.
+    dead port 1/2 on $mux $procmux$2035.
+    dead port 1/2 on $mux $procmux$3275.
+    dead port 1/2 on $mux $procmux$3238.
+    dead port 2/2 on $mux $procmux$2032.
+    dead port 1/2 on $mux $procmux$3586.
+    dead port 2/2 on $mux $procmux$3583.
+    dead port 1/2 on $mux $procmux$3577.
+    dead port 2/2 on $mux $procmux$3574.
+    dead port 1/2 on $mux $procmux$2030.
+    dead port 1/2 on $mux $procmux$3247.
+    dead port 2/2 on $mux $procmux$3349.
+    dead port 1/2 on $mux $procmux$3568.
+    dead port 2/2 on $mux $procmux$3277.
+    dead port 2/2 on $mux $procmux$3997.
+    dead port 1/2 on $mux $procmux$3221.
+    dead port 1/2 on $mux $procmux$3226.
+    dead port 2/2 on $mux $procmux$3148.
+    dead port 2/2 on $mux $procmux$4157.
+    dead port 2/2 on $mux $procmux$3565.
+    dead port 1/2 on $mux $procmux$3563.
+    dead port 2/2 on $mux $procmux$3181.
+    dead port 1/2 on $mux $procmux$3179.
+    dead port 1/2 on $mux $procmux$3184.
+    dead port 1/2 on $mux $procmux$3556.
+    dead port 2/2 on $mux $procmux$3553.
+    dead port 1/2 on $mux $procmux$3551.
+    dead port 2/2 on $mux $procmux$3286.
+    dead port 1/2 on $mux $procmux$3544.
+    dead port 2/2 on $mux $procmux$3541.
+    dead port 1/2 on $mux $procmux$3535.
+    dead port 2/2 on $mux $procmux$4013.
+    dead port 2/2 on $mux $procmux$3532.
+    dead port 2/2 on $mux $procmux$4015.
+    dead port 1/2 on $mux $procmux$3526.
+    dead port 2/2 on $mux $procmux$3523.
+    dead port 1/2 on $mux $procmux$3298.
+    dead port 1/2 on $mux $procmux$3521.
+    dead port 1/2 on $mux $procmux$3172.
+    dead port 2/2 on $mux $procmux$4159.
+    dead port 1/2 on $mux $procmux$3514.
+    dead port 1/2 on $mux $procmux$3334.
+    dead port 2/2 on $mux $procmux$3511.
+    dead port 1/2 on $mux $procmux$3509.
+    dead port 1/2 on $mux $procmux$3256.
+    dead port 2/2 on $mux $procmux$3223.
+    dead port 1/2 on $mux $procmux$3490.
+    dead port 2/2 on $mux $procmux$3487.
+    dead port 2/2 on $mux $procmux$4177.
+    dead port 2/2 on $mux $procmux$4033.
+    dead port 1/2 on $mux $procmux$3481.
+    dead port 1/2 on $mux $procmux$3097.
+    dead port 1/2 on $mux $procmux$3193.
+    dead port 1/2 on $mux $procmux$3289.
+    dead port 2/2 on $mux $procmux$3478.
+    dead port 1/2 on $mux $procmux$3472.
+    dead port 2/2 on $mux $procmux$3469.
+    dead port 1/2 on $mux $procmux$3467.
+    dead port 2/2 on $mux $procmux$4193.
+    dead port 1/2 on $mux $procmux$2587.
+    dead port 2/2 on $mux $procmux$2584.
+    dead port 2/2 on $mux $procmux$4195.
+    dead port 1/2 on $mux $procmux$2582.
+    dead port 2/2 on $mux $procmux$3331.
+    dead port 1/2 on $mux $procmux$3460.
+    dead port 2/2 on $mux $procmux$3457.
+    dead port 1/2 on $mux $procmux$3233.
+    dead port 2/2 on $mux $procmux$4049.
+    dead port 1/2 on $mux $procmux$3455.
+    dead port 2/2 on $mux $procmux$3235.
+    dead port 2/2 on $mux $procmux$4051.
+    dead port 1/2 on $mux $procmux$3448.
+    dead port 2/2 on $mux $procmux$3445.
+Running muxtree optimizer on module \stage_is..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$6394.
+    dead port 2/2 on $mux $procmux$6388.
+    dead port 1/2 on $mux $procmux$6386.
+    dead port 2/2 on $mux $procmux$6379.
+    dead port 1/2 on $mux $procmux$6377.
+    dead port 2/2 on $mux $procmux$6364.
+    dead port 2/2 on $mux $procmux$6358.
+    dead port 1/2 on $mux $procmux$6356.
+    dead port 2/2 on $mux $procmux$6349.
+    dead port 1/2 on $mux $procmux$6347.
+    dead port 2/2 on $mux $procmux$6475.
+    dead port 2/2 on $mux $procmux$6469.
+    dead port 2/2 on $mux $procmux$6313.
+    dead port 2/2 on $mux $procmux$6307.
+    dead port 1/2 on $mux $procmux$6305.
+    dead port 2/2 on $mux $procmux$6298.
+    dead port 1/2 on $mux $procmux$6296.
+    dead port 2/2 on $mux $procmux$6283.
+    dead port 2/2 on $mux $procmux$6277.
+    dead port 1/2 on $mux $procmux$6275.
+    dead port 2/2 on $mux $procmux$6268.
+    dead port 1/2 on $mux $procmux$6266.
+    dead port 1/2 on $mux $procmux$6467.
+    dead port 1/2 on $mux $procmux$6509.
+    dead port 2/2 on $mux $procmux$6511.
+    dead port 2/2 on $mux $procmux$6232.
+    dead port 2/2 on $mux $procmux$6226.
+    dead port 1/2 on $mux $procmux$6224.
+    dead port 2/2 on $mux $procmux$6217.
+    dead port 1/2 on $mux $procmux$6215.
+    dead port 2/2 on $mux $procmux$6202.
+    dead port 2/2 on $mux $procmux$6196.
+    dead port 1/2 on $mux $procmux$6194.
+    dead port 2/2 on $mux $procmux$6187.
+    dead port 1/2 on $mux $procmux$6185.
+    dead port 1/2 on $mux $procmux$6518.
+    dead port 2/2 on $mux $procmux$6520.
+    dead port 2/2 on $mux $procmux$6151.
+    dead port 2/2 on $mux $procmux$6145.
+    dead port 1/2 on $mux $procmux$6143.
+    dead port 2/2 on $mux $procmux$6136.
+    dead port 1/2 on $mux $procmux$6134.
+    dead port 2/2 on $mux $procmux$6121.
+    dead port 2/2 on $mux $procmux$6115.
+    dead port 1/2 on $mux $procmux$6113.
+    dead port 2/2 on $mux $procmux$6106.
+    dead port 1/2 on $mux $procmux$6104.
+    dead port 2/2 on $mux $procmux$6526.
+    dead port 2/2 on $mux $procmux$6070.
+    dead port 2/2 on $mux $procmux$6064.
+    dead port 1/2 on $mux $procmux$6062.
+    dead port 2/2 on $mux $procmux$6055.
+    dead port 1/2 on $mux $procmux$6053.
+    dead port 2/2 on $mux $procmux$6040.
+    dead port 2/2 on $mux $procmux$6034.
+    dead port 1/2 on $mux $procmux$6032.
+    dead port 2/2 on $mux $procmux$6025.
+    dead port 1/2 on $mux $procmux$6023.
+    dead port 1/2 on $mux $procmux$6539.
+    dead port 2/2 on $mux $procmux$6541.
+    dead port 1/2 on $mux $procmux$6548.
+    dead port 2/2 on $mux $procmux$5989.
+    dead port 2/2 on $mux $procmux$5983.
+    dead port 1/2 on $mux $procmux$5981.
+    dead port 2/2 on $mux $procmux$5974.
+    dead port 1/2 on $mux $procmux$5972.
+    dead port 2/2 on $mux $procmux$5959.
+    dead port 2/2 on $mux $procmux$5953.
+    dead port 1/2 on $mux $procmux$5951.
+    dead port 2/2 on $mux $procmux$5944.
+    dead port 1/2 on $mux $procmux$5942.
+    dead port 2/2 on $mux $procmux$6460.
+    dead port 2/2 on $mux $procmux$6550.
+    dead port 1/2 on $mux $procmux$6458.
+    dead port 2/2 on $mux $procmux$5896.
+    dead port 2/2 on $mux $procmux$5890.
+    dead port 2/2 on $mux $procmux$5884.
+    dead port 2/2 on $mux $procmux$5878.
+    dead port 2/2 on $mux $procmux$5872.
+    dead port 2/2 on $mux $procmux$5866.
+    dead port 2/2 on $mux $procmux$5860.
+    dead port 2/2 on $mux $procmux$5842.
+    dead port 2/2 on $mux $procmux$5837.
+    dead port 2/2 on $mux $procmux$5831.
+    dead port 2/2 on $mux $procmux$5825.
+    dead port 2/2 on $mux $procmux$5819.
+    dead port 2/2 on $mux $procmux$5813.
+    dead port 2/2 on $mux $procmux$5807.
+    dead port 2/2 on $mux $procmux$5801.
+    dead port 2/2 on $mux $procmux$5795.
+    dead port 2/2 on $mux $procmux$5789.
+    dead port 2/2 on $mux $procmux$5783.
+    dead port 2/2 on $mux $procmux$5777.
+    dead port 2/2 on $mux $procmux$5771.
+    dead port 2/2 on $mux $procmux$5765.
+    dead port 2/2 on $mux $procmux$5759.
+    dead port 2/2 on $mux $procmux$5753.
+    dead port 2/2 on $mux $procmux$5747.
+    dead port 2/2 on $mux $procmux$5741.
+    dead port 2/2 on $mux $procmux$5735.
+    dead port 2/2 on $mux $procmux$5729.
+    dead port 2/2 on $mux $procmux$5723.
+    dead port 2/2 on $mux $procmux$5717.
+    dead port 2/2 on $mux $procmux$5711.
+    dead port 2/2 on $mux $procmux$5705.
+    dead port 2/2 on $mux $procmux$5699.
+    dead port 2/2 on $mux $procmux$5693.
+    dead port 2/2 on $mux $procmux$5687.
+    dead port 2/2 on $mux $procmux$5681.
+    dead port 2/2 on $mux $procmux$5663.
+    dead port 2/2 on $mux $procmux$5657.
+    dead port 2/2 on $mux $procmux$5651.
+    dead port 2/2 on $mux $procmux$5645.
+    dead port 2/2 on $mux $procmux$5639.
+    dead port 2/2 on $mux $procmux$5633.
+    dead port 2/2 on $mux $procmux$5627.
+    dead port 2/2 on $mux $procmux$5621.
+    dead port 2/2 on $mux $procmux$5615.
+    dead port 2/2 on $mux $procmux$5609.
+    dead port 2/2 on $mux $procmux$5603.
+    dead port 2/2 on $mux $procmux$5597.
+    dead port 2/2 on $mux $procmux$5591.
+    dead port 2/2 on $mux $procmux$5585.
+    dead port 2/2 on $mux $procmux$5579.
+    dead port 2/2 on $mux $procmux$5573.
+    dead port 2/2 on $mux $procmux$5567.
+    dead port 2/2 on $mux $procmux$5561.
+    dead port 2/2 on $mux $procmux$5555.
+    dead port 2/2 on $mux $procmux$5549.
+    dead port 2/2 on $mux $procmux$5543.
+    dead port 2/2 on $mux $procmux$5537.
+    dead port 2/2 on $mux $procmux$5531.
+    dead port 2/2 on $mux $procmux$5525.
+    dead port 2/2 on $mux $procmux$5519.
+    dead port 2/2 on $mux $procmux$5513.
+    dead port 2/2 on $mux $procmux$5507.
+    dead port 2/2 on $mux $procmux$5501.
+    dead port 2/2 on $mux $procmux$5483.
+    dead port 2/2 on $mux $procmux$5477.
+    dead port 2/2 on $mux $procmux$5471.
+    dead port 2/2 on $mux $procmux$5465.
+    dead port 2/2 on $mux $procmux$5459.
+    dead port 2/2 on $mux $procmux$5453.
+    dead port 2/2 on $mux $procmux$5447.
+    dead port 2/2 on $mux $procmux$5441.
+    dead port 2/2 on $mux $procmux$5435.
+    dead port 2/2 on $mux $procmux$5429.
+    dead port 2/2 on $mux $procmux$5423.
+    dead port 2/2 on $mux $procmux$5417.
+    dead port 2/2 on $mux $procmux$5411.
+    dead port 2/2 on $mux $procmux$5405.
+    dead port 2/2 on $mux $procmux$5399.
+    dead port 2/2 on $mux $procmux$5393.
+    dead port 2/2 on $mux $procmux$5387.
+    dead port 2/2 on $mux $procmux$5381.
+    dead port 2/2 on $mux $procmux$5375.
+    dead port 2/2 on $mux $procmux$5369.
+    dead port 2/2 on $mux $procmux$5363.
+    dead port 2/2 on $mux $procmux$5357.
+    dead port 2/2 on $mux $procmux$5351.
+    dead port 2/2 on $mux $procmux$5345.
+    dead port 2/2 on $mux $procmux$5339.
+    dead port 2/2 on $mux $procmux$5333.
+    dead port 2/2 on $mux $procmux$5327.
+    dead port 2/2 on $mux $procmux$5321.
+    dead port 2/2 on $mux $procmux$5303.
+    dead port 2/2 on $mux $procmux$5297.
+    dead port 2/2 on $mux $procmux$5291.
+    dead port 2/2 on $mux $procmux$5285.
+    dead port 2/2 on $mux $procmux$5279.
+    dead port 2/2 on $mux $procmux$5273.
+    dead port 2/2 on $mux $procmux$5267.
+    dead port 2/2 on $mux $procmux$5261.
+    dead port 2/2 on $mux $procmux$5255.
+    dead port 2/2 on $mux $procmux$5249.
+    dead port 2/2 on $mux $procmux$5243.
+    dead port 2/2 on $mux $procmux$5237.
+    dead port 2/2 on $mux $procmux$5231.
+    dead port 2/2 on $mux $procmux$5225.
+    dead port 2/2 on $mux $procmux$5219.
+    dead port 2/2 on $mux $procmux$5213.
+    dead port 2/2 on $mux $procmux$5207.
+    dead port 2/2 on $mux $procmux$5201.
+    dead port 2/2 on $mux $procmux$5195.
+    dead port 2/2 on $mux $procmux$5189.
+    dead port 2/2 on $mux $procmux$5183.
+    dead port 2/2 on $mux $procmux$5177.
+    dead port 2/2 on $mux $procmux$5171.
+    dead port 2/2 on $mux $procmux$5165.
+    dead port 2/2 on $mux $procmux$5159.
+    dead port 2/2 on $mux $procmux$5153.
+    dead port 2/2 on $mux $procmux$5147.
+    dead port 2/2 on $mux $procmux$5141.
+    dead port 2/2 on $mux $procmux$5123.
+    dead port 2/2 on $mux $procmux$5117.
+    dead port 2/2 on $mux $procmux$5111.
+    dead port 2/2 on $mux $procmux$5105.
+    dead port 2/2 on $mux $procmux$5099.
+    dead port 2/2 on $mux $procmux$5093.
+    dead port 2/2 on $mux $procmux$5087.
+    dead port 2/2 on $mux $procmux$5081.
+    dead port 2/2 on $mux $procmux$5075.
+    dead port 2/2 on $mux $procmux$5069.
+    dead port 2/2 on $mux $procmux$5063.
+    dead port 2/2 on $mux $procmux$5057.
+    dead port 2/2 on $mux $procmux$5051.
+    dead port 2/2 on $mux $procmux$5045.
+    dead port 2/2 on $mux $procmux$5039.
+    dead port 2/2 on $mux $procmux$5033.
+    dead port 2/2 on $mux $procmux$5027.
+    dead port 2/2 on $mux $procmux$5021.
+    dead port 2/2 on $mux $procmux$5015.
+    dead port 2/2 on $mux $procmux$5009.
+    dead port 2/2 on $mux $procmux$5003.
+    dead port 2/2 on $mux $procmux$4997.
+    dead port 2/2 on $mux $procmux$4991.
+    dead port 2/2 on $mux $procmux$4985.
+    dead port 2/2 on $mux $procmux$4979.
+    dead port 2/2 on $mux $procmux$4973.
+    dead port 2/2 on $mux $procmux$4967.
+    dead port 2/2 on $mux $procmux$4961.
+    dead port 2/2 on $mux $procmux$4943.
+    dead port 2/2 on $mux $procmux$4937.
+    dead port 2/2 on $mux $procmux$4931.
+    dead port 2/2 on $mux $procmux$4925.
+    dead port 2/2 on $mux $procmux$4919.
+    dead port 2/2 on $mux $procmux$4913.
+    dead port 2/2 on $mux $procmux$4907.
+    dead port 2/2 on $mux $procmux$4901.
+    dead port 2/2 on $mux $procmux$4895.
+    dead port 2/2 on $mux $procmux$4889.
+    dead port 2/2 on $mux $procmux$4883.
+    dead port 2/2 on $mux $procmux$4877.
+    dead port 2/2 on $mux $procmux$4871.
+    dead port 2/2 on $mux $procmux$4865.
+    dead port 2/2 on $mux $procmux$4859.
+    dead port 2/2 on $mux $procmux$4853.
+    dead port 2/2 on $mux $procmux$4847.
+    dead port 2/2 on $mux $procmux$4841.
+    dead port 2/2 on $mux $procmux$4835.
+    dead port 2/2 on $mux $procmux$4829.
+    dead port 2/2 on $mux $procmux$4823.
+    dead port 2/2 on $mux $procmux$4817.
+    dead port 2/2 on $mux $procmux$4811.
+    dead port 2/2 on $mux $procmux$4805.
+    dead port 2/2 on $mux $procmux$4799.
+    dead port 2/2 on $mux $procmux$4793.
+    dead port 2/2 on $mux $procmux$4787.
+    dead port 2/2 on $mux $procmux$4781.
+    dead port 2/2 on $mux $procmux$4763.
+    dead port 2/2 on $mux $procmux$4757.
+    dead port 2/2 on $mux $procmux$4751.
+    dead port 2/2 on $mux $procmux$4745.
+    dead port 2/2 on $mux $procmux$4739.
+    dead port 2/2 on $mux $procmux$4733.
+    dead port 2/2 on $mux $procmux$4727.
+    dead port 2/2 on $mux $procmux$4721.
+    dead port 2/2 on $mux $procmux$4715.
+    dead port 2/2 on $mux $procmux$4709.
+    dead port 2/2 on $mux $procmux$4703.
+    dead port 2/2 on $mux $procmux$4697.
+    dead port 2/2 on $mux $procmux$4691.
+    dead port 2/2 on $mux $procmux$4685.
+    dead port 2/2 on $mux $procmux$4679.
+    dead port 2/2 on $mux $procmux$4673.
+    dead port 2/2 on $mux $procmux$4667.
+    dead port 2/2 on $mux $procmux$4661.
+    dead port 2/2 on $mux $procmux$4655.
+    dead port 2/2 on $mux $procmux$4649.
+    dead port 2/2 on $mux $procmux$4643.
+    dead port 2/2 on $mux $procmux$4637.
+    dead port 2/2 on $mux $procmux$4631.
+    dead port 2/2 on $mux $procmux$4625.
+    dead port 2/2 on $mux $procmux$4619.
+    dead port 2/2 on $mux $procmux$4613.
+    dead port 2/2 on $mux $procmux$4607.
+    dead port 2/2 on $mux $procmux$4601.
+    dead port 2/2 on $mux $procmux$4589.
+    dead port 2/2 on $mux $procmux$4583.
+    dead port 2/2 on $mux $procmux$4577.
+    dead port 2/2 on $mux $procmux$4571.
+    dead port 2/2 on $mux $procmux$4565.
+    dead port 2/2 on $mux $procmux$4559.
+    dead port 2/2 on $mux $procmux$4553.
+    dead port 2/2 on $mux $procmux$4547.
+    dead port 2/2 on $mux $procmux$4541.
+    dead port 2/2 on $mux $procmux$4535.
+    dead port 2/2 on $mux $procmux$4529.
+    dead port 2/2 on $mux $procmux$4523.
+    dead port 2/2 on $mux $procmux$4517.
+    dead port 2/2 on $mux $procmux$4511.
+    dead port 2/2 on $mux $procmux$4505.
+    dead port 2/2 on $mux $procmux$4499.
+    dead port 2/2 on $mux $procmux$4493.
+    dead port 2/2 on $mux $procmux$4487.
+    dead port 2/2 on $mux $procmux$4481.
+    dead port 2/2 on $mux $procmux$4475.
+    dead port 2/2 on $mux $procmux$4469.
+    dead port 2/2 on $mux $procmux$4463.
+    dead port 2/2 on $mux $procmux$6556.
+    dead port 2/2 on $mux $procmux$6445.
+    dead port 2/2 on $mux $procmux$6439.
+    dead port 1/2 on $mux $procmux$6437.
+    dead port 2/2 on $mux $procmux$6430.
+    dead port 1/2 on $mux $procmux$6428.
+Running muxtree optimizer on module \fv_rs_issue_wrap..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv_rs_issue_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 509 multiplexer ports.
+<suppressed ~1796 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \rs.
+  Optimizing cells in module \rs.
+  Optimizing cells in module \stage_is.
+  Optimizing cells in module \fv_rs_issue_wrap.
+  Optimizing cells in module \fv_rs_issue_top.
+Performed a total of 1 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rs'.
+Computing hashes of 835 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Finding identical cells in module `\stage_is'.
+Computing hashes of 575 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+Computing hashes of 574 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\fv_rs_issue_wrap'.
+Computing hashes of 76 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 16 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 13 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+<suppressed ~9 debug messages>
+Removed a total of 4 cells.
+
+3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 0 unused cells and 945 unused wires.
+<suppressed ~4 debug messages>
+
+3.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rs.
+Optimizing module stage_is.
+Optimizing module fv_rs_issue_wrap.
+Optimizing module fv_rs_issue_top.
+
+3.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \rs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \stage_is..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv_rs_issue_wrap..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv_rs_issue_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1047 debug messages>
+
+3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \rs.
+  Optimizing cells in module \stage_is.
+  Optimizing cells in module \fv_rs_issue_wrap.
+  Optimizing cells in module \fv_rs_issue_top.
+Performed a total of 0 changes.
+
+3.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rs'.
+Computing hashes of 835 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Finding identical cells in module `\stage_is'.
+Computing hashes of 574 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+Finding identical cells in module `\fv_rs_issue_wrap'.
+Computing hashes of 76 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 13 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Removed a total of 0 cells.
+
+3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \fv_rs_issue_top..
+
+3.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rs.
+Optimizing module stage_is.
+Optimizing module fv_rs_issue_wrap.
+Optimizing module fv_rs_issue_top.
+
+3.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$417 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$417 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$422 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$422 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$427 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$427 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$432 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$432 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$437 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$437 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$442 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$442 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:40$447 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:40$447 ($add).
+Removed top 30 bits (of 32) from port B of cell rs.$lt$fv_rs_issue_rtl.v:42$448 ($lt).
+Removed top 24 bits (of 32) from port B of cell rs.$mul$fv_rs_issue_rtl.v:103$697 ($mul).
+Removed top 21 bits (of 32) from port Y of cell rs.$mul$fv_rs_issue_rtl.v:103$697 ($mul).
+Removed top 21 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:103$698 ($add).
+Removed top 24 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:103$698 ($add).
+Removed top 20 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:103$698 ($add).
+Removed top 20 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:103$703 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:103$703 ($neg) from signed to unsigned.
+Removed top 1 bits (of 13) from port A of cell rs.$neg$fv_rs_issue_rtl.v:103$703 ($neg).
+Removed top 28 bits (of 32) from port B of cell rs.$mul$fv_rs_issue_rtl.v:104$706 ($mul).
+Removed top 25 bits (of 32) from port Y of cell rs.$mul$fv_rs_issue_rtl.v:104$706 ($mul).
+Removed top 25 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:104$707 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:104$707 ($add).
+Removed top 24 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:104$707 ($add).
+Removed top 24 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:104$712 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:104$712 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell rs.$neg$fv_rs_issue_rtl.v:104$712 ($neg).
+Removed top 31 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$715 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$715 ($add).
+Removed top 28 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$720 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$720 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$720 ($neg).
+Removed top 28 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$723 ($add).
+Removed top 27 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$723 ($add).
+Removed top 27 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$728 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$728 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$728 ($neg).
+Removed top 27 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$731 ($add).
+Removed top 26 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$731 ($add).
+Removed top 26 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$736 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$736 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$736 ($neg).
+Removed top 27 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$739 ($add).
+Removed top 26 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$739 ($add).
+Removed top 26 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$744 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$744 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$744 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$747 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$747 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$752 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$752 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$752 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$755 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$755 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$760 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$760 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$760 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$763 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$763 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$768 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$768 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$768 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:108$771 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:108$771 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$776 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:108$776 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:108$776 ($neg).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:134$1016 ($add).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:134$1021 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:134$1021 ($neg).
+Removed top 25 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:140$1061 ($add).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:140$1066 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:140$1066 ($neg).
+Removed top 25 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:141$1070 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:141$1071 ($add).
+Removed top 26 bits (of 32) from port B of cell rs.$sub$fv_rs_issue_rtl.v:141$1072 ($sub).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:141$1077 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:141$1077 ($neg).
+Removed top 26 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:148$1117 ($add).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:148$1122 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:148$1122 ($neg).
+Removed top 24 bits (of 32) from port B of cell rs.$mul$fv_rs_issue_rtl.v:149$1125 ($mul).
+Removed top 21 bits (of 32) from port Y of cell rs.$mul$fv_rs_issue_rtl.v:149$1125 ($mul).
+Removed top 21 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:149$1126 ($add).
+Removed top 26 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:149$1126 ($add).
+Removed top 20 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:149$1126 ($add).
+Removed top 20 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:149$1127 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:149$1127 ($add).
+Removed top 19 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:149$1127 ($add).
+Removed top 19 bits (of 32) from port A of cell rs.$sub$fv_rs_issue_rtl.v:149$1128 ($sub).
+Removed top 26 bits (of 32) from port B of cell rs.$sub$fv_rs_issue_rtl.v:149$1128 ($sub).
+Removed top 18 bits (of 32) from port Y of cell rs.$sub$fv_rs_issue_rtl.v:149$1128 ($sub).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:149$1133 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:149$1133 ($neg).
+Removed top 28 bits (of 32) from port B of cell rs.$mul$fv_rs_issue_rtl.v:151$1136 ($mul).
+Removed top 25 bits (of 32) from port Y of cell rs.$mul$fv_rs_issue_rtl.v:151$1136 ($mul).
+Removed top 25 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:151$1137 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:151$1137 ($add).
+Removed top 24 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:151$1137 ($add).
+Removed top 24 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:151$1142 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:151$1142 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell rs.$neg$fv_rs_issue_rtl.v:151$1142 ($neg).
+Removed top 31 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1162 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1162 ($add).
+Removed top 28 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1167 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1167 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1167 ($neg).
+Removed top 2 bits (of 3) from port A of cell rs.$ne$fv_rs_issue_rtl.v:155$1174 ($ne).
+Removed top 28 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1187 ($add).
+Removed top 27 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1187 ($add).
+Removed top 27 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1192 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1192 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1192 ($neg).
+Removed top 1 bits (of 3) from port A of cell rs.$ne$fv_rs_issue_rtl.v:155$1199 ($ne).
+Removed top 27 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1212 ($add).
+Removed top 26 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1212 ($add).
+Removed top 26 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1217 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1217 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1217 ($neg).
+Removed top 1 bits (of 3) from port A of cell rs.$ne$fv_rs_issue_rtl.v:155$1224 ($ne).
+Removed top 27 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1237 ($add).
+Removed top 26 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1237 ($add).
+Removed top 26 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1242 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1242 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1242 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1262 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1262 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1267 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1267 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1267 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1287 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1287 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1292 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1292 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1292 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1312 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1312 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1317 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1317 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1317 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:158$1337 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:158$1337 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1342 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:158$1342 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:158$1342 ($neg).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:162$1374 ($add).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:162$1379 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:162$1379 ($neg).
+Removed top 25 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:168$1419 ($add).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:168$1424 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:168$1424 ($neg).
+Removed top 25 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:169$1428 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:169$1429 ($add).
+Removed top 26 bits (of 32) from port B of cell rs.$sub$fv_rs_issue_rtl.v:169$1430 ($sub).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:169$1435 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:169$1435 ($neg).
+Removed top 26 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:176$1475 ($add).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:176$1480 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:176$1480 ($neg).
+Removed top 24 bits (of 32) from port B of cell rs.$mul$fv_rs_issue_rtl.v:177$1483 ($mul).
+Removed top 21 bits (of 32) from port Y of cell rs.$mul$fv_rs_issue_rtl.v:177$1483 ($mul).
+Removed top 21 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:177$1484 ($add).
+Removed top 26 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:177$1484 ($add).
+Removed top 20 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:177$1484 ($add).
+Removed top 20 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:177$1485 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:177$1485 ($add).
+Removed top 19 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:177$1485 ($add).
+Removed top 19 bits (of 32) from port A of cell rs.$sub$fv_rs_issue_rtl.v:177$1486 ($sub).
+Removed top 26 bits (of 32) from port B of cell rs.$sub$fv_rs_issue_rtl.v:177$1486 ($sub).
+Removed top 18 bits (of 32) from port Y of cell rs.$sub$fv_rs_issue_rtl.v:177$1486 ($sub).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:177$1491 ($neg) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:177$1491 ($neg).
+Removed top 28 bits (of 32) from port B of cell rs.$mul$fv_rs_issue_rtl.v:179$1494 ($mul).
+Removed top 25 bits (of 32) from port Y of cell rs.$mul$fv_rs_issue_rtl.v:179$1494 ($mul).
+Removed top 25 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:179$1495 ($add).
+Removed top 31 bits (of 32) from port B of cell rs.$add$fv_rs_issue_rtl.v:179$1495 ($add).
+Removed top 24 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:179$1495 ($add).
+Removed top 24 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:179$1500 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:179$1500 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell rs.$neg$fv_rs_issue_rtl.v:179$1500 ($neg).
+Removed top 31 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1523 ($add).
+Removed top 28 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1523 ($add).
+Removed top 28 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1528 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1528 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1528 ($neg).
+Removed top 2 bits (of 3) from port A of cell rs.$eq$fv_rs_issue_rtl.v:183$1531 ($eq).
+Removed top 2 bits (of 3) from port A of cell rs.$ne$fv_rs_issue_rtl.v:183$1535 ($ne).
+Removed top 2 bits (of 3) from port A of cell rs.$eq$fv_rs_issue_rtl.v:183$1537 ($eq).
+Removed top 28 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1551 ($add).
+Removed top 27 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1551 ($add).
+Removed top 27 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1556 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1556 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1556 ($neg).
+Removed top 1 bits (of 3) from port A of cell rs.$eq$fv_rs_issue_rtl.v:183$1559 ($eq).
+Removed top 1 bits (of 3) from port A of cell rs.$ne$fv_rs_issue_rtl.v:183$1563 ($ne).
+Removed top 1 bits (of 3) from port A of cell rs.$eq$fv_rs_issue_rtl.v:183$1565 ($eq).
+Removed top 27 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1579 ($add).
+Removed top 26 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1579 ($add).
+Removed top 26 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1584 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1584 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1584 ($neg).
+Removed top 1 bits (of 3) from port A of cell rs.$eq$fv_rs_issue_rtl.v:183$1587 ($eq).
+Removed top 1 bits (of 3) from port A of cell rs.$ne$fv_rs_issue_rtl.v:183$1591 ($ne).
+Removed top 1 bits (of 3) from port A of cell rs.$eq$fv_rs_issue_rtl.v:183$1593 ($eq).
+Removed top 27 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1607 ($add).
+Removed top 26 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1607 ($add).
+Removed top 26 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1612 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1612 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1612 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1635 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1635 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1640 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1640 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1640 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1663 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1663 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1668 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1668 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1668 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1691 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1691 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1696 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1696 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1696 ($neg).
+Removed top 26 bits (of 32) from port A of cell rs.$add$fv_rs_issue_rtl.v:186$1719 ($add).
+Removed top 25 bits (of 32) from port Y of cell rs.$add$fv_rs_issue_rtl.v:186$1719 ($add).
+Removed top 25 bits (of 33) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1724 ($neg).
+Converting cell rs.$neg$fv_rs_issue_rtl.v:186$1724 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell rs.$neg$fv_rs_issue_rtl.v:186$1724 ($neg).
+Removed top 2 bits (of 3) from mux cell rs.$procmux$4191 ($mux).
+Removed top 2 bits (of 3) from mux cell rs.$procmux$4211 ($mux).
+Removed top 2 bits (of 3) from mux cell rs.$procmux$4402 ($mux).
+Removed top 2 bits (of 3) from mux cell rs.$procmux$4413 ($mux).
+Removed top 3 bits (of 4) from mux cell rs.$procmux$4457 ($mux).
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1304_Y.
+Removed top 24 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:151$1137_Y.
+Removed top 25 bits (of 32) from wire rs.$mul$fv_rs_issue_rtl.v:151$1136_Y.
+Removed top 26 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1229_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$771_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$763_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$755_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$747_Y.
+Removed top 26 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$739_Y.
+Removed top 26 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$731_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1329_Y.
+Removed top 27 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$723_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:108$715_Y.
+Removed top 24 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:104$707_Y.
+Removed top 25 bits (of 32) from wire rs.$mul$fv_rs_issue_rtl.v:104$706_Y.
+Removed top 20 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:103$698_Y.
+Removed top 21 bits (of 32) from wire rs.$mul$fv_rs_issue_rtl.v:103$697_Y.
+Removed top 27 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1179_Y.
+Removed top 19 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:145$1100_Y.
+Removed top 20 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:145$1099_Y.
+Removed top 21 bits (of 32) from wire rs.$mul$fv_rs_issue_rtl.v:162$1373_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1254_Y.
+Removed top 26 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1204_Y.
+Removed top 20 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:173$1457_Y.
+Removed top 19 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:173$1458_Y.
+Removed top 2 bits (of 3) from wire rs.$5\free_idx_1[2:0].
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1279_Y.
+Removed top 25 bits (of 32) from wire rs.$mul$fv_rs_issue_rtl.v:179$1494_Y.
+Removed top 24 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:179$1495_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1711_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1515_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:156$1154_Y.
+Removed top 2 bits (of 3) from wire rs.$4\free_idx_0[2:0].
+Removed top 2 bits (of 3) from wire rs.$3\free_idx_0[2:0].
+Removed top 2 bits (of 3) from wire rs.$procmux$4211_Y.
+Removed top 27 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1543_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1683_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$447_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$442_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$437_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$432_Y.
+Removed top 21 bits (of 32) from wire rs.$mul$fv_rs_issue_rtl.v:134$1015_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$427_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$422_Y.
+Removed top 28 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:40$417_Y.
+Removed top 3 bits (of 4) from wire rs.$1\free_count[3:0].
+Removed top 26 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1571_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1655_Y.
+Removed top 25 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1627_Y.
+Removed top 26 bits (of 32) from wire rs.$add$fv_rs_issue_rtl.v:184$1599_Y.
+Removed top 2 bits (of 3) from mux cell stage_is.$procmux$5661 ($mux).
+Removed top 2 bits (of 3) from wire stage_is.$3\issue_idx[2:0].
+Removed top 4 bits (of 5) from port B of cell fv_rs_issue_wrap.$add$fv_rs_issue_rtl.v:480$74 ($add).
+Removed top 3 bits (of 5) from port B of cell fv_rs_issue_wrap.$ge$fv_rs_issue_rtl.v:486$88 ($ge).
+Removed top 1 bits (of 5) from port B of cell fv_rs_issue_wrap.$ge$fv_rs_issue_rtl.v:487$91 ($ge).
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 0 unused cells and 51 unused wires.
+<suppressed ~2 debug messages>
+
+3.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rs.
+Optimizing module stage_is.
+Optimizing module fv_rs_issue_wrap.
+Optimizing module fv_rs_issue_top.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rs'.
+Computing hashes of 835 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Finding identical cells in module `\stage_is'.
+Computing hashes of 574 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+Finding identical cells in module `\fv_rs_issue_wrap'.
+Computing hashes of 76 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 13 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Removed a total of 0 cells.
+
+3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \fv_rs_issue_top..
+
+3.12.4. Finished fast OPT passes.
+
+3.13. Executing SORT pass.
+
+3.14. Printing statistics.
+
+=== fv_rs_issue_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       35 wires
+      121 wire bits
+       31 public wires
+      117 public wire bits
+       24 ports
+      110 port bits
+       12 cells
+        7   $check
+        1   $dff
+        1   $logic_not
+        3   $mux
+        1 submodules
+        1   fv_rs_issue_wrap
+
+=== fv_rs_issue_wrap ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      110 wires
+     2581 wire bits
+       52 public wires
+     2499 public wire bits
+       30 ports
+      116 port bits
+       74 cells
+        1   $add
+        4   $dff
+        3   $eq
+        2   $ge
+       28   $logic_and
+       11   $logic_not
+       10   $logic_or
+        1   $lt
+       12   $mux
+        2   $ne
+        2 submodules
+        1   rs
+        1   stage_is
+
+=== rs ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      793 wires
+   144836 wire bits
+       18 public wires
+     2221 public wire bits
+       13 ports
+     2178 port bits
+      835 cells
+       49   $add
+       38   $and
+        2   $dff
+       54   $eq
+      128   $logic_and
+       39   $logic_not
+       17   $logic_or
+       16   $lt
+        6   $mul
+      255   $mux
+       15   $ne
+       38   $neg
+       38   $not
+       58   $or
+        2   $reduce_bool
+       76   $shift
+        4   $sub
+
+=== stage_is ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      426 wires
+     5448 wire bits
+       31 public wires
+     2513 public wire bits
+       12 ports
+     1960 port bits
+      574 cells
+       32   $eq
+      151   $logic_and
+       31   $logic_not
+      360   $mux
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1495 fv_rs_issue_top
+       74 fv_rs_issue_wrap
+      835   rs
+      574   stage_is
+
+        +----------Count including submodules.
+        | 
+     1364 wires
+   152986 wire bits
+      132 public wires
+     7350 public wire bits
+       79 ports
+     4364 port bits
+        - memories
+        - memory bits
+        - processes
+     1495 cells
+       50   $add
+       38   $and
+        7   $check
+        7   $dff
+       89   $eq
+        2   $ge
+      307   $logic_and
+       82   $logic_not
+       27   $logic_or
+       17   $lt
+        6   $mul
+      630   $mux
+       17   $ne
+       38   $neg
+       38   $not
+       58   $or
+        2   $reduce_bool
+       76   $shift
+        4   $sub
+        1 submodules
+        1   fv_rs_issue_wrap
+
+3.15. Executing CHECK pass (checking for obvious problems).
+Checking module fv_rs_issue_top...
+Checking module fv_rs_issue_wrap...
+Checking module rs...
+Checking module stage_is...
+Found and reported 0 problems.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+Optimizing module fv_rs_issue_wrap.
+Optimizing module rs.
+<suppressed ~14 debug messages>
+Optimizing module stage_is.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 13 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Finding identical cells in module `\fv_rs_issue_wrap'.
+Computing hashes of 76 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+Finding identical cells in module `\rs'.
+Computing hashes of 832 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Finding identical cells in module `\stage_is'.
+Computing hashes of 574 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$7246 ($dff) from module fv_rs_issue_wrap (D = $procmux$6592_Y, Q = \watch_already_issued, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$7299 ($sdff) from module fv_rs_issue_wrap (D = 1'1, Q = \watch_already_issued).
+Adding SRST signal on $procdff$7245 ($dff) from module fv_rs_issue_wrap (D = $procmux$6602_Y, Q = \wait_ex_ready_cnt, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$7305 ($sdff) from module fv_rs_issue_wrap (D = $add$fv_rs_issue_rtl.v:480$74_Y, Q = \wait_ex_ready_cnt).
+Adding SRST signal on $procdff$7244 ($dff) from module fv_rs_issue_wrap (D = $procmux$6614_Y, Q = \watch_active, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$7313 ($sdff) from module fv_rs_issue_wrap (D = $procmux$6614_Y, Q = \watch_active).
+Adding SRST signal on $procdff$7243 ($dff) from module fv_rs_issue_wrap (D = $logic_not$fv_rs_issue_rtl.v:463$70_Y, Q = \past_valid, rval = 1'1).
+Adding SRST signal on $procdff$7173 ($dff) from module rs (D = $12$lookahead\rs_older$554[63:0]$1372, Q = \rs_older, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$7172 ($dff) from module rs (D = { $56$lookahead\rs_table$553[1623:0]$1371 [1623] $56$lookahead\rs_table$553[1623:0]$1371 [1420] $56$lookahead\rs_table$553[1623:0]$1371 [1217] $56$lookahead\rs_table$553[1623:0]$1371 [1014] $56$lookahead\rs_table$553[1623:0]$1371 [811] $56$lookahead\rs_table$553[1623:0]$1371 [608] $56$lookahead\rs_table$553[1623:0]$1371 [405] $56$lookahead\rs_table$553[1623:0]$1371 [202] }, Q = { \rs_table [1623] \rs_table [1420] \rs_table [1217] \rs_table [1014] \rs_table [811] \rs_table [608] \rs_table [405] \rs_table [202] }, rval = 8'00000000).
+Adding EN signal on $procdff$7172 ($dff) from module rs (D = { $56$lookahead\rs_table$553[1623:0]$1371 [1622:1421] $56$lookahead\rs_table$553[1623:0]$1371 [1419:1218] $56$lookahead\rs_table$553[1623:0]$1371 [1216:1015] $56$lookahead\rs_table$553[1623:0]$1371 [1013:812] $56$lookahead\rs_table$553[1623:0]$1371 [810:609] $56$lookahead\rs_table$553[1623:0]$1371 [607:406] $56$lookahead\rs_table$553[1623:0]$1371 [404:203] $56$lookahead\rs_table$553[1623:0]$1371 [201:0] }, Q = { \rs_table [1622:1421] \rs_table [1419:1218] \rs_table [1216:1015] \rs_table [1013:812] \rs_table [810:609] \rs_table [607:406] \rs_table [404:203] \rs_table [201:0] }).
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+Removed 34 unused cells and 23 unused wires.
+<suppressed ~44 debug messages>
+
+4.5. Rerunning OPT passes. (Removed registers in this run.)
+
+4.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+Optimizing module fv_rs_issue_wrap.
+<suppressed ~1 debug messages>
+Optimizing module rs.
+Optimizing module stage_is.
+
+4.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 13 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Finding identical cells in module `\fv_rs_issue_wrap'.
+Computing hashes of 72 cells of `\fv_rs_issue_wrap'.
+Finding duplicate cells in `\fv_rs_issue_wrap'.
+Finding identical cells in module `\rs'.
+Computing hashes of 801 cells of `\rs'.
+Finding duplicate cells in `\rs'.
+Finding identical cells in module `\stage_is'.
+Computing hashes of 574 cells of `\stage_is'.
+Finding duplicate cells in `\stage_is'.
+Removed a total of 0 cells.
+
+4.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+Finding unused cells or wires in module \fv_rs_issue_wrap..
+Finding unused cells or wires in module \rs..
+Finding unused cells or wires in module \stage_is..
+
+4.10. Finished fast OPT passes.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_rs_issue_top'. Setting top module to fv_rs_issue_top.
+
+5.1. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+
+5.2. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+Removed 0 unused modules.
+Module fv_rs_issue_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+6. Executing jny backend.
+
+7. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+Warnings: 67 unique messages, 67 total
+End of script. Logfile hash: 8fae4e50cb, time: 2.63s, user: 2.40s, system: 0.12s, MEM: 289.22 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 49% 2x check (1 sec), 17% 7x opt_clean (0 sec), ...

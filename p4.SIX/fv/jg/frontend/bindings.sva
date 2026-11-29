@@ -1,0 +1,16 @@
+bind stage_fetch v_stage_fetch i_stage_fetch (
+    .clock               (clock),
+    .reset               (reset),
+    .fetch_ctrl          (fetch_ctrl),
+    .fetch_mem_in        (fetch_mem_in),
+    .fetch_mem_grant     (fetch_mem_grant),
+    .bp_update_en        (bp_update_en),
+    .bp_update_pc        (bp_update_pc),
+    .bp_actual_taken     (bp_actual_taken),
+    .bp_actual_target    (bp_actual_target),
+    .bp_update_pred_taken(bp_update_pred_taken),
+    .bp_update_ghr       (bp_update_ghr),
+    .ras_update_tos      (ras_update_tos),
+    .fetch_mem_out       (fetch_mem_out),
+    .fetch_pkt           (fetch_pkt)
+);

@@ -1,0 +1,173 @@
+SBY 17:20:41 [fv/results_2026_11_29/sby_dcache_bmc8] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc8'.
+SBY 17:20:41 [fv/results_2026_11_29/sby_dcache_bmc8] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_dcache_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc8/src/fv_dcache_rtl.v'.
+SBY 17:20:41 [fv/results_2026_11_29/sby_dcache_bmc8] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_dcache_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc8/src/fv_dcache_top.v'.
+SBY 17:20:41 [fv/results_2026_11_29/sby_dcache_bmc8] engine_0: abc bmc3
+SBY 17:20:41 [fv/results_2026_11_29/sby_dcache_bmc8] base: starting process "cd fv/results_2026_11_29/sby_dcache_bmc8/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:20:42 [fv/results_2026_11_29/sby_dcache_bmc8] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [1:0]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7724
+SBY 17:20:42 [fv/results_2026_11_29/sby_dcache_bmc8] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [2]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:557:proc_dlatch$7733
+SBY 17:20:42 [fv/results_2026_11_29/sby_dcache_bmc8] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [31:3]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7736
+SBY 17:20:46 [fv/results_2026_11_29/sby_dcache_bmc8] base: finished (returncode=0)
+SBY 17:20:46 [fv/results_2026_11_29/sby_dcache_bmc8] prep: starting process "cd fv/results_2026_11_29/sby_dcache_bmc8/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:20:47 [fv/results_2026_11_29/sby_dcache_bmc8] prep: finished (returncode=0)
+SBY 17:20:47 [fv/results_2026_11_29/sby_dcache_bmc8] aig: starting process "cd fv/results_2026_11_29/sby_dcache_bmc8/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\reset like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\clock like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [4] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [5] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [6] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [7] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [8] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [9] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [10] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [11] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\sym_line_key [12] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_valid like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [4] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [5] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [6] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [7] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [8] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [9] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [10] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [11] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [12] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [13] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [14] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [15] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [16] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [17] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [18] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [19] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [20] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [21] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [22] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [23] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [24] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [25] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [26] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [27] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [28] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [29] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [30] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_store_data [31] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_rob_tag [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_rd_unsigned like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_mem_size [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_mem_size [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_lsq_idx [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_cmd [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_cmd [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [4] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [5] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [6] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [7] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [8] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [9] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [10] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [11] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [12] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [13] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [14] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\req_addr_lo [15] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_return_tag [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_return_en like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [4] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [5] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [6] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [7] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [8] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [9] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [10] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [11] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [12] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [13] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [14] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [15] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [16] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [17] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [18] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [19] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [20] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [21] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [22] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [23] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [24] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [25] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [26] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [27] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [28] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [29] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [30] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [31] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [32] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [33] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [34] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [35] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [36] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [37] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [38] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [39] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [40] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [41] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [42] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [43] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [44] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [45] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [46] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [47] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [48] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [49] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [50] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [51] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [52] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [53] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [54] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [55] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [56] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [57] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [58] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [59] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [60] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [61] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [62] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_other_data [63] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [0] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [1] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [2] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_alloc_tag [3] like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\mem_accept_req like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating undriven bit fv_dcache_top.\flush like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: Warning: Treating a total of 152 undriven bits in fv_dcache_top like $anyseq.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: ERROR: Design contains 'x' or 'z' bits. Use 'setundef' to replace those constants.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: finished (returncode=1)
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] aig: task failed. ERROR.
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] summary: Elapsed clock time [H:MM:SS (secs)]: 0:02:19 (139)
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] summary: Elapsed process time [H:MM:SS (secs)]: 0:03:28 (208)
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] summary: engine_0 (abc bmc3) did not return a status
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] summary: engine_0 did not produce any traces
+SBY 17:23:00 [fv/results_2026_11_29/sby_dcache_bmc8] DONE (ERROR, rc=16)

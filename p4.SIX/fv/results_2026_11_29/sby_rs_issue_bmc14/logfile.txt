@@ -1,0 +1,810 @@
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_rs_issue_bmc14'.
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_rs_issue_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_rs_issue_bmc14/src/fv_rs_issue_rtl.v'.
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_rs_issue_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_rs_issue_bmc14/src/fv_rs_issue_top.v'.
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: abc bmc3
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: starting process "cd fv/results_2026_11_29/sby_rs_issue_bmc14/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Replacing memory \slot_src2_val with list of registers. See fv_rs_issue_rtl.v:236
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Replacing memory \slot_src1_val with list of registers. See fv_rs_issue_rtl.v:235
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break [2:0]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:559:proc_dlatch$6699
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_3.sv2v_autoblock_4._sv2v_value_on_break [31:3]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:555:proc_dlatch$6718
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.i [3:0]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:559:proc_dlatch$6819
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.i [31:4]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:555:proc_dlatch$6822
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [2:0]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:559:proc_dlatch$7073
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\rs.\sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [31:3]' from process `\rs.$proc$fv_rs_issue_rtl.v:46$449': $auto$proc_dlatch.cc:555:proc_dlatch$7076
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.i [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7087
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.i [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7096
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.i [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7099
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7102
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7105
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[0].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7108
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7111
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7114
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[1].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7117
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7120
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7123
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[2].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7126
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7129
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7132
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[3].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7135
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7138
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7141
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[4].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7144
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7147
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7150
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[5].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7153
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7156
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7159
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[6].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7162
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j [2:0]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7165
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j [3]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:557:proc_dlatch$7168
+SBY 17:21:52 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: Latch inferred for signal `\stage_is.\sv2v_autoblock_3.sv2v_autoblock_4.$for_loop$10[7].sv2v_autoblock_5.j [31:4]' from process `\stage_is.$proc$fv_rs_issue_rtl.v:273$231': $auto$proc_dlatch.cc:555:proc_dlatch$7171
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:559:proc_dlatch$7073 ($dlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[0] --> Q[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [0] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[0] --> Y[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:559:proc_dlatch$7073 ($dlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[1] --> Q[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [1] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[1] --> Y[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:559:proc_dlatch$7073 ($dlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[2] --> Q[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [2] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[2] --> Y[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[0] --> Q[0]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [3] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[3] --> Y[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[1] --> Q[1]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [4] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[4] --> Y[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[2] --> Q[2]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [5] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[5] --> Y[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[3] --> Q[3]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [6] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[6] --> Y[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[4] --> Q[4]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [7] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[7] --> Y[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[5] --> Q[5]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [8] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[8] --> Y[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[6] --> Q[6]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [9] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[9] --> Y[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[7] --> Q[7]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [10] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[10] --> Y[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[8] --> Q[8]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [11] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[11] --> Y[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[9] --> Q[9]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [12] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[12] --> Y[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[10] --> Q[10]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [13] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[13] --> Y[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[11] --> Q[11]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [14] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[14] --> Y[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[12] --> Q[12]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [15] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[15] --> Y[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[13] --> Q[13]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [16] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[16] --> Y[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[14] --> Q[14]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [17] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[17] --> Y[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[15] --> Q[15]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [18] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[18] --> Y[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[16] --> Q[16]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [19] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[19] --> Y[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[17] --> Q[17]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [20] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[20] --> Y[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[18] --> Q[18]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [21] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[21] --> Y[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[19] --> Q[19]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [22] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[22] --> Y[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[20] --> Q[20]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [23] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[23] --> Y[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[21] --> Q[21]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [24] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[24] --> Y[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[22] --> Q[22]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [25] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[25] --> Y[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[23] --> Q[23]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [26] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[26] --> Y[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[24] --> Q[24]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [27] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[27] --> Y[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[25] --> Q[25]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [28] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[28] --> Y[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[26] --> Q[26]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [29] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[29] --> Y[29]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[27] --> Q[27]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [30] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[30] --> Y[30]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: Warning: found logic loop in module rs:
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $auto$proc_dlatch.cc:555:proc_dlatch$7076 ($adlatch) source: fv_rs_issue_rtl.v:46.2-91.5
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: D[28] --> Q[28]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: wire \sv2v_autoblock_2.sv2v_autoblock_5.sv2v_autoblock_6._sv2v_value_on_break [31] source: fv_rs_issue_rtl.v:75.23-75.43
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4234 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4199 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4163 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4127 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4091 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4055 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$4019 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: cell $procmux$3983 ($mux) source: fv_rs_issue_rtl.v:77.10-77.28|fv_rs_issue_rtl.v:77.6-84.9
+SBY 17:21:53 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: A[31] --> Y[31]
+SBY 17:21:54 [fv/results_2026_11_29/sby_rs_issue_bmc14] base: finished (returncode=0)
+SBY 17:21:54 [fv/results_2026_11_29/sby_rs_issue_bmc14] prep: starting process "cd fv/results_2026_11_29/sby_rs_issue_bmc14/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:21:55 [fv/results_2026_11_29/sby_rs_issue_bmc14] prep: finished (returncode=0)
+SBY 17:21:55 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: starting process "cd fv/results_2026_11_29/sby_rs_issue_bmc14/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\reset like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\ex_ready like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_valid like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\flush like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\clock like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\start_watch_slot1 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\start_watch_slot0 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_rdy_1 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_rdy_0 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_rdy_1 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_rdy_0 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_en_1 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\disp_en_0 like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [4] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [5] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [6] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [7] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [8] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [9] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [10] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [11] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [12] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [13] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [14] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [15] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [16] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [17] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [18] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [19] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [20] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [21] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [22] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [23] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [24] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [25] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [26] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [27] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [28] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [29] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [30] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [31] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_valid like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [4] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [5] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [6] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [7] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [8] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [9] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [10] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [11] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [12] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [13] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [14] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [15] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [16] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [17] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [18] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [19] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [20] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [21] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [22] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [23] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [24] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [25] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [26] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [27] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [28] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [29] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [30] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [31] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [0] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [1] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [2] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [3] like $anyseq.
+SBY 17:22:38 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: Warning: Treating a total of 110 undriven bits in fv_rs_issue_top like $anyseq.
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] aig: finished (returncode=0)
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: starting process "cd fv/results_2026_11_29/sby_rs_issue_bmc14; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 14 -v; write_cex -a engine_0/trace.aiw'"
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 14 -v; write_cex -a engine_0/trace.aiw"
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: Warning: The last 4 outputs are interpreted as constraints.
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: Running "bmc3". PI/PO/Reg = 14030/2/198. And =  54567. Lev =   209. ObjNums = 33753.
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: Params: FramesMax = 14. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.06 sec
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 1 + : Var =   19389. Cla =    69090. Conf =      0. Learn =      0.    0 MB   6 MB     0.07 sec
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 2 + : Var =   40622. Cla =   146669. Conf =      0. Learn =      0.    0 MB   9 MB     0.07 sec
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 3 + : Var =   61858. Cla =   224267. Conf =      0. Learn =      0.    1 MB  14 MB     0.08 sec
+SBY 17:22:40 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 4 + : Var =   83094. Cla =   301865. Conf =   1138. Learn =   1136.    1 MB  17 MB     0.26 sec
+SBY 17:22:41 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 5 + : Var =  104330. Cla =   379463. Conf =   4442. Learn =   4432.    1 MB  29 MB     1.25 sec
+SBY 17:22:47 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 6 + : Var =  125566. Cla =   457061. Conf =  15460. Learn =  10163.    1 MB  39 MB     6.28 sec
+SBY 17:23:29 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 7 + : Var =  146802. Cla =   534659. Conf =  87294. Learn =  20729.    1 MB  51 MB    43.44 sec
+SBY 17:26:02 [fv/results_2026_11_29/sby_rs_issue_bmc14] engine_0: 8 + : Var =  168038. Cla =   612257. Conf = 320640. Learn =  39878.    1 MB  76 MB   187.93 sec

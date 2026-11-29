@@ -1,0 +1,15 @@
+======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 6 -v; write_cex -a engine_0/trace.aiw"
+Warning: The last 4 outputs are interpreted as constraints.
+Running "bmc3". PI/PO/Reg = 20795/7/3373. And = 271017. Lev =  4709. ObjNums =101376.
+Params: FramesMax = 6. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.17 sec
+1 + : Var =  101211. Cla =   377077. Conf =      0. Learn =      0.    1 MB  29 MB     0.20 sec
+2 + : Var =  188244. Cla =   709562. Conf =      0. Learn =      0.    1 MB  44 MB     0.23 sec
+3 + : Var =  275294. Cla =  1042127. Conf =     34. Learn =     31.    2 MB  70 MB     0.27 sec
+4 + : Var =  362344. Cla =  1374692. Conf =    413. Learn =    404.    2 MB  85 MB     0.35 sec
+5 + : Var =  449394. Cla =  1707257. Conf =   6262. Learn =   6247.    2 MB 124 MB     1.49 sec
+Runtime:  CNF = 0.2 sec (10.3 %)  UNSAT = 1.2 sec (78.0 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 449394  Used = 252863 (56.27 %)
+Buffs = 27934. Dups = 0.   Hash hits = 36.  Hash misses = 351456.  UniProps = 0.
+No output asserted in 6 frames. Resource limit reached (conf limit 0). Time =     1.52 sec
+Counter-example is not available.

@@ -1,0 +1,19 @@
+SBY 17:11:05 [fv/results_2026_11_29/sby_lsq_COVER_P8] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_lsq_COVER_P8'.
+SBY 17:11:05 [fv/results_2026_11_29/sby_lsq_COVER_P8] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_lsq_cov_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_lsq_COVER_P8/src/fv_lsq_cov_rtl.v'.
+Traceback (most recent call last):
+  File "/opt/homebrew/bin/sby", line 577, in <module>
+    tasks[taskname] = start_task(taskloop, taskname)
+                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/bin/sby", line 529, in start_task
+    task.setup_procs(setupmode, linkmode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/bin/../share/yosys/python3/sby_core.py", line 1465, in setup_procs
+    self.copy_src(linkmode)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/bin/../share/yosys/python3/sby_core.py", line 1078, in copy_src
+    copyfile(srcfile, dstfile)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'fv/results_2026_11_29/fv_lsq_cov_rtl.v'

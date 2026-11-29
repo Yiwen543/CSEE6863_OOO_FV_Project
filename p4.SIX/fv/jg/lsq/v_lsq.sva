@@ -1,0 +1,494 @@
+`include "verilog/sys_defs.svh"
+
+// JasperGold SVA Checker for LSQ.sv (P7/H3, P2/H4, L3, P8 Safety & Fairness Liveness)
+// Bound directly to production LSQ (LQ_SZ=8, SQ_SZ=8).
+module v_lsq (
+    input  logic                       clock,
+    input  logic                       reset,
+    input  logic                       flush,
+
+    input  logic                       lsq_dispatch_en,
+    input  LSQ_DISPATCH_PACKET         dispatch_pkt,
+    input  logic                       lq_full,
+    input  logic                       sq_full,
+    input  logic [$clog2(`LSQ_SZ)-1:0] dispatch_lq_idx,
+    input  logic [$clog2(`LSQ_SZ)-1:0] dispatch_sq_idx,
+
+    input  EX_LSQ_PACKET               ex_lsq_pkt,
+
+    input  logic                       dcache_req_ready,
+    input  logic                       dcache_req_valid,
+    input  DCACHE_REQ_PACKET           dcache_req_pkt,
+    input  DCACHE_RSP_PACKET           dcache_rsp_pkt,
+
+    input  logic                       load_complete_valid,
+    input  logic [$clog2(`ROB_SZ)-1:0] load_complete_tag,
+    input  logic [`XLEN-1:0]           load_complete_value,
+
+    input  logic                       store_retire_en,
+    input  logic [$clog2(`ROB_SZ)-1:0] store_retire_rob_tag,
+
+    input  logic                       sq_empty,
+    input  logic                       sq_has_committed_stores
+);
+    // Symbolic watched 30-bit word address (held constant after reset)
+    logic [29:0] watched_word;
+    logic [3:0][7:0] ref_mem_bytes;
+
+    // Independent mirror of allocated LQ/SQ state & ages (purely from port events)
+    logic        m_lq_valid    [7:0];
+    logic [3:0]  m_lq_rob_tag  [7:0];
+    MEM_SIZE     m_lq_size     [7:0];
+    logic        m_lq_unsigned [7:0];
+    logic        m_lq_addr_rdy [7:0];
+    logic [31:0] m_lq_addr     [7:0];
+    logic [31:0] m_lq_age      [7:0];
+    logic        m_lq_in_dc    [7:0];
+    logic [31:0] m_lq_dc_data  [7:0];
+
+    logic        m_sq_valid    [7:0];
+    logic [3:0]  m_sq_rob_tag  [7:0];
+    MEM_SIZE     m_sq_size     [7:0];
+    logic        m_sq_addr_rdy [7:0];
+    logic [31:0] m_sq_addr     [7:0];
+    logic [31:0] m_sq_data     [7:0];
+    logic        m_sq_retired  [7:0];
+    logic [31:0] m_sq_age      [7:0];
+    logic [31:0] m_age_cnt;
+
+    // P8 watched committed store & Tx1 handover window trackers
+    logic        p8_watch_valid;
+    logic [2:0]  p8_watch_sq_idx;
+    logic        p8_watch_was_blocked;
+    logic [3:0]  p8_wait_rdy_cnt;
+    logic        tx1_handover_active;
+    logic [31:0] tx1_store_age;
+    logic [3:0]  tx1_store_bmask;
+    logic [3:0][7:0] tx1_pre_mem_bytes;
+
+    function automatic logic [31:0] ref_extract_word(
+        input logic [3:0][7:0] wbytes, input logic [1:0] off, input MEM_SIZE msz, input logic rd_u
+    );
+        logic [7:0]  b;
+        logic [15:0] h;
+        begin
+            b = wbytes[off];
+            h = off[1] ? {wbytes[3], wbytes[2]} : {wbytes[1], wbytes[0]};
+            case (msz)
+                BYTE:    ref_extract_word = rd_u ? {24'b0, b} : {{24{b[7]}}, b};
+                HALF:    ref_extract_word = rd_u ? {16'b0, h} : {{16{h[15]}}, h};
+                default: ref_extract_word = {wbytes[3], wbytes[2], wbytes[1], wbytes[0]};
+            endcase
+        end
+    endfunction
+
+    function automatic logic [3:0] ref_bmask(input logic [1:0] off, input MEM_SIZE msz);
+        case (msz)
+            BYTE:    ref_bmask = 4'b0001 << off;
+            HALF:    ref_bmask = off[1] ? 4'b1100 : 4'b0011;
+            default: ref_bmask = 4'b1111;
+        endcase
+    endfunction
+
+    wire dc_accept       = dcache_req_valid && dcache_req_ready;
+    wire dc_accept_load  = dc_accept && (dcache_req_pkt.command == BUS_LOAD);
+    wire dc_accept_store = dc_accept && (dcache_req_pkt.command == BUS_STORE);
+    wire [2:0] dc_sq_idx = dcache_req_pkt.lsq_idx[2:0];
+    wire [2:0] rsp_lq_idx = dcache_rsp_pkt.lsq_idx[2:0];
+
+    wire same_cycle_hit_rsp = dcache_rsp_pkt.valid && dc_accept_load &&
+                              (dcache_rsp_pkt.lsq_idx == dcache_req_pkt.lsq_idx) &&
+                              (dcache_rsp_pkt.rob_tag == dcache_req_pkt.rob_tag);
+    wire delayed_rsp_fire   = dcache_rsp_pkt.valid && !same_cycle_hit_rsp;
+
+    logic        m_has_unretired_sq, m_has_committed_sq;
+    logic [2:0]  m_oldest_unret_idx;
+    logic [31:0] m_oldest_unret_age;
+    always_comb begin
+        m_has_unretired_sq = 1'b0;
+        m_oldest_unret_idx = 3'd0;
+        m_oldest_unret_age = 32'hffff_ffff;
+        m_has_committed_sq = 1'b0;
+        for (int i = 0; i < 8; i++) begin
+            if (m_sq_valid[i] && !m_sq_retired[i]) begin
+                if (!m_has_unretired_sq || (m_sq_age[i] < m_oldest_unret_age)) begin
+                    m_has_unretired_sq = 1'b1;
+                    m_oldest_unret_idx = i[2:0];
+                    m_oldest_unret_age = m_sq_age[i];
+                end
+            end
+            if (m_sq_valid[i] && m_sq_retired[i]) m_has_committed_sq = 1'b1;
+        end
+    end
+
+    logic        comp_lq_found;
+    logic [3:0]  comp_lq_cnt;
+    logic [2:0]  comp_lq_idx;
+    logic [3:0][7:0] golden_bytes;
+    logic [31:0] golden_byte_age [3:0];
+    logic [3:0]  golden_byte_from_sq;
+    logic [3:0]  older_overlap_store_cnt, older_distinct_val_overlap_cnt;
+    logic        older_overlap_data_diff;
+    logic [7:0]  older_first_ovl_byte;
+
+    always_comb begin
+        logic [3:0] sm, lm;
+        logic [3:0][7:0] sb;
+        sm = 4'b0000; lm = 4'b0000; sb = '0;
+        comp_lq_found = 1'b0;
+        comp_lq_cnt   = 4'd0;
+        comp_lq_idx   = 3'd0;
+        older_overlap_store_cnt        = 4'd0;
+        older_distinct_val_overlap_cnt = 4'd0;
+        older_overlap_data_diff        = 1'b0;
+        older_first_ovl_byte           = 8'h00;
+
+        if (load_complete_valid) begin
+            for (int i = 0; i < 8; i++) begin
+                if (m_lq_valid[i] && (m_lq_rob_tag[i] == load_complete_tag)) begin
+                    comp_lq_cnt = comp_lq_cnt + 4'd1;
+                    if (!comp_lq_found) begin
+                        comp_lq_found = 1'b1;
+                        comp_lq_idx   = i[2:0];
+                    end
+                end
+            end
+        end
+
+        for (int b = 0; b < 4; b++) begin
+            golden_bytes[b]        = ref_mem_bytes[b];
+            golden_byte_age[b]     = 32'd0;
+            golden_byte_from_sq[b] = 1'b0;
+        end
+
+        if (comp_lq_found && m_lq_addr_rdy[comp_lq_idx] && (m_lq_addr[comp_lq_idx][31:2] == watched_word)) begin
+            lm = ref_bmask(m_lq_addr[comp_lq_idx][1:0], m_lq_size[comp_lq_idx]);
+            for (int s = 0; s < 8; s++) begin
+                sm = 4'b0000; sb = '0;
+                if (m_sq_valid[s] && m_sq_addr_rdy[s] &&
+                    (m_sq_age[s] < m_lq_age[comp_lq_idx]) &&
+                    (m_sq_addr[s][31:2] == watched_word)) begin
+                    sm = ref_bmask(m_sq_addr[s][1:0], m_sq_size[s]);
+                    if ((sm & lm) != 4'b0000) begin
+                        if (older_overlap_store_cnt == 4'd0)
+                            older_first_ovl_byte = m_sq_data[s][7:0];
+                        else if (m_sq_data[s][7:0] != older_first_ovl_byte)
+                            older_overlap_data_diff = 1'b1;
+                        older_overlap_store_cnt = older_overlap_store_cnt + 4'd1;
+                        if (m_sq_data[s][7:0] != 8'h00 && m_sq_data[s][7:0] != 8'h44)
+                            older_distinct_val_overlap_cnt = older_distinct_val_overlap_cnt + 4'd1;
+                    end
+                    case (m_sq_size[s])
+                        BYTE: sb[m_sq_addr[s][1:0]] = m_sq_data[s][7:0];
+                        HALF: if (m_sq_addr[s][1]) begin sb[2]=m_sq_data[s][7:0]; sb[3]=m_sq_data[s][15:8]; end
+                              else                 begin sb[0]=m_sq_data[s][7:0]; sb[1]=m_sq_data[s][15:8]; end
+                        default: begin sb[0]=m_sq_data[s][7:0]; sb[1]=m_sq_data[s][15:8]; sb[2]=m_sq_data[s][23:16]; sb[3]=m_sq_data[s][31:24]; end
+                    endcase
+                    for (int b = 0; b < 4; b++) begin
+                        if (sm[b] && (!golden_byte_from_sq[b] || (m_sq_age[s] > golden_byte_age[b]))) begin
+                            golden_byte_from_sq[b] = 1'b1;
+                            golden_byte_age[b]     = m_sq_age[s];
+                            golden_bytes[b]        = sb[b];
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    wire [31:0] golden_load_val = ref_extract_word(
+        golden_bytes, m_lq_addr[comp_lq_idx][1:0], m_lq_size[comp_lq_idx], m_lq_unsigned[comp_lq_idx]);
+
+    logic rob_tag_in_use;
+    always_comb begin
+        rob_tag_in_use = 1'b0;
+        for (int i = 0; i < 8; i++) begin
+            if (m_lq_valid[i] && (m_lq_rob_tag[i] == dispatch_pkt.rob_tag)) rob_tag_in_use = 1'b1;
+            if (m_sq_valid[i] && !m_sq_retired[i] && (m_sq_rob_tag[i] == dispatch_pkt.rob_tag)) rob_tag_in_use = 1'b1;
+        end
+    end
+
+    logic [3:0][7:0] next_ref_mem_bytes;
+    always_comb begin
+        next_ref_mem_bytes = ref_mem_bytes;
+        if (dc_accept_store && (dcache_req_pkt.addr[31:2] == watched_word)) begin
+            case (dcache_req_pkt.mem_size)
+                BYTE: next_ref_mem_bytes[dcache_req_pkt.addr[1:0]] = dcache_req_pkt.store_data[7:0];
+                HALF: if (dcache_req_pkt.addr[1]) begin next_ref_mem_bytes[2]=dcache_req_pkt.store_data[7:0]; next_ref_mem_bytes[3]=dcache_req_pkt.store_data[15:8]; end
+                      else                        begin next_ref_mem_bytes[0]=dcache_req_pkt.store_data[7:0]; next_ref_mem_bytes[1]=dcache_req_pkt.store_data[15:8]; end
+                default: begin next_ref_mem_bytes[0]=dcache_req_pkt.store_data[7:0]; next_ref_mem_bytes[1]=dcache_req_pkt.store_data[15:8]; next_ref_mem_bytes[2]=dcache_req_pkt.store_data[23:16]; next_ref_mem_bytes[3]=dcache_req_pkt.store_data[31:24]; end
+            endcase
+        end
+    end
+
+    wire [31:0] dc_expected_hit_val = ref_extract_word(
+        ref_mem_bytes, dcache_req_pkt.addr[1:0], dcache_req_pkt.mem_size, dcache_req_pkt.rd_unsigned);
+    wire sq_drain_slot_open = dcache_req_ready &&
+                              !(dcache_req_valid && (dcache_req_pkt.command == BUS_LOAD)) &&
+                              !(load_complete_valid && !dcache_rsp_pkt.valid);
+
+    always_ff @(posedge clock) begin
+        if (reset) begin
+            ref_mem_bytes        <= {8'h11, 8'h22, 8'h33, 8'h44};
+            m_age_cnt            <= 32'd0;
+            p8_watch_valid       <= 1'b0;
+            p8_watch_sq_idx      <= 3'd0;
+            p8_watch_was_blocked <= 1'b0;
+            p8_wait_rdy_cnt      <= 4'd0;
+            tx1_handover_active  <= 1'b0;
+            tx1_store_age        <= 32'd0;
+            tx1_store_bmask      <= 4'b0;
+            tx1_pre_mem_bytes    <= {8'h11, 8'h22, 8'h33, 8'h44};
+            for (int i = 0; i < 8; i++) begin
+                m_lq_valid[i] <= 1'b0; m_lq_rob_tag[i] <= 4'd0; m_lq_size[i] <= WORD;
+                m_lq_unsigned[i] <= 1'b0; m_lq_addr_rdy[i] <= 1'b0; m_lq_addr[i] <= 32'd0;
+                m_lq_age[i] <= 32'd0; m_lq_in_dc[i] <= 1'b0; m_lq_dc_data[i] <= 32'd0;
+                m_sq_valid[i] <= 1'b0; m_sq_rob_tag[i] <= 4'd0; m_sq_size[i] <= WORD;
+                m_sq_addr_rdy[i] <= 1'b0; m_sq_addr[i] <= 32'd0; m_sq_data[i] <= 32'd0;
+                m_sq_retired[i] <= 1'b0; m_sq_age[i] <= 32'd0;
+            end
+        end else begin
+            if (store_retire_en && m_has_unretired_sq) begin
+                m_sq_retired[m_oldest_unret_idx] <= 1'b1;
+                if (!p8_watch_valid) begin
+                    p8_watch_valid <= 1'b1; p8_watch_sq_idx <= m_oldest_unret_idx;
+                    p8_watch_was_blocked <= 1'b0; p8_wait_rdy_cnt <= 4'd0;
+                end
+            end
+            if (ex_lsq_pkt.valid && !flush) begin
+                if (ex_lsq_pkt.lsq_idx < 4'd8) begin
+                    m_lq_addr_rdy[ex_lsq_pkt.lsq_idx[2:0]] <= 1'b1;
+                    m_lq_addr[ex_lsq_pkt.lsq_idx[2:0]]     <= ex_lsq_pkt.addr;
+                end else begin
+                    m_sq_addr_rdy[ex_lsq_pkt.lsq_idx[2:0]] <= 1'b1;
+                    m_sq_addr[ex_lsq_pkt.lsq_idx[2:0]]     <= ex_lsq_pkt.addr;
+                    m_sq_data[ex_lsq_pkt.lsq_idx[2:0]]     <= ex_lsq_pkt.store_data;
+                end
+            end
+            if (lsq_dispatch_en && !flush) begin
+                if (dispatch_pkt.is_load) begin
+                    m_lq_valid[dispatch_lq_idx[2:0]] <= 1'b1;
+                    m_lq_rob_tag[dispatch_lq_idx[2:0]] <= dispatch_pkt.rob_tag;
+                    m_lq_size[dispatch_lq_idx[2:0]] <= dispatch_pkt.mem_size;
+                    m_lq_unsigned[dispatch_lq_idx[2:0]] <= dispatch_pkt.rd_unsigned;
+                    m_lq_addr_rdy[dispatch_lq_idx[2:0]] <= 1'b0;
+                    m_lq_age[dispatch_lq_idx[2:0]] <= m_age_cnt;
+                    m_lq_in_dc[dispatch_lq_idx[2:0]] <= 1'b0;
+                    m_age_cnt <= m_age_cnt + 32'd1;
+                end else if (dispatch_pkt.is_store) begin
+                    m_sq_valid[dispatch_sq_idx[2:0]] <= 1'b1;
+                    m_sq_rob_tag[dispatch_sq_idx[2:0]] <= dispatch_pkt.rob_tag;
+                    m_sq_size[dispatch_sq_idx[2:0]] <= dispatch_pkt.mem_size;
+                    m_sq_addr_rdy[dispatch_sq_idx[2:0]] <= 1'b0;
+                    m_sq_retired[dispatch_sq_idx[2:0]] <= 1'b0;
+                    m_sq_age[dispatch_sq_idx[2:0]] <= m_age_cnt;
+                    m_age_cnt <= m_age_cnt + 32'd1;
+                end
+            end
+            if (dc_accept_store) begin
+                ref_mem_bytes <= next_ref_mem_bytes;
+                m_sq_valid[dc_sq_idx] <= 1'b0;
+                if (dcache_req_pkt.addr[31:2] == watched_word && (next_ref_mem_bytes != ref_mem_bytes)) begin
+                    tx1_handover_active <= 1'b1;
+                    tx1_store_age <= m_sq_age[dc_sq_idx];
+                    tx1_store_bmask <= ref_bmask(dcache_req_pkt.addr[1:0], dcache_req_pkt.mem_size);
+                    tx1_pre_mem_bytes <= ref_mem_bytes;
+                end
+            end else if (tx1_handover_active && dcache_req_ready) begin
+                tx1_handover_active <= 1'b0;
+            end
+            if (p8_watch_valid) begin
+                if (dc_accept_store && (dc_sq_idx == p8_watch_sq_idx)) p8_watch_valid <= 1'b0;
+                else begin
+                    if (!dcache_req_ready) p8_watch_was_blocked <= 1'b1;
+                    if (sq_drain_slot_open && (p8_wait_rdy_cnt < 4'd15)) p8_wait_rdy_cnt <= p8_wait_rdy_cnt + 4'd1;
+                end
+            end
+            if (dc_accept_load && !same_cycle_hit_rsp) begin
+                m_lq_in_dc[dcache_req_pkt.lsq_idx[2:0]]   <= 1'b1;
+                m_lq_dc_data[dcache_req_pkt.lsq_idx[2:0]] <= dc_expected_hit_val;
+            end
+            if (delayed_rsp_fire) m_lq_in_dc[rsp_lq_idx] <= 1'b0;
+            if (load_complete_valid && comp_lq_found) begin
+                m_lq_valid[comp_lq_idx] <= 1'b0;
+                m_lq_in_dc[comp_lq_idx] <= 1'b0;
+            end
+            if (flush) begin
+                for (int i = 0; i < 8; i++) begin
+                    m_lq_valid[i] <= 1'b0; m_lq_in_dc[i] <= 1'b0;
+                    if (!(m_sq_valid[i] &&
+                          (m_sq_retired[i] || (store_retire_en && m_has_unretired_sq && (i[2:0] == m_oldest_unret_idx))) &&
+                          !(dc_accept_store && (i[2:0] == dc_sq_idx)))) begin
+                        m_sq_valid[i] <= 1'b0;
+                    end
+                end
+            end
+        end
+    end
+
+    // =========================================================================
+    // Environment Assumptions (Upstream stage_id / EX / ROB / dcache.sv Contract)
+    // =========================================================================
+    asm_watched_word_stable:
+        assume property (@(posedge clock) disable iff (reset) $stable(watched_word));
+
+    asm_dispatch_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            lsq_dispatch_en |-> (
+                dispatch_pkt.valid &&
+                (dispatch_pkt.is_load ^ dispatch_pkt.is_store) &&
+                !lq_full && !sq_full && !flush && !rob_tag_in_use &&
+                ((dispatch_pkt.mem_size == BYTE) || (dispatch_pkt.mem_size == HALF) || (dispatch_pkt.mem_size == WORD))
+            )
+        );
+
+    asm_ex_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            ex_lsq_pkt.valid |-> (
+                ((ex_lsq_pkt.lsq_idx < 4'd8) && m_lq_valid[ex_lsq_pkt.lsq_idx[2:0]] &&
+                 !m_lq_addr_rdy[ex_lsq_pkt.lsq_idx[2:0]] && (m_lq_rob_tag[ex_lsq_pkt.lsq_idx[2:0]] == ex_lsq_pkt.rob_tag) &&
+                 ((m_lq_size[ex_lsq_pkt.lsq_idx[2:0]] == BYTE) ||
+                  (m_lq_size[ex_lsq_pkt.lsq_idx[2:0]] == HALF && ex_lsq_pkt.addr[0] == 1'b0) ||
+                  (m_lq_size[ex_lsq_pkt.lsq_idx[2:0]] == WORD && ex_lsq_pkt.addr[1:0] == 2'b00))) ||
+                ((ex_lsq_pkt.lsq_idx >= 4'd8) && m_sq_valid[ex_lsq_pkt.lsq_idx[2:0]] &&
+                 !m_sq_addr_rdy[ex_lsq_pkt.lsq_idx[2:0]] && (m_sq_rob_tag[ex_lsq_pkt.lsq_idx[2:0]] == ex_lsq_pkt.rob_tag) &&
+                 ((m_sq_size[ex_lsq_pkt.lsq_idx[2:0]] == BYTE) ||
+                  (m_sq_size[ex_lsq_pkt.lsq_idx[2:0]] == HALF && ex_lsq_pkt.addr[0] == 1'b0) ||
+                  (m_sq_size[ex_lsq_pkt.lsq_idx[2:0]] == WORD && ex_lsq_pkt.addr[1:0] == 2'b00)))
+            )
+        );
+
+    // In-order ROB retirement contract (A_ROB_INORDER_STORE_RETIRE):
+    // A store cannot retire from the ROB while any older load is still live/incomplete in LQ
+    logic has_older_lq_than_retire_sq;
+    always_comb begin
+        integer i;
+        i = 0;
+        has_older_lq_than_retire_sq = 1'b0;
+        if (m_has_unretired_sq) begin
+            for (i = 0; i < 8; i = i + 1) begin
+                if (m_lq_valid[i] && (m_lq_age[i] < m_sq_age[m_oldest_unret_idx])) begin
+                    has_older_lq_than_retire_sq = 1'b1;
+                end
+            end
+        end
+    end
+
+    asm_retire_legal:
+        assume property (@(posedge clock) disable iff (reset)
+            store_retire_en |-> (m_has_unretired_sq &&
+                                 m_sq_addr_rdy[m_oldest_unret_idx] &&
+                                 !has_older_lq_than_retire_sq &&
+                                 (store_retire_rob_tag == m_sq_rob_tag[m_oldest_unret_idx]))
+        );
+
+    // D-Cache response coherence contract (discharged on dcache.sv in fv/jg/dcache)
+    asm_dcache_rsp_protocol:
+        assume property (@(posedge clock) disable iff (reset)
+            dcache_rsp_pkt.valid |-> (
+                (same_cycle_hit_rsp && ((dcache_req_pkt.addr[31:2] != watched_word) || (dcache_rsp_pkt.load_data == dc_expected_hit_val))) ||
+                (!same_cycle_hit_rsp && (dcache_rsp_pkt.lsq_idx < 4'd8) && m_lq_in_dc[rsp_lq_idx] &&
+                 (dcache_rsp_pkt.rob_tag == m_lq_rob_tag[rsp_lq_idx]) &&
+                 !(dcache_req_valid && (dcache_req_pkt.command == BUS_LOAD) && dcache_req_ready) &&
+                 ((m_lq_addr[rsp_lq_idx][31:2] != watched_word) || (dcache_rsp_pkt.load_data == m_lq_dc_data[rsp_lq_idx])))
+            )
+        );
+
+`ifdef CHECK_P8_LIVENESS
+    // Explicit external service fairness ONLY for the P8 liveness task:
+    // Both dcache_req_ready AND store-drain arbitration availability recur infinitely often
+    // (NOTE: LSQ.sv prioritizes speculative loads over committed stores; without
+    //  !load_candidate_valid fairness or finite ROB load bound, naive dcache_req_ready fairness
+    //  alone allows load-over-store starvation!)
+    asm_p8_fair_drain_slot:
+        assume property (@(posedge clock) disable iff (reset)
+            s_eventually sq_drain_slot_open
+        );
+`endif
+
+    // =========================================================================
+    // Safety & Liveness Assertions
+    // =========================================================================
+    a_p7_load_comp_unique_live:
+        assert property (@(posedge clock) disable iff (reset)
+            load_complete_valid |-> ((comp_lq_cnt == 4'd1) && m_lq_addr_rdy[comp_lq_idx])
+        );
+
+    a_p7_byte_lane_exact:
+        assert property (@(posedge clock) disable iff (reset)
+            (load_complete_valid && (comp_lq_cnt == 4'd1) && (m_lq_addr[comp_lq_idx][31:2] == watched_word))
+            |-> (load_complete_value == golden_load_val)
+        );
+
+    a_l3_no_store_dup:
+        assert property (@(posedge clock) disable iff (reset)
+            dc_accept_store |-> m_sq_valid[dc_sq_idx]
+        );
+
+    a_no_spec_store_to_dcache:
+        assert property (@(posedge clock) disable iff (reset)
+            dc_accept_store |-> (m_sq_valid[dc_sq_idx] && m_sq_retired[dc_sq_idx])
+        );
+
+    a_p2_h4_committed_store_flag:
+        assert property (@(posedge clock) disable iff (reset)
+            sq_has_committed_stores == m_has_committed_sq
+        );
+
+    a_p8_watched_store_not_lost:
+        assert property (@(posedge clock) disable iff (reset)
+            p8_watch_valid |-> sq_has_committed_stores
+        );
+
+    a_p8_bounded_drain_8_open_slots:
+        assert property (@(posedge clock) disable iff (reset)
+            p8_watch_valid |-> (p8_wait_rdy_cnt < 4'd8)
+        );
+
+`ifdef CHECK_P8_LIVENESS
+    a_p8_eventual_drain:
+        assert property (@(posedge clock) disable iff (reset)
+            p8_watch_valid |-> s_eventually (dc_accept_store && (dc_sq_idx == p8_watch_sq_idx))
+        );
+`endif
+
+    // =========================================================================
+    // Discriminative Covers
+    // =========================================================================
+    wire [31:0] tx1_pre_load_val = ref_extract_word(
+        tx1_pre_mem_bytes, m_lq_addr[comp_lq_idx][1:0], m_lq_size[comp_lq_idx], m_lq_unsigned[comp_lq_idx]);
+    wire [31:0] cur_mem_load_val = ref_extract_word(
+        ref_mem_bytes, m_lq_addr[comp_lq_idx][1:0], m_lq_size[comp_lq_idx], m_lq_unsigned[comp_lq_idx]);
+
+    c_tx1_handover_load:
+        cover property (@(posedge clock) disable iff (reset)
+            tx1_handover_active && load_complete_valid && (comp_lq_cnt == 4'd1) &&
+            (m_lq_addr[comp_lq_idx][31:2] == watched_word) && (m_lq_age[comp_lq_idx] > tx1_store_age) &&
+            ((ref_bmask(m_lq_addr[comp_lq_idx][1:0], m_lq_size[comp_lq_idx]) & tx1_store_bmask) != 4'b0) &&
+            (load_complete_value == golden_load_val) && (load_complete_value != tx1_pre_load_val)
+        );
+
+    c_tx2a_two_stores_fwd:
+        cover property (@(posedge clock) disable iff (reset)
+            load_complete_valid && (comp_lq_cnt == 4'd1) &&
+            (m_lq_addr[comp_lq_idx][31:2] == watched_word) && !dcache_rsp_pkt.valid &&
+            (older_overlap_store_cnt >= 4'd2) && older_overlap_data_diff &&
+            (older_distinct_val_overlap_cnt >= 4'd2) &&
+            (load_complete_value == golden_load_val) && (load_complete_value != cur_mem_load_val)
+        );
+
+    c_p8_blocked_then_drained:
+        cover property (@(posedge clock) disable iff (reset)
+            p8_watch_valid && p8_watch_was_blocked && dc_accept_store && (dc_sq_idx == p8_watch_sq_idx)
+        );
+
+    c_flush_with_store_retire:
+        cover property (@(posedge clock) disable iff (reset)
+            flush && store_retire_en && m_has_unretired_sq
+        );
+
+    c_store_during_load_rsp:
+        cover property (@(posedge clock) disable iff (reset)
+            delayed_rsp_fire && dc_accept_store
+        );
+endmodule

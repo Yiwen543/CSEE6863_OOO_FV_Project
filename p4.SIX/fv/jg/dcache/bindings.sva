@@ -1,0 +1,17 @@
+// Bind v_dcache checker directly to dcache (with victim_cache inside)
+bind dcache v_dcache i_dcache (
+    .clock              (clock),
+    .reset              (reset),
+    .flush              (flush),
+    .req_valid          (req_valid),
+    .req                (req),
+    .req_ready          (req_ready),
+    .rsp                (rsp),
+    .Dmem2proc_response (Dmem2proc_response),
+    .Dmem2proc_data     (Dmem2proc_data),
+    .Dmem2proc_tag      (Dmem2proc_tag),
+    .proc2Dmem_command  (proc2Dmem_command),
+    .proc2Dmem_addr     (proc2Dmem_addr),
+    .proc2Dmem_data     (proc2Dmem_data),
+    .store_pending      (store_pending)
+);

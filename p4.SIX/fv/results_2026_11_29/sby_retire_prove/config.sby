@@ -1,0 +1,16 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal fv_retire_rtl.v
+read_verilog -formal fv_retire_top.v
+prep -top fv_retire_top -flatten
+stat
+
+[files]
+fv/results_2026_11_29/fv_retire_rtl.v
+fv/formal/fv_retire_top.v

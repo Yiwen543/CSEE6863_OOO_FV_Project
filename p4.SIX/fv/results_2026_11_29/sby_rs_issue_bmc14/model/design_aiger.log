@@ -1,0 +1,1126 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+
+-- Executing script file `design_aiger.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fv_rs_issue_top'. Setting top module to fv_rs_issue_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+
+2.2. Analyzing design hierarchy..
+Top module:  \fv_rs_issue_top
+Used module:     \fv_rs_issue_wrap
+Used module:         \stage_is
+Used module:         \rs
+Removed 0 unused modules.
+Module fv_rs_issue_top directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module fv_rs_issue_wrap.
+Deleting now unused module rs.
+Deleting now unused module stage_is.
+<suppressed ~3 debug messages>
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+<suppressed ~265 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 1528 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 1476 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 1442 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 1410 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+<suppressed ~352 debug messages>
+Removed a total of 118 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_rs_issue_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4025: $flatten\u_wrap.\u_rs.$29\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$29\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4061: $flatten\u_wrap.\u_rs.$27\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$27\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4097: $flatten\u_wrap.\u_rs.$25\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$25\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4133: $flatten\u_wrap.\u_rs.$23\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$23\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4169: $flatten\u_wrap.\u_rs.$21\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$21\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4205: $flatten\u_wrap.\u_rs.$19\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$19\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4240: $flatten\u_wrap.\u_rs.$17\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$17\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4284: $flatten\u_wrap.\u_rs.$13\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$13\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4305: $flatten\u_wrap.\u_rs.$11\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$11\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4326: $flatten\u_wrap.\u_rs.$9\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$9\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4347: $flatten\u_wrap.\u_rs.$7\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$7\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4368: $flatten\u_wrap.\u_rs.$5\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$5\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4389: $flatten\u_wrap.\u_rs.$3\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$3\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+      Replacing known input bits on port B of cell $flatten\u_wrap.\u_rs.$procmux$4410: $flatten\u_wrap.\u_rs.$1\sv2v_autoblock_2._sv2v_jump[1:0] -> { 1'1 $flatten\u_wrap.\u_rs.$1\sv2v_autoblock_2._sv2v_jump[1:0] [0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~709 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4002:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$32\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$32\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$32\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4038:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$30\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$30\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$30\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4074:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$28\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$28\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$28\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4110:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$26\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$26\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$26\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4146:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$24\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$24\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$24\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4182:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$22\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$22\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$22\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4218:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$20\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$20\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$20\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4270:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$16\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$16\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$16\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4291:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$14\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$14\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$14\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4312:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$12\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$12\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$12\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4333:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$10\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$10\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$10\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4354:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$8\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$8\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$8\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4375:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$6\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$6\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$6\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4381:
+      Old ports: A={ 2'00 $flatten\u_wrap.\u_rs.$3\free_idx_0[2:0] }, B=3'010, Y=$flatten\u_wrap.\u_rs.$6\free_idx_0[2:0]
+      New ports: A={ 1'0 $flatten\u_wrap.\u_rs.$3\free_idx_0[2:0] }, B=2'10, Y=$flatten\u_wrap.\u_rs.$6\free_idx_0[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$6\free_idx_0[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4396:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$4\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$4\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$4\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4417:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_wrap.\u_rs.$1\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wrap.\u_rs.$1\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$1\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_is.$procmux$5481:
+      Old ports: A={ 2'00 $flatten\u_wrap.\u_is.$3\issue_idx[2:0] }, B=3'010, Y=$flatten\u_wrap.\u_is.$4\issue_idx[2:0]
+      New ports: A={ 1'0 $flatten\u_wrap.\u_is.$logic_and$fv_rs_issue_rtl.v:292$271_Y }, B=2'10, Y=$flatten\u_wrap.\u_is.$4\issue_idx[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_is.$4\issue_idx[2:0] [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4392:
+      Old ports: A=$flatten\u_wrap.\u_rs.$6\free_idx_0[2:0], B={ 2'00 $flatten\u_wrap.\u_rs.$3\free_idx_0[2:0] }, Y=$flatten\u_wrap.\u_rs.$5\free_idx_0[2:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$6\free_idx_0[2:0] [1:0], B={ 1'0 $flatten\u_wrap.\u_rs.$3\free_idx_0[2:0] }, Y=$flatten\u_wrap.\u_rs.$5\free_idx_0[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$5\free_idx_0[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4410:
+      Old ports: A=$flatten\u_wrap.\u_rs.$4\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$1\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$3\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$4\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$3\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$3\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_is.$procmux$5301:
+      Old ports: A=$flatten\u_wrap.\u_is.$4\issue_idx[2:0], B=3'011, Y=$flatten\u_wrap.\u_is.$5\issue_idx[2:0]
+      New ports: A=$flatten\u_wrap.\u_is.$4\issue_idx[2:0] [1:0], B=2'11, Y=$flatten\u_wrap.\u_is.$5\issue_idx[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_is.$5\issue_idx[2:0] [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4360:
+      Old ports: A=$flatten\u_wrap.\u_rs.$5\free_idx_0[2:0], B=3'011, Y=$flatten\u_wrap.\u_rs.$8\free_idx_0[2:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$5\free_idx_0[2:0] [1:0], B=2'11, Y=$flatten\u_wrap.\u_rs.$8\free_idx_0[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$8\free_idx_0[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4389:
+      Old ports: A=$flatten\u_wrap.\u_rs.$6\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$3\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$5\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$6\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$5\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$5\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4368:
+      Old ports: A=$flatten\u_wrap.\u_rs.$8\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$5\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$7\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$8\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$7\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$7\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4371:
+      Old ports: A=$flatten\u_wrap.\u_rs.$8\free_idx_0[2:0], B=$flatten\u_wrap.\u_rs.$5\free_idx_0[2:0], Y=$flatten\u_wrap.\u_rs.$7\free_idx_0[2:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$8\free_idx_0[2:0] [1:0], B=$flatten\u_wrap.\u_rs.$5\free_idx_0[2:0] [1:0], Y=$flatten\u_wrap.\u_rs.$7\free_idx_0[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$7\free_idx_0[2:0] [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4347:
+      Old ports: A=$flatten\u_wrap.\u_rs.$10\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$7\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$9\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$10\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$9\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$9\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4326:
+      Old ports: A=$flatten\u_wrap.\u_rs.$12\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$9\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$11\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$12\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$11\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$11\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4305:
+      Old ports: A=$flatten\u_wrap.\u_rs.$14\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$11\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$13\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$14\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$13\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$13\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4284:
+      Old ports: A=$flatten\u_wrap.\u_rs.$16\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$13\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$15\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$16\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$15\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$15\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4263:
+      Old ports: A=$flatten\u_wrap.\u_rs.$15\sv2v_autoblock_2._sv2v_jump[1:0], B=2'00, Y=$flatten\u_wrap.\u_rs.$17\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$15\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'0, Y=$flatten\u_wrap.\u_rs.$17\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$17\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4240:
+      Old ports: A=$flatten\u_wrap.\u_rs.$20\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$17\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$19\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$20\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$19\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$19\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4205:
+      Old ports: A=$flatten\u_wrap.\u_rs.$22\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$19\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$21\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$22\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$21\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$21\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4169:
+      Old ports: A=$flatten\u_wrap.\u_rs.$24\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$21\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$23\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$24\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$23\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$23\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4133:
+      Old ports: A=$flatten\u_wrap.\u_rs.$26\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$23\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$25\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$26\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$25\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$25\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4097:
+      Old ports: A=$flatten\u_wrap.\u_rs.$28\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$25\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$27\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$28\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$27\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$27\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4061:
+      Old ports: A=$flatten\u_wrap.\u_rs.$30\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$27\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$29\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$30\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$29\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$29\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4025:
+      Old ports: A=$flatten\u_wrap.\u_rs.$32\sv2v_autoblock_2._sv2v_jump[1:0], B={ 1'1 $flatten\u_wrap.\u_rs.$29\sv2v_autoblock_2._sv2v_jump[1:0] [0] }, Y=$flatten\u_wrap.\u_rs.$31\sv2v_autoblock_2._sv2v_jump[1:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$32\sv2v_autoblock_2._sv2v_jump[1:0] [1], B=1'1, Y=$flatten\u_wrap.\u_rs.$31\sv2v_autoblock_2._sv2v_jump[1:0] [1]
+      New connections: $flatten\u_wrap.\u_rs.$31\sv2v_autoblock_2._sv2v_jump[1:0] [0] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+Performed a total of 36 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 1410 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1730 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1718
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1726
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1757 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1690
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1698
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1784 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1662
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1670
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1811 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1634
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1642
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1838 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1606
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1614
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1865 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1578
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1586
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1892 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1550
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1558
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$1919 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:184$1522
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:186$1530
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2282 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1336
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1344
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2309 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1311
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1319
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2336 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1286
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1294
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2363 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1261
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1269
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2390 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1236
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1244
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2417 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1211
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1219
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2444 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1186
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1194
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_wrap.\u_rs.$procmux$2471 in front of them:
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:156$1161
+        $flatten\u_wrap.\u_rs.$or$fv_rs_issue_rtl.v:158$1169
+
+6.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 20 unused cells and 206 unused wires.
+<suppressed ~27 debug messages>
+
+6.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+<suppressed ~52 debug messages>
+
+6.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_rs_issue_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~635 debug messages>
+
+6.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4155:
+      Old ports: A=$flatten\u_wrap.\u_rs.$4\free_idx_1[2:0], B=3'010, Y=$flatten\u_wrap.\u_rs.$7\free_idx_1[2:0]
+      New ports: A={ 1'0 $flatten\u_wrap.\u_rs.$auto$wreduce.cc:513:run$7282 [0] }, B=2'10, Y=$flatten\u_wrap.\u_rs.$7\free_idx_1[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$7\free_idx_1[2:0] [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4175:
+      Old ports: A=$flatten\u_wrap.\u_rs.$7\free_idx_1[2:0], B=$flatten\u_wrap.\u_rs.$4\free_idx_1[2:0], Y=$flatten\u_wrap.\u_rs.$6\free_idx_1[2:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$7\free_idx_1[2:0] [1:0], B={ 1'0 $flatten\u_wrap.\u_rs.$auto$wreduce.cc:513:run$7282 [0] }, Y=$flatten\u_wrap.\u_rs.$6\free_idx_1[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$6\free_idx_1[2:0] [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4119:
+      Old ports: A=$flatten\u_wrap.\u_rs.$6\free_idx_1[2:0], B=3'011, Y=$flatten\u_wrap.\u_rs.$9\free_idx_1[2:0]
+      New ports: A=$flatten\u_wrap.\u_rs.$6\free_idx_1[2:0] [1:0], B=2'11, Y=$flatten\u_wrap.\u_rs.$9\free_idx_1[2:0] [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$9\free_idx_1[2:0] [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+    Consolidated identical input bits for $mux cell $flatten\u_wrap.\u_rs.$procmux$4139:
+      Old ports: A=$flatten\u_wrap.\u_rs.$9\free_idx_1[2:0], B=$flatten\u_wrap.\u_rs.$6\free_idx_1[2:0], Y=$flatten\u_wrap.\u_rs.$procmux$4139_Y
+      New ports: A=$flatten\u_wrap.\u_rs.$9\free_idx_1[2:0] [1:0], B=$flatten\u_wrap.\u_rs.$6\free_idx_1[2:0] [1:0], Y=$flatten\u_wrap.\u_rs.$procmux$4139_Y [1:0]
+      New connections: $flatten\u_wrap.\u_rs.$procmux$4139_Y [2] = 1'0
+  Optimizing cells in module \fv_rs_issue_top.
+Performed a total of 4 changes.
+
+6.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 1352 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Removed a total of 0 cells.
+
+6.14. Executing OPT_SHARE pass.
+
+6.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 3 unused cells and 41 unused wires.
+<suppressed ~6 debug messages>
+
+6.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+
+6.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fv_rs_issue_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~635 debug messages>
+
+6.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fv_rs_issue_top.
+Performed a total of 0 changes.
+
+6.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 1349 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Removed a total of 0 cells.
+
+6.22. Executing OPT_SHARE pass.
+
+6.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+
+6.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+
+6.26. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.70/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.70/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $ff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:23300bd5918f8632b36b6a89f7d74a53a52265f7$paramod$ddb301cfe28f3df0e42a2fb2f287572ea3f4d7bf\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:0be6ee0ec1e7023ee17ced113c9cc4eab761e1e1$paramod$ddb301cfe28f3df0e42a2fb2f287572ea3f4d7bf\_90_shift_shiftx'.
+
+7.12. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:0be6ee0ec1e7023ee17ced113c9cc4eab761e1e1$paramod$ddb301cfe28f3df0e42a2fb2f287572ea3f4d7bf\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12339.
+    dead port 2/2 on $mux $procmux$12345.
+    dead port 2/2 on $mux $procmux$12351.
+    dead port 2/2 on $mux $procmux$12357.
+    dead port 2/2 on $mux $procmux$12363.
+    dead port 2/2 on $mux $procmux$12369.
+    dead port 2/2 on $mux $procmux$12375.
+Removed 7 multiplexer ports.
+<suppressed ~1044 debug messages>
+
+7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:0be6ee0ec1e7023ee17ced113c9cc4eab761e1e1$paramod$ddb301cfe28f3df0e42a2fb2f287572ea3f4d7bf\_90_shift_shiftx.
+<suppressed ~27 debug messages>
+Removed 0 unused cells and 12 unused wires.
+Using template $paramod$constmap:0be6ee0ec1e7023ee17ced113c9cc4eab761e1e1$paramod$ddb301cfe28f3df0e42a2fb2f287572ea3f4d7bf\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:5e7469752f59dbc8bef3c04feacb4249f7e16ad2$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:d995ad6bb3468f3d8796a6fd60bccf80054e0470$paramod$c097169fdaf82be072581281aaef5d4acb67052d\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+Creating constmapped module `$paramod$constmap:94ef9391971028a96577f09de9553c7bbeff7695$paramod$c097169fdaf82be072581281aaef5d4acb67052d\_90_shift_shiftx'.
+
+7.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:94ef9391971028a96577f09de9553c7bbeff7695$paramod$c097169fdaf82be072581281aaef5d4acb67052d\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12640.
+    dead port 2/2 on $mux $procmux$12646.
+    dead port 2/2 on $mux $procmux$12652.
+    dead port 2/2 on $mux $procmux$12658.
+    dead port 2/2 on $mux $procmux$12664.
+    dead port 2/2 on $mux $procmux$12670.
+    dead port 2/2 on $mux $procmux$12676.
+    dead port 2/2 on $mux $procmux$12682.
+    dead port 2/2 on $mux $procmux$12688.
+    dead port 2/2 on $mux $procmux$12694.
+    dead port 2/2 on $mux $procmux$12700.
+    dead port 2/2 on $mux $procmux$12706.
+Removed 12 multiplexer ports.
+<suppressed ~958 debug messages>
+
+7.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:94ef9391971028a96577f09de9553c7bbeff7695$paramod$c097169fdaf82be072581281aaef5d4acb67052d\_90_shift_shiftx.
+<suppressed ~22 debug messages>
+Removed 0 unused cells and 17 unused wires.
+Using template $paramod$constmap:94ef9391971028a96577f09de9553c7bbeff7695$paramod$c097169fdaf82be072581281aaef5d4acb67052d\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:a73bd699847a888476d5901db793f6ba36a01438$paramod$b8e0713ece791e08c5b9cccbbe8a38cfdc226a80\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:e187f511a28b06cd2777fd0e3329dbfc2afb147c$paramod$70e0f0419b410c9c020b29dd42dbb880d9eb7206\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'1
+  Constant input on bit 2 of port A: 1'1
+  Constant input on bit 3 of port A: 1'1
+  Constant input on bit 4 of port A: 1'1
+  Constant input on bit 5 of port A: 1'1
+  Constant input on bit 6 of port A: 1'1
+  Constant input on bit 7 of port A: 1'1
+  Constant input on bit 8 of port A: 1'1
+  Constant input on bit 9 of port A: 1'1
+  Constant input on bit 10 of port A: 1'1
+  Constant input on bit 11 of port A: 1'1
+  Constant input on bit 12 of port A: 1'1
+  Constant input on bit 13 of port A: 1'1
+  Constant input on bit 14 of port A: 1'1
+  Constant input on bit 15 of port A: 1'1
+  Constant input on bit 16 of port A: 1'1
+  Constant input on bit 17 of port A: 1'1
+  Constant input on bit 18 of port A: 1'1
+  Constant input on bit 19 of port A: 1'1
+  Constant input on bit 20 of port A: 1'1
+  Constant input on bit 21 of port A: 1'1
+  Constant input on bit 22 of port A: 1'1
+  Constant input on bit 23 of port A: 1'1
+  Constant input on bit 24 of port A: 1'1
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'1
+  Constant input on bit 27 of port A: 1'1
+  Constant input on bit 28 of port A: 1'1
+  Constant input on bit 29 of port A: 1'1
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+  Constant input on bit 32 of port A: 1'1
+  Constant input on bit 33 of port A: 1'1
+  Constant input on bit 34 of port A: 1'1
+  Constant input on bit 35 of port A: 1'1
+  Constant input on bit 36 of port A: 1'1
+  Constant input on bit 37 of port A: 1'1
+  Constant input on bit 38 of port A: 1'1
+  Constant input on bit 39 of port A: 1'1
+  Constant input on bit 40 of port A: 1'1
+  Constant input on bit 41 of port A: 1'1
+  Constant input on bit 42 of port A: 1'1
+  Constant input on bit 43 of port A: 1'1
+  Constant input on bit 44 of port A: 1'1
+  Constant input on bit 45 of port A: 1'1
+  Constant input on bit 46 of port A: 1'1
+  Constant input on bit 47 of port A: 1'1
+  Constant input on bit 48 of port A: 1'1
+  Constant input on bit 49 of port A: 1'1
+  Constant input on bit 50 of port A: 1'1
+  Constant input on bit 51 of port A: 1'1
+  Constant input on bit 52 of port A: 1'1
+  Constant input on bit 53 of port A: 1'1
+  Constant input on bit 54 of port A: 1'1
+  Constant input on bit 55 of port A: 1'1
+  Constant input on bit 56 of port A: 1'1
+  Constant input on bit 57 of port A: 1'1
+  Constant input on bit 58 of port A: 1'1
+  Constant input on bit 59 of port A: 1'1
+  Constant input on bit 60 of port A: 1'1
+  Constant input on bit 61 of port A: 1'1
+  Constant input on bit 62 of port A: 1'1
+  Constant input on bit 63 of port A: 1'1
+  Constant input on bit 64 of port A: 1'1
+  Constant input on bit 65 of port A: 1'1
+  Constant input on bit 66 of port A: 1'1
+  Constant input on bit 67 of port A: 1'1
+  Constant input on bit 68 of port A: 1'1
+  Constant input on bit 69 of port A: 1'1
+  Constant input on bit 70 of port A: 1'1
+  Constant input on bit 71 of port A: 1'1
+  Constant input on bit 72 of port A: 1'1
+  Constant input on bit 73 of port A: 1'1
+  Constant input on bit 74 of port A: 1'1
+  Constant input on bit 75 of port A: 1'1
+  Constant input on bit 76 of port A: 1'1
+  Constant input on bit 77 of port A: 1'1
+  Constant input on bit 78 of port A: 1'1
+  Constant input on bit 79 of port A: 1'1
+  Constant input on bit 80 of port A: 1'1
+  Constant input on bit 81 of port A: 1'1
+  Constant input on bit 82 of port A: 1'1
+  Constant input on bit 83 of port A: 1'1
+  Constant input on bit 84 of port A: 1'1
+  Constant input on bit 85 of port A: 1'1
+  Constant input on bit 86 of port A: 1'1
+  Constant input on bit 87 of port A: 1'1
+  Constant input on bit 88 of port A: 1'1
+  Constant input on bit 89 of port A: 1'1
+  Constant input on bit 90 of port A: 1'1
+  Constant input on bit 91 of port A: 1'1
+  Constant input on bit 92 of port A: 1'1
+  Constant input on bit 93 of port A: 1'1
+  Constant input on bit 94 of port A: 1'1
+  Constant input on bit 95 of port A: 1'1
+  Constant input on bit 96 of port A: 1'1
+  Constant input on bit 97 of port A: 1'1
+  Constant input on bit 98 of port A: 1'1
+  Constant input on bit 99 of port A: 1'1
+  Constant input on bit 100 of port A: 1'1
+  Constant input on bit 101 of port A: 1'1
+  Constant input on bit 102 of port A: 1'1
+  Constant input on bit 103 of port A: 1'1
+  Constant input on bit 104 of port A: 1'1
+  Constant input on bit 105 of port A: 1'1
+  Constant input on bit 106 of port A: 1'1
+  Constant input on bit 107 of port A: 1'1
+  Constant input on bit 108 of port A: 1'1
+  Constant input on bit 109 of port A: 1'1
+  Constant input on bit 110 of port A: 1'1
+  Constant input on bit 111 of port A: 1'1
+  Constant input on bit 112 of port A: 1'1
+  Constant input on bit 113 of port A: 1'1
+  Constant input on bit 114 of port A: 1'1
+  Constant input on bit 115 of port A: 1'1
+  Constant input on bit 116 of port A: 1'1
+  Constant input on bit 117 of port A: 1'1
+  Constant input on bit 118 of port A: 1'1
+  Constant input on bit 119 of port A: 1'1
+  Constant input on bit 120 of port A: 1'1
+  Constant input on bit 121 of port A: 1'1
+  Constant input on bit 122 of port A: 1'1
+  Constant input on bit 123 of port A: 1'1
+  Constant input on bit 124 of port A: 1'1
+  Constant input on bit 125 of port A: 1'1
+  Constant input on bit 126 of port A: 1'1
+  Constant input on bit 127 of port A: 1'1
+  Constant input on bit 128 of port A: 1'1
+  Constant input on bit 129 of port A: 1'1
+  Constant input on bit 130 of port A: 1'1
+  Constant input on bit 131 of port A: 1'1
+  Constant input on bit 132 of port A: 1'1
+  Constant input on bit 133 of port A: 1'1
+  Constant input on bit 134 of port A: 1'1
+  Constant input on bit 135 of port A: 1'1
+  Constant input on bit 136 of port A: 1'1
+  Constant input on bit 137 of port A: 1'1
+  Constant input on bit 138 of port A: 1'1
+  Constant input on bit 139 of port A: 1'1
+  Constant input on bit 140 of port A: 1'1
+  Constant input on bit 141 of port A: 1'1
+  Constant input on bit 142 of port A: 1'1
+  Constant input on bit 143 of port A: 1'1
+  Constant input on bit 144 of port A: 1'1
+  Constant input on bit 145 of port A: 1'1
+  Constant input on bit 146 of port A: 1'1
+  Constant input on bit 147 of port A: 1'1
+  Constant input on bit 148 of port A: 1'1
+  Constant input on bit 149 of port A: 1'1
+  Constant input on bit 150 of port A: 1'1
+  Constant input on bit 151 of port A: 1'1
+  Constant input on bit 152 of port A: 1'1
+  Constant input on bit 153 of port A: 1'1
+  Constant input on bit 154 of port A: 1'1
+  Constant input on bit 155 of port A: 1'1
+  Constant input on bit 156 of port A: 1'1
+  Constant input on bit 157 of port A: 1'1
+  Constant input on bit 158 of port A: 1'1
+  Constant input on bit 159 of port A: 1'1
+  Constant input on bit 160 of port A: 1'1
+  Constant input on bit 161 of port A: 1'1
+  Constant input on bit 162 of port A: 1'1
+  Constant input on bit 163 of port A: 1'1
+  Constant input on bit 164 of port A: 1'1
+  Constant input on bit 165 of port A: 1'1
+  Constant input on bit 166 of port A: 1'1
+  Constant input on bit 167 of port A: 1'1
+  Constant input on bit 168 of port A: 1'1
+  Constant input on bit 169 of port A: 1'1
+  Constant input on bit 170 of port A: 1'1
+  Constant input on bit 171 of port A: 1'1
+  Constant input on bit 172 of port A: 1'1
+  Constant input on bit 173 of port A: 1'1
+  Constant input on bit 174 of port A: 1'1
+  Constant input on bit 175 of port A: 1'1
+  Constant input on bit 176 of port A: 1'1
+  Constant input on bit 177 of port A: 1'1
+  Constant input on bit 178 of port A: 1'1
+  Constant input on bit 179 of port A: 1'1
+  Constant input on bit 180 of port A: 1'1
+  Constant input on bit 181 of port A: 1'1
+  Constant input on bit 182 of port A: 1'1
+  Constant input on bit 183 of port A: 1'1
+  Constant input on bit 184 of port A: 1'1
+  Constant input on bit 185 of port A: 1'1
+  Constant input on bit 186 of port A: 1'1
+  Constant input on bit 187 of port A: 1'1
+  Constant input on bit 188 of port A: 1'1
+  Constant input on bit 189 of port A: 1'1
+  Constant input on bit 190 of port A: 1'1
+  Constant input on bit 191 of port A: 1'1
+  Constant input on bit 192 of port A: 1'1
+  Constant input on bit 193 of port A: 1'1
+  Constant input on bit 194 of port A: 1'1
+  Constant input on bit 195 of port A: 1'1
+  Constant input on bit 196 of port A: 1'1
+  Constant input on bit 197 of port A: 1'1
+  Constant input on bit 198 of port A: 1'1
+  Constant input on bit 199 of port A: 1'1
+  Constant input on bit 200 of port A: 1'1
+  Constant input on bit 201 of port A: 1'1
+  Constant input on bit 202 of port A: 1'1
+Creating constmapped module `$paramod$constmap:637cefa98e4922c42df116deedd2bc653445d397$paramod$70e0f0419b410c9c020b29dd42dbb880d9eb7206\_90_shift_shiftx'.
+
+7.36. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:637cefa98e4922c42df116deedd2bc653445d397$paramod$70e0f0419b410c9c020b29dd42dbb880d9eb7206\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12966.
+    dead port 2/2 on $mux $procmux$12972.
+    dead port 2/2 on $mux $procmux$12978.
+    dead port 2/2 on $mux $procmux$12984.
+    dead port 2/2 on $mux $procmux$12990.
+    dead port 2/2 on $mux $procmux$12996.
+    dead port 2/2 on $mux $procmux$13002.
+    dead port 2/2 on $mux $procmux$13008.
+    dead port 2/2 on $mux $procmux$13014.
+    dead port 2/2 on $mux $procmux$13020.
+    dead port 2/2 on $mux $procmux$13026.
+    dead port 2/2 on $mux $procmux$13032.
+Removed 12 multiplexer ports.
+<suppressed ~1205 debug messages>
+
+7.37. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:637cefa98e4922c42df116deedd2bc653445d397$paramod$70e0f0419b410c9c020b29dd42dbb880d9eb7206\_90_shift_shiftx.
+<suppressed ~22 debug messages>
+Removed 0 unused cells and 17 unused wires.
+Using template $paramod$constmap:637cefa98e4922c42df116deedd2bc653445d397$paramod$70e0f0419b410c9c020b29dd42dbb880d9eb7206\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:091a2a1f19e18593fb3c7d0164a8aafdc5981cff$paramod$b8e0713ece791e08c5b9cccbbe8a38cfdc226a80\_90_shift_shiftx'.
+
+7.38. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:091a2a1f19e18593fb3c7d0164a8aafdc5981cff$paramod$b8e0713ece791e08c5b9cccbbe8a38cfdc226a80\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$12804.
+    dead port 2/2 on $mux $procmux$12810.
+    dead port 2/2 on $mux $procmux$12816.
+    dead port 2/2 on $mux $procmux$12822.
+    dead port 2/2 on $mux $procmux$12828.
+    dead port 2/2 on $mux $procmux$12834.
+    dead port 2/2 on $mux $procmux$12840.
+    dead port 2/2 on $mux $procmux$12846.
+    dead port 2/2 on $mux $procmux$12852.
+    dead port 2/2 on $mux $procmux$12858.
+    dead port 2/2 on $mux $procmux$12864.
+    dead port 2/2 on $mux $procmux$12870.
+Removed 12 multiplexer ports.
+<suppressed ~245 debug messages>
+
+7.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:091a2a1f19e18593fb3c7d0164a8aafdc5981cff$paramod$b8e0713ece791e08c5b9cccbbe8a38cfdc226a80\_90_shift_shiftx.
+<suppressed ~36 debug messages>
+Removed 39 unused cells and 71 unused wires.
+Using template $paramod$constmap:091a2a1f19e18593fb3c7d0164a8aafdc5981cff$paramod$b8e0713ece791e08c5b9cccbbe8a38cfdc226a80\_90_shift_shiftx for cells of type $shift.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=7:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=7:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=7:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=6:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=6:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=6:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=5:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=5:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=5:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=4:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=8:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=8:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=8:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=12:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=12:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=12:Y_WIDTH=33:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=12:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=13:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=12:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=13:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=12:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=13:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=6:Y_WIDTH=12:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=29:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=29:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=30:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=30:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=7:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $reduce_and.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$3636e5d13d08d3cf711b7983cc61849c8abc3f53\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$d90c3448203144d55644b597072d6cf1b3e54430\_90_alu for cells of type $alu.
+Using template $paramod$56ffe09b5a71a8ca14e439c8160bf3113326c2a3\_90_alu for cells of type $alu.
+Using template $paramod$d707f0beb0b2a210c8cf7f6f49d0e464a0d63ba8\_90_alu for cells of type $alu.
+Using template $paramod$19189243523493d505a4933d1bad417c570ea8a6\_90_alu for cells of type $alu.
+Using template $paramod$3e2546d640bb80c4407ce51aec1dbdbdc5bff143\_90_alu for cells of type $alu.
+Using template $paramod$3ef274a4ad1e446c08416d1cf6cb5ab03146d407\_90_alu for cells of type $alu.
+Using template $paramod$98fdd47e93ebd6ee7b239851ea6e44b4909054e6\_90_alu for cells of type $alu.
+Using template $paramod$97660dde2e18e70860c70ea72052e17deab62b4d\_90_alu for cells of type $alu.
+Using template $paramod$b8a7a49af93c9972e4faced050a7ddb2a5968b70\_90_alu for cells of type $alu.
+Using template $paramod$99501223b6f7e5af250351eeb57edb5403a5ad0b\_90_alu for cells of type $alu.
+Using template $paramod$8c43a4b340292425d0e15ee12ac6b01ca30bc5f3\_90_alu for cells of type $alu.
+Using template $paramod$fdd20cfde6eff5e426e814d02912ca76c51febc9\_90_alu for cells of type $alu.
+Using template $paramod$f7ea50b000f0aba7643ecb822eefa50fb6946a0a\_90_alu for cells of type $alu.
+Using template $paramod$f6011c295b15010d74505eff5b824a95687f6a3f\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add 8'11001011 * \u_wrap.u_rs.free_idx_1 (8x3 bits, unsigned)
+  add 8'11001011 * \u_wrap.u_rs.free_idx_0 (8x3 bits, unsigned)
+  add 8'11001011 * \u_wrap.u_is.issue_idx (8x3 bits, unsigned)
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~13315 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv_rs_issue_top.
+<suppressed ~1573392 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fv_rs_issue_top'.
+Computing hashes of 304068 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 302615 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 301077 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 299769 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 298461 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 296998 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 295422 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 294467 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293901 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293591 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293581 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293571 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293561 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293551 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293541 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293531 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293521 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293511 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293501 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293491 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+Computing hashes of 293481 cells of `\fv_rs_issue_top'.
+Finding duplicate cells in `\fv_rs_issue_top'.
+<suppressed ~31761 debug messages>
+Removed a total of 10587 cells.
+
+8.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 66784 unused cells and 13383 unused wires.
+<suppressed ~66803 debug messages>
+
+8.5. Finished fast OPT passes.
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+10. Executing FORMALFF pass.
+
+11. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+12. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+13. Executing AIGMAP pass (map logic to AIG).
+Module fv_rs_issue_top: replaced 188220 cells with 1245441 new cells, skipped 38477 cells.
+  replaced 3 cell types:
+  163617 $_MUX_
+   24033 $_OR_
+     570 $_XOR_
+  not replaced 8 cell types:
+   19634 $_AND_
+       4 $_FF_
+   18739 $_NOT_
+       7 $anyinit
+      84 $anyseq
+       2 $assert
+       4 $assume
+       3 $scopeinfo
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv_rs_issue_top..
+Removed 0 unused cells and 36411 unused wires.
+<suppressed ~1 debug messages>
+
+15. Printing statistics.
+
+=== fv_rs_issue_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+  1211418 wires
+  1370720 wire bits
+      192 public wires
+    19054 public wire bits
+       24 ports
+      110 port bits
+  1283918 cells
+   536228   $_AND_
+        4   $_FF_
+   747586   $_NOT_
+        7   $anyinit
+       84   $anyseq
+        2   $assert
+        4   $assume
+        3   $scopeinfo
+
+16. Executing AIGER backend.
+Warning: Treating undriven bit fv_rs_issue_top.\reset like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\ex_ready like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_valid like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_tag [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\flush like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\clock like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\start_watch_slot1 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\start_watch_slot0 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_1 [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_tag_0 [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_1 [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_tag_0 [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_rdy_1 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s2_rdy_0 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_1 [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_tag_0 [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_rdy_1 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_s1_rdy_0 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_en_1 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\disp_en_0 like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [4] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [5] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [6] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [7] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [8] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [9] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [10] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [11] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [12] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [13] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [14] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [15] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [16] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [17] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [18] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [19] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [20] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [21] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [22] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [23] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [24] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [25] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [26] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [27] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [28] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [29] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [30] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb1_val [31] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_valid like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [3] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [4] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [5] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [6] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [7] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [8] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [9] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [10] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [11] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [12] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [13] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [14] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [15] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [16] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [17] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [18] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [19] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [20] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [21] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [22] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [23] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [24] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [25] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [26] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [27] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [28] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [29] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [30] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_val [31] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [0] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [1] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [2] like $anyseq.
+Warning: Treating undriven bit fv_rs_issue_top.\cdb0_tag [3] like $anyseq.
+Warning: Treating a total of 110 undriven bits in fv_rs_issue_top like $anyseq.
+
+Warnings: 111 unique messages, 111 total
+End of script. Logfile hash: 4de900ef46, time: 43.90s, user: 45.70s, system: 7.24s, MEM: 1690.12 MB peak
+Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)
+Time spent: 30% 41x opt_expr (15 sec), 24% 16x opt_clean (12 sec), 20% 16x opt_merge (10 sec), ...

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-11-29T17:04:28" hostname="YiwendeMacBook-Pro-7.local" package="fv_retire" id="0" name="cover" tests="14" errors="0" failures="0" time="0" skipped="9">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="cover" name="build execution" time="0">
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:79.13-79.40" time="0" type="ASSERT" location="fv_retire_top.v:79.13-79.40" id="_witness_.check_assert_fv_retire_top_v_79_199">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:80.13-80.39" time="0" type="ASSERT" location="fv_retire_top.v:80.13-80.39" id="_witness_.check_assert_fv_retire_top_v_80_200">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:81.13-81.50" time="0" type="ASSERT" location="fv_retire_top.v:81.13-81.50" id="_witness_.check_assert_fv_retire_top_v_81_201">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:82.13-82.37" time="0" type="ASSERT" location="fv_retire_top.v:82.13-82.37" id="_witness_.check_assert_fv_retire_top_v_82_202">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:83.13-83.32" time="0" type="ASSERT" location="fv_retire_top.v:83.13-83.32" id="_witness_.check_assert_fv_retire_top_v_83_203">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:84.13-84.43" time="0" type="ASSERT" location="fv_retire_top.v:84.13-84.43" id="_witness_.check_assert_fv_retire_top_v_84_204">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:85.13-85.50" time="0" type="ASSERT" location="fv_retire_top.v:85.13-85.50" id="_witness_.check_assert_fv_retire_top_v_85_205">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:86.13-86.47" time="0" type="ASSERT" location="fv_retire_top.v:86.13-86.47" id="_witness_.check_assert_fv_retire_top_v_86_206">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_retire_top at fv_retire_top.v:87.13-87.48" time="0" type="ASSERT" location="fv_retire_top.v:87.13-87.48" id="_witness_.check_assert_fv_retire_top_v_87_207">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_retire_top at fv_retire_top.v:89.13-89.33" time="0" type="COVER" location="fv_retire_top.v:89.13-89.33" id="_witness_.check_cover_fv_retire_top_v_89_208" tracefile="engine_0/trace1.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_retire_top at fv_retire_top.v:90.13-90.44" time="0" type="COVER" location="fv_retire_top.v:90.13-90.44" id="_witness_.check_cover_fv_retire_top_v_90_209" tracefile="engine_0/trace0.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_retire_top at fv_retire_top.v:91.13-91.51" time="0" type="COVER" location="fv_retire_top.v:91.13-91.51" id="_witness_.check_cover_fv_retire_top_v_91_210" tracefile="engine_0/trace1.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_retire_top at fv_retire_top.v:92.13-92.47" time="0" type="COVER" location="fv_retire_top.v:92.13-92.47" id="_witness_.check_cover_fv_retire_top_v_92_211" tracefile="engine_0/trace2.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_retire_top at fv_retire_top.v:93.13-93.36" time="0" type="COVER" location="fv_retire_top.v:93.13-93.36" id="_witness_.check_cover_fv_retire_top_v_93_212" tracefile="engine_0/trace0.vcd">
+</testcase>
+<system-out>SBY 17:04:28 [fv/results_2026_11_29/sby_retire_prove] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_retire_prove'.
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_retire_cover'.
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_retire_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_retire_cover/src/fv_retire_rtl.v'.
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_retire_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_retire_cover/src/fv_retire_top.v'.
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: smtbmc z3
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] base: starting process &quot;cd fv/results_2026_11_29/sby_retire_cover/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] base: finished (returncode=0)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] prep: starting process &quot;cd fv/results_2026_11_29/sby_retire_cover/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] prep: finished (returncode=0)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] smt2: starting process &quot;cd fv/results_2026_11_29/sby_retire_cover/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] smt2: finished (returncode=0)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: starting process &quot;cd fv/results_2026_11_29/sby_retire_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 6  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Solver: z3
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:90.13-90.44 (_witness_.check_cover_fv_retire_top_v_90_209)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:93.13-93.36 (_witness_.check_cover_fv_retire_top_v_93_212)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:89.13-89.33 (_witness_.check_cover_fv_retire_top_v_89_208)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at fv_retire_top: fv_retire_top.v:91.13-91.51 (_witness_.check_cover_fv_retire_top_v_91_210)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at fv_retire_top: fv_retire_top.v:92.13-92.47 (_witness_.check_cover_fv_retire_top_v_92_211)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: ##   0:00:00  Status: passed
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: finished (returncode=0)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] engine_0: Status returned by engine: pass
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary: cover trace: fv/results_2026_11_29/sby_retire_cover/engine_0/trace0.vcd
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary:   reached cover statement fv_retire_top._witness_.check_cover_fv_retire_top_v_90_209 at fv_retire_top.v:90.13-90.44 step 2
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary:   reached cover statement fv_retire_top._witness_.check_cover_fv_retire_top_v_93_212 at fv_retire_top.v:93.13-93.36 step 2
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary: cover trace: fv/results_2026_11_29/sby_retire_cover/engine_0/trace1.vcd
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary:   reached cover statement fv_retire_top._witness_.check_cover_fv_retire_top_v_89_208 at fv_retire_top.v:89.13-89.33 step 2
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary:   reached cover statement fv_retire_top._witness_.check_cover_fv_retire_top_v_91_210 at fv_retire_top.v:91.13-91.51 step 2
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary: cover trace: fv/results_2026_11_29/sby_retire_cover/engine_0/trace2.vcd
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] summary:   reached cover statement fv_retire_top._witness_.check_cover_fv_retire_top_v_92_211 at fv_retire_top.v:92.13-92.47 step 3
+SBY 17:04:28 [fv/results_2026_11_29/sby_retire_cover] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

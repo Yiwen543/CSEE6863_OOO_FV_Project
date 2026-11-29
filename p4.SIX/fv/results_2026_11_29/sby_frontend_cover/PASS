@@ -1,0 +1,9 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+engine_0 (smtbmc z3) returned pass
+cover trace: engine_0/trace0.vcd
+cover trace: engine_0/trace0.yw
+  reached cover statement fv_frontend_top._witness_.check_cover_fv_frontend_top_v_55_782 at fv_frontend_top.v:55.13-55.39 step 3
+cover trace: engine_0/trace1.vcd
+cover trace: engine_0/trace1.yw
+  reached cover statement fv_frontend_top._witness_.check_cover_fv_frontend_top_v_56_783 at fv_frontend_top.v:56.13-56.39 step 3

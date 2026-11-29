@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-11-29T17:07:50" hostname="YiwendeMacBook-Pro-7.local" package="fv_stage_fetch" id="0" name="cover" tests="8" errors="0" failures="0" time="13" skipped="5">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="cover" name="build execution" time="0">
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_stage_fetch_top at fv_stage_fetch_top.v:62.13-62.45" time="0" type="ASSERT" location="fv_stage_fetch_top.v:62.13-62.45" id="_witness_.check_assert_fv_stage_fetch_top_v_62_1010">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_stage_fetch_top at fv_stage_fetch_top.v:63.13-63.50" time="0" type="ASSERT" location="fv_stage_fetch_top.v:63.13-63.50" id="_witness_.check_assert_fv_stage_fetch_top_v_63_1011">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_stage_fetch_top at fv_stage_fetch_top.v:64.13-64.50" time="0" type="ASSERT" location="fv_stage_fetch_top.v:64.13-64.50" id="_witness_.check_assert_fv_stage_fetch_top_v_64_1012">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_stage_fetch_top at fv_stage_fetch_top.v:65.13-65.51" time="0" type="ASSERT" location="fv_stage_fetch_top.v:65.13-65.51" id="_witness_.check_assert_fv_stage_fetch_top_v_65_1013">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in fv_stage_fetch_top at fv_stage_fetch_top.v:66.13-66.52" time="0" type="ASSERT" location="fv_stage_fetch_top.v:66.13-66.52" id="_witness_.check_assert_fv_stage_fetch_top_v_66_1014">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_stage_fetch_top at fv_stage_fetch_top.v:68.13-68.44" time="0" type="COVER" location="fv_stage_fetch_top.v:68.13-68.44" id="_witness_.check_cover_fv_stage_fetch_top_v_68_1015" tracefile="engine_0/trace0.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_stage_fetch_top at fv_stage_fetch_top.v:69.13-69.55" time="0" type="COVER" location="fv_stage_fetch_top.v:69.13-69.55" id="_witness_.check_cover_fv_stage_fetch_top_v_69_1016" tracefile="engine_0/trace0.vcd">
+</testcase>
+<testcase classname="cover" name="Property COVER in fv_stage_fetch_top at fv_stage_fetch_top.v:70.13-70.43" time="0" type="COVER" location="fv_stage_fetch_top.v:70.13-70.43" id="_witness_.check_cover_fv_stage_fetch_top_v_70_1017" tracefile="engine_0/trace1.vcd">
+</testcase>
+<system-out>SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_prove] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_prove'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_cover'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_stage_fetch_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_cover/src/fv_stage_fetch_rtl.v'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_stage_fetch_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_stage_fetch_cover/src/fv_stage_fetch_top.v'.
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: smtbmc z3
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] base: starting process &quot;cd fv/results_2026_11_29/sby_stage_fetch_cover/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] base: finished (returncode=0)
+SBY 17:07:43 [fv/results_2026_11_29/sby_stage_fetch_cover] prep: starting process &quot;cd fv/results_2026_11_29/sby_stage_fetch_cover/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_cover] prep: finished (returncode=0)
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_cover] smt2: starting process &quot;cd fv/results_2026_11_29/sby_stage_fetch_cover/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_cover] smt2: finished (returncode=0)
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: starting process &quot;cd fv/results_2026_11_29/sby_stage_fetch_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 8  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY 17:07:44 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:00  Solver: z3
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 17:07:45 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:01  Checking cover reachability in step 3..
+SBY 17:07:46 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:02  Checking cover reachability in step 4..
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Reached cover statement in step 4 at fv_stage_fetch_top: fv_stage_fetch_top.v:68.13-68.44 (_witness_.check_cover_fv_stage_fetch_top_v_68_1015)
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Reached cover statement in step 4 at fv_stage_fetch_top: fv_stage_fetch_top.v:69.13-69.55 (_witness_.check_cover_fv_stage_fetch_top_v_69_1016)
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 17:07:49 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:04  Checking cover reachability in step 4..
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:05  Reached cover statement in step 4 at fv_stage_fetch_top: fv_stage_fetch_top.v:70.13-70.43 (_witness_.check_cover_fv_stage_fetch_top_v_70_1017)
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:05  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:05  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:05  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:05  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: ##   0:00:05  Status: passed
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: finished (returncode=0)
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] engine_0: Status returned by engine: pass
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:07 (7)
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:13 (13)
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary: cover trace: fv/results_2026_11_29/sby_stage_fetch_cover/engine_0/trace0.vcd
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary:   reached cover statement fv_stage_fetch_top._witness_.check_cover_fv_stage_fetch_top_v_68_1015 at fv_stage_fetch_top.v:68.13-68.44 step 4
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary:   reached cover statement fv_stage_fetch_top._witness_.check_cover_fv_stage_fetch_top_v_69_1016 at fv_stage_fetch_top.v:69.13-69.55 step 4
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary: cover trace: fv/results_2026_11_29/sby_stage_fetch_cover/engine_0/trace1.vcd
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] summary:   reached cover statement fv_stage_fetch_top._witness_.check_cover_fv_stage_fetch_top_v_70_1017 at fv_stage_fetch_top.v:70.13-70.43 step 4
+SBY 17:07:50 [fv/results_2026_11_29/sby_stage_fetch_cover] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal fv_dcache_rtl.v fv_dcache_top.v
+prep -top fv_dcache_top
+opt -fast
+
+[files]
+fv/results_2026_11_29/fv_dcache_rtl.v
+fv/formal/fv_dcache_top.v

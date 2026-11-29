@@ -1,0 +1,33 @@
+SBY 17:31:31 [fv/results_2026_11_29/sby_dcache_bmc5] Removing directory '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc5'.
+SBY 17:31:31 [fv/results_2026_11_29/sby_dcache_bmc5] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/fv_dcache_rtl.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc5/src/fv_dcache_rtl.v'.
+SBY 17:31:31 [fv/results_2026_11_29/sby_dcache_bmc5] Copy '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/formal/fv_dcache_top.v' to '/Users/yiwenchen/Desktop/CSEE6863/P6_RISCV_project/project4/CSEE6863_OOO_FV_Project/p4.SIX/fv/results_2026_11_29/sby_dcache_bmc5/src/fv_dcache_top.v'.
+SBY 17:31:31 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: smtbmc z3
+SBY 17:31:31 [fv/results_2026_11_29/sby_dcache_bmc5] base: starting process "cd fv/results_2026_11_29/sby_dcache_bmc5/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:31:32 [fv/results_2026_11_29/sby_dcache_bmc5] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [1:0]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7724
+SBY 17:31:32 [fv/results_2026_11_29/sby_dcache_bmc5] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [2]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:557:proc_dlatch$7733
+SBY 17:31:32 [fv/results_2026_11_29/sby_dcache_bmc5] base: Warning: Latch inferred for signal `\dcache.\sv2v_autoblock_5.i [31:3]' from process `\dcache.$proc$fv_dcache_rtl.v:280$533': $auto$proc_dlatch.cc:555:proc_dlatch$7736
+SBY 17:31:35 [fv/results_2026_11_29/sby_dcache_bmc5] base: finished (returncode=0)
+SBY 17:31:35 [fv/results_2026_11_29/sby_dcache_bmc5] prep: starting process "cd fv/results_2026_11_29/sby_dcache_bmc5/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:31:37 [fv/results_2026_11_29/sby_dcache_bmc5] prep: finished (returncode=0)
+SBY 17:31:37 [fv/results_2026_11_29/sby_dcache_bmc5] smt2: starting process "cd fv/results_2026_11_29/sby_dcache_bmc5/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 17:31:37 [fv/results_2026_11_29/sby_dcache_bmc5] smt2: finished (returncode=0)
+SBY 17:31:37 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: starting process "cd fv/results_2026_11_29/sby_dcache_bmc5; yosys-smtbmc -s z3 --presat --noprogress -t 5  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 17:31:37 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:00  Solver: z3
+SBY 17:31:43 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:05  Checking assumptions in step 0..
+SBY 17:31:46 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:08  Checking assertions in step 0..
+SBY 17:31:46 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:09  Checking assumptions in step 1..
+SBY 17:31:50 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:12  Checking assertions in step 1..
+SBY 17:31:50 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:12  Checking assumptions in step 2..
+SBY 17:31:53 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:15  Checking assertions in step 2..
+SBY 17:31:53 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:15  Checking assumptions in step 3..
+SBY 17:31:59 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:21  Checking assertions in step 3..
+SBY 17:31:59 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:21  Checking assumptions in step 4..
+SBY 17:32:09 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:31  Checking assertions in step 4..
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: ##   0:00:34  Status: passed
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: finished (returncode=0)
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] engine_0: Status returned by engine: pass
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:39 (39)
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:39 (39)
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] summary: engine_0 (smtbmc z3) returned pass
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] summary: engine_0 did not produce any traces
+SBY 17:32:11 [fv/results_2026_11_29/sby_dcache_bmc5] DONE (PASS, rc=0)
