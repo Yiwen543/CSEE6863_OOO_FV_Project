@@ -1,0 +1,156 @@
+module v_ras #(
+    parameter int DEPTH = 16,
+    parameter int PTR_W = $clog2(DEPTH),
+    parameter int XLEN  = 32
+)(
+    input logic                    clk,
+    input logic                    reset,
+    input logic [31:0]             inst_0,
+    input logic [31:0]             inst_1,
+    input logic [XLEN-1:0]         pc_0,
+    input logic [XLEN-1:0]         pc_1,
+    input logic                    valid_0,
+    input logic                    valid_1,
+    input logic [XLEN-1:0]         ras_target_0,
+    input logic [XLEN-1:0]         ras_target_1,
+    input logic                    ras_valid_0,
+    input logic                    ras_valid_1,
+    input logic                    is_call_0,
+    input logic                    is_call_1,
+    input logic                    is_ret_0,
+    input logic                    is_ret_1,
+    input logic signed [PTR_W:0]   pred_tos_0,
+    input logic signed [PTR_W:0]   pred_tos_1,
+    input logic                    update_en,
+    input logic signed [PTR_W:0]   update_tos
+);
+
+    // =========================================================================
+    // 1. Assumptions（环境约束：对应教程 Section 4.3）
+    //    没有这些合法输入约束，工具会灌入现实中不可能的输入从而报假反例（CEGER）
+    // =========================================================================
+
+    // ROB 恢复时只会送回之前保存过的合法指针范围 [-1, DEPTH-1]
+    asm_update_tos_legal:
+        assume property (@(posedge clk) disable iff (reset)
+            update_en |-> (update_tos >= -1) && (update_tos < DEPTH)
+        );
+
+    // 双发射顺序约束：inst_1 有效时 inst_0 必然有效
+    asm_valid_in_order:
+        assume property (@(posedge clk) disable iff (reset)
+            valid_1 |-> valid_0
+        );
+
+    // =========================================================================
+    // 2. Assertions（安全性与功能正确性属性）
+    // =========================================================================
+
+    // A1: 栈顶指针永远在合法范围 [-1, DEPTH-1] 内
+    a_tos_in_range:
+        assert property (@(posedge clk) disable iff (reset)
+            (pred_tos_0 >= -1) && (pred_tos_0 < DEPTH)
+        );
+
+        logic just_reset;
+    always_ff @(posedge clk) begin
+        if (reset) just_reset <= 1'b1;
+        else       just_reset <= 1'b0;
+    end
+
+    // A2: 复位刚结束后的第一拍，必定为空栈（tos == -1 且 ras_valid_0 == 0）
+    a_reset_empty:
+        assert property (@(posedge clk) disable iff (reset)
+            just_reset |-> (pred_tos_0 == -1) && !ras_valid_0
+        );
+
+    // A3: 分支误预测恢复优先级最高：update_en 拉高后下一拍 tos 精确恢复为 update_tos
+    a_recovery_exact:
+        assert property (@(posedge clk) disable iff (reset)
+            update_en |=> (pred_tos_0 == $past(update_tos))
+        );
+
+    // A4: 单 CALL（仅 slot 0 为纯 CALL）压栈后，下一拍栈非空且栈顶目标 == pc_0 + 4
+    a_call0_push_lifo:
+        assert property (@(posedge clk) disable iff (reset)
+            (!update_en && is_call_0 && !is_ret_0 && !is_call_1 && !is_ret_1)
+            |=> (ras_valid_0 && (ras_target_0 == $past(pc_0) + 32'd4))
+        );
+
+    // A5: 非空栈单 RET（仅 slot 0 为纯 RET）弹栈后，下一拍 tos 减 1
+    a_ret0_pop_dec:
+        assert property (@(posedge clk) disable iff (reset)
+            (!update_en && !is_call_0 && is_ret_0 && !is_call_1 && !is_ret_1 && (pred_tos_0 >= 0))
+            |=> (pred_tos_0 == $past(pred_tos_0) - 1)
+        );
+
+    // A6: 空栈弹栈不下溢：tos == -1 时遇到 RET，下一拍保持 -1
+    a_ret0_empty_no_underflow:
+        assert property (@(posedge clk) disable iff (reset)
+            (!update_en && !is_call_0 && is_ret_0 && !is_call_1 && !is_ret_1 && (pred_tos_0 == -1))
+            |=> (pred_tos_0 == -1)
+        );
+
+    // A7: 特殊指令 JALR x1, x1, 0（call+ret 协程交换）：先弹后压，下一拍栈顶为 pc_0 + 4
+    a_call_ret_swap_0:
+        assert property (@(posedge clk) disable iff (reset)
+            (!update_en && is_call_0 && is_ret_0 && !is_call_1 && !is_ret_1)
+            |=> (ras_valid_0 &&
+                 (ras_target_0 == $past(pc_0) + 32'd4) &&
+                 (pred_tos_0 == (($past(pred_tos_0) >= 0) ? $past(pred_tos_0) : 0)))
+        );
+
+    // A8: 双发射连续两个 CALL：inst_0 先压、inst_1 后压，下一拍栈顶应为 pc_1 + 4
+    a_dual_call_order:
+        assert property (@(posedge clk) disable iff (reset)
+            (!update_en && is_call_0 && !is_ret_0 && is_call_1 && !is_ret_1)
+            |=> (ras_valid_0 && (ras_target_0 == $past(pc_1) + 32'd4))
+        );
+
+    // =========================================================================
+    // 3. Covers（可达性检查：防止教程第 13 页提到的 Vacuous Satisfaction）
+    // =========================================================================
+
+    // C1: 先 CALL 压栈，下一拍立刻 RET 命中
+    c_call_then_ret:
+        cover property (@(posedge clk) disable iff (reset)
+            (!update_en && is_call_0 && !is_ret_0 && !is_call_1 && !is_ret_1)
+            ##1 (!update_en && !is_call_0 && is_ret_0 && ras_valid_0)
+        );
+
+    // C2: 满栈回绕（tos == 15 时再压栈，回绕到 0）
+    c_wraparound_full:
+        cover property (@(posedge clk) disable iff (reset)
+            (pred_tos_0 == DEPTH - 1) && !update_en && is_call_0 && !is_ret_0 && !is_call_1 && !is_ret_1
+            ##1 (pred_tos_0 == 0)
+        );
+
+    // C3: 压栈后触发分支误预测恢复回空栈
+    c_push_then_recover:
+        cover property (@(posedge clk) disable iff (reset)
+            (!update_en && is_call_0 && !is_ret_0)
+            ##1 (update_en && (update_tos == -1))
+            ##1 (pred_tos_0 == -1)
+        );
+
+    // C4: 双发射同拍双 CALL
+    c_dual_call:
+        cover property (@(posedge clk) disable iff (reset)
+            !update_en && is_call_0 && !is_ret_0 && is_call_1 && !is_ret_1
+        );
+
+    // C5: 触发 JALR x1, x1, 0 协程交换
+    c_call_ret_swap:
+        cover property (@(posedge clk) disable iff (reset)
+            !update_en && is_call_0 && is_ret_0
+        );
+    
+        // 不允许靠 update_en 瞬移：从空栈连续 17 次纯 CALL 压满并回绕到 0
+    c_wraparound_full_real:
+        cover property (@(posedge clk) disable iff (reset)
+            (pred_tos_0 == -1)
+            ##0 (!update_en && is_call_0 && !is_ret_0 && !is_call_1 && !is_ret_1)[*17]
+            ##1 (pred_tos_0 == 0)
+        );
+
+endmodule

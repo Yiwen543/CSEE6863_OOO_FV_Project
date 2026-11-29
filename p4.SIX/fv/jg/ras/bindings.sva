@@ -1,0 +1,26 @@
+bind ras v_ras #(
+    .DEPTH(DEPTH),
+    .PTR_W(PTR_W),
+    .XLEN(32)
+) i_ras (
+    .clk          (clk),
+    .reset        (reset),
+    .inst_0       (inst_0),
+    .inst_1       (inst_1),
+    .pc_0         (pc_0),
+    .pc_1         (pc_1),
+    .valid_0      (valid_0),
+    .valid_1      (valid_1),
+    .ras_target_0 (ras_target_0),
+    .ras_target_1 (ras_target_1),
+    .ras_valid_0  (ras_valid_0),
+    .ras_valid_1  (ras_valid_1),
+    .is_call_0    (is_call_0),
+    .is_call_1    (is_call_1),
+    .is_ret_0     (is_ret_0),
+    .is_ret_1     (is_ret_1),
+    .pred_tos_0   (pred_tos_0),
+    .pred_tos_1   (pred_tos_1),
+    .update_en    (update_en),
+    .update_tos   (update_tos)
+);
