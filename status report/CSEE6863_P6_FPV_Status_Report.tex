@@ -1,0 +1,188 @@
+% Compile with pdfLaTeX (two passes) or Tectonic. Upload fifo_task1F_waveform.png next to this file.
+\documentclass[onecolumn,conference,11pt,letterpaper]{IEEEtran}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{\setmonofont{Latin Modern Mono}}
+\fi
+\usepackage{graphicx}
+\setlength{\textfloatsep}{8pt plus 2pt}\setlength{\intextsep}{8pt plus 2pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yiwen Chen (yc4653), Junchen Teng (jt3645), Xinge Xu (xx2511)},
+  pdftitle={Compositional Formal Verification of a P6-Style Two-Way Superscalar Out-of-Order RISC-V Processor}}
+\pagestyle{plain}
+\raggedbottom
+\newcommand{\Sec}[1]{\section{\textbf{#1}}}
+\newcommand{\Sub}[1]{\subsection{\textbf{#1}}}
+\newcommand{\sig}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\title{\textbf{Compositional Formal Verification of a P6-Style Two-Way Superscalar Out-of-Order RISC-V Processor}}
+\author{\IEEEauthorblockN{Yiwen Chen (yc4653), Junchen Teng (jt3645), Xinge Xu (xx2511)}
+\IEEEauthorblockA{Department of Electrical Engineering \& Department of Computer Science, Columbia University\\
+CSEE E6863 Formal Verification of Hardware and Software Systems\\
+Project Status Report, November 30, 2026}}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We evaluate whether a speculative RISC-V processor preserves instruction order at retirement, during branch recovery, and when forwarding store data to loads. Across seven JasperGold tasks, 26 of 38 processed assertions obtained unbounded proofs under their stated assumptions. The remaining 12 were undetermined, including both eventual-progress claims. All 67 processed covers were reached. Retirement and fetch checks establish which branch may redirect execution and which address the front end subsequently accepts. A SymbiYosys counterexample in the load/store queue identified a missing assumption about store retirement. We describe the producer-side guarantees needed to extend the local results to the integrated processor.
+\end{abstract}
+\Sec{Project Scope and Changes from the Proposal}
+The processor RTL and its original simulation study were developed for CSEE 4340~\cite{six}. Our CSEE E6863 work adds SystemVerilog assertions, reference models, interface contracts, and formal experiments. We retain the property identifiers P1--P10 of Table~I in the proposal PDF~\cite{proposal}.
+
+The P6-style core fetches and retires up to two instructions per cycle and issues one instruction to execution. A 16-entry reorder buffer (ROB) enforces in-order retirement, and an eight-entry reservation station (RS) selects ready work. We verified the implemented eight-load/eight-store load/store queue (LSQ), 16-entry return address stack (RAS), and 16-set, two-way data cache. These dimensions supersede the four-entry load buffer, eight-entry RAS, and direct-mapped cache shown in the proposal diagram.
+
+We extended the RAS experiment to the integrated fetch stage so that recovery could be observed at the first accepted instruction. We also split LSQ data safety (P7) from eventual store drain (P8), which requires a service assumption. We prioritized these memory experiments and RS arbitration over a JasperGold rename/ROB proof (P3/P4). The proposed parameter-scaling experiments and automated assertion-generation study have yet to produce results in the archive.
+
+The verified RTL differs from the CSEE~4340 submission in 14 files; for example, the RS now selects the oldest ready entry through an age matrix (N1) and slot-1 retirement gating was corrected. Sections~IV--VI refer to this revised RTL; Section~II summarizes the FV methodology tasks.
+
+\Sec{FV Methodology Tasks on the FIFO}
+We completed the two distributed methodology tasks in JasperGold, using concurrent SVA written inline in the course-provided four-entry FIFO. Its entry counter is three bits wide, so it can represent 0--7 although only 0--4 are legal.
+
+\Sub{Task 1: Counter Coverage and the Idle-Flag Bug}
+Table~\ref{tab:fifo1} reports one cover per counter value over three runs. Without assumptions every value is covered, and 5 and 6 are reached in fewer cycles than 4. Their witness reads the empty FIFO right after reset, and the counter underflows 0$\rightarrow$7$\rightarrow$6. We then assumed \sig{out_is_empty |-> !in_read_ctrl} and \sig{out_is_full |-> !in_write_ctrl}. Jasper's automatically generated precondition covers showed that both assumptions are non-vacuous, yet 5 and 6 remained reachable. In the new witness (Fig.~\ref{fig:fifo}) one idle cycle clears \sig{out_is_empty} while the FIFO is still empty. The cause is the branch \sig{else if (~in_read_ctrl & ~in_write_ctrl)}, which resets both status flags on every idle cycle. Because the assumptions refer to the design's own flags, the bug weakened the environment constraint. After removing the branch, values 0--4 are covered and 5--6 are proven unreachable without a depth limit.
+\begin{table}[!ht]
+\centering
+\caption{FIFO Task 1: shortest witness length in cycles per counter value. U denotes a cover proven unreachable.}\label{tab:fifo1}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llccccccc@{}}\hline
+\textbf{Run} & \textbf{Environment and design} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6}\\\hline
+1.B & No assumptions, original RTL & 1 & 2 & 3 & 4 & 5 & 4 & 3\\
+1.E & Assumptions, original RTL & 1 & 2 & 3 & 4 & 5 & 5 & 4\\
+1.I & Assumptions, fixed RTL & 1 & 2 & 3 & 4 & 5 & U & U\\\hline
+\end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.66\linewidth]{fifo_task1F_waveform.png}
+\caption{JasperGold witness for the cover \sig{number_of_current_entries == 6} with environment assumptions (Task 1.F). In cycle 0 both inputs are idle, yet \sig{out_is_empty} falls although the FIFO holds no entry. The assumption then permits reads, and the counter underflows to 7 and 6.}\label{fig:fifo}
+\end{figure}
+
+\Sub{Task 2: Miter-Based Equivalence and Over-Constraint}
+A generic wrapper drives two FIFO instances from the same inputs and asserts that their flags and read data agree, with the Task~1 assumptions on the reference instance and covers against vacuity. Compared with itself, the fixed design passes the flag checks, but a naive cycle-by-cycle data check fails at step~1: the output register has no reset, so the instances start with different arbitrary values (\texttt{8'hFF}, \texttt{8'hFD}). Comparing data only after a legal read is proven. Comparing the original design with the fixed one yields counterexamples of length 2 for the empty flag and 6 for the full flag, while the data check remains proven, so the bug corrupts only the flags. Finally, assuming that the FIFO is never idle makes the buggy and fixed designs appear equivalent. Only the idle cover, which becomes unreachable, exposes this over-constraint. In a first run of this experiment the buggy instance had been bound to the fixed module by mistake, and Jasper again reported proofs without a warning. The processor work below therefore pairs every assumption with covers and reports unbounded proofs, finite bounds, and conditional results separately.
+
+\Sec{Verification Method and Evidence}
+We bound assertions to the RTL and modeled adjacent units through their interface transactions. A safety assertion asks whether every permitted execution satisfies an invariant. A cover produces one execution reaching the specified event. We used covers to exercise assertion triggers and to generate diagnostic traces. At each interface cut, a consumer-side proof remains conditional on the producer satisfying its contract.
+
+All seven archived tasks ran on November 29, 2026, in Cadence JasperGold 2024.06p002. The RTL in archive revision \texttt{4eb94c6} matches revision \texttt{1583c2a}. We cross-checked selected scenarios with SymbiYosys and replayed LSQ witnesses with Verilator~\cite{archive,trace}. Our results concern the stated microarchitectural properties. Full instruction-set equivalence lies outside the scope of these seven tasks.
+
+\Sec{Verification Results}
+Table~\ref{tab:runs} lists outcomes by task. The seven runs produced no assertion counterexamples. Of the 12 undetermined assertions, ten have numeric safety bounds and two have parenthesized liveness-search bounds. Both eventual-progress claims remain open. The dedicated P8 run left seven safety assertions and 15 covers unprocessed. The cover total includes generated preconditions and scenarios repeated across tasks.
+\begin{table}[!ht]
+\centering
+\caption{JasperGold outcomes on the implemented RTL. Bounds apply to individual properties.}\label{tab:runs}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrl@{}}\hline
+\textbf{Task} & \textbf{Proven} & \textbf{Undet.} & \textbf{Covered} & \textbf{Selected result}\\\hline
+Return address stack & 8 & 0 & 14/14 & Full-stack wraparound at step 18\\
+Two-slot retirement & 9 & 0 & 12/12 & Slot-1 recovery and WFI gating\\
+Integrated fetch & 7 & 0 & 10/10 & First accepted PC after redirect\\
+LSQ safety & 0 & 7 & 15/15 & Safety bounds 9--18\\
+LSQ drain liveness & 0 & 1 & 1/1 & Eventual drain (13)\\
+D-cache and victim cache & 1 & 2 & 8/8 & P9 bus check proven, P10 bounds 7\\
+RS and issue & 1 & 2 & 7/7 & Overtaking bound 14, eventual issue (8)\\\hline
+\textbf{Total processed} & \textbf{26} & \textbf{12} & \textbf{67/67} & \\\hline
+\end{tabular}
+\end{table}
+\Sub{Precise Retirement and WFI (P1, P2)}
+A redirect must identify both the retiring branch and its checkpoint. If slot 0 retires normally and slot 1 discovers a bad target, the retiring branch, its predictor-training record, and the recovery PC must all identify slot 1. If slot 0 itself mispredicts, slot 1 must lose permission to retire.
+
+Jasper proved all nine assertions on \sig{stage_retire} without a finite depth limit. They include suppression of a younger slot after an older misprediction, halt, or illegal instruction, and selection of slot 1's recovery and training values when its branch actually retires. A dedicated cover reaches the slot-1 target-misprediction case at step 1. This gives the control decision an observable test even when both slots contain branches~\cite{archive}.
+
+The wait-for-interrupt (WFI) checks distinguish an architecturally committed store from a younger speculative store. Retirement waits while the committed-store or cache-pending input requires it. A speculative queue entry alone permits halt when the other retirement conditions hold. A blocked-then-released WFI is reachable at step 2. Correct generation of those flags remains a separate LSQ and cache obligation.
+
+\Sub{Stack and Checkpoint Recovery (P5)}
+The standalone RAS task proved eight properties, including push/pop ordering, empty-stack behavior, and top-pointer recovery. Its wraparound cover reached step~18. The integrated task instantiates the instruction cache, branch predictor, and RAS inside \sig{stage_fetch}. All seven assertions held without a finite depth limit under aligned control addresses in the 64 KB model, a legal RAS checkpoint, and the instruction-bus contract. After a target-only misprediction, the checker verifies the restored PC, global history register (GHR), and RAS top. It also checks the PC when a packet is next accepted after redirect. The checker tracks the outstanding redirect across intervening idle cycles~\cite{archive}.
+
+In a local trace, a taken branch supplies a corrected target of \texttt{0x0008} and checkpoint history \texttt{0x1E} at frame~2. At frame~3 the accepted packet has PC \texttt{0x0008}, restored history \texttt{0x1D}, and RAS top~0. The Gshare index is $2\oplus29=31$, selecting a trained branch target buffer entry. Predecode recognizes a nonbranch and suppresses the stale prediction. Jasper independently reached the alias and redirect covers at step~3. This establishes how fetch consumes a checkpoint. Its association with the correct retiring ROB entry remains a top-level obligation.
+
+\Sec{LSQ Case Study and Problems Encountered}
+\Sub{Completion Identity and Byte-Level Forwarding}
+For P7, the checker watches one word and overlays bytes from older stores in program order. A load completing at that word must match the resulting value after sign or zero extension. A separate identity assertion requires exactly one live, address-ready load entry to match the completion tag. Without that assertion, a tag mismatch could bypass the value comparison. Jasper reports finite bounds of 11 for identity and 9 for byte accuracy on the 8 × 8 LSQ~\cite{archive}.
+\begin{figure}[!htbp]
+\centering
+% Low-phase samples from v2_FIND_TX1.vcd, frames F0--F5.
+\setlength{\unitlength}{1pt}
+\begin{picture}(405,87)
+\footnotesize
+\multiput(153,6)(40,0){7}{\multiput(0,0)(0,4){18}{\rule{0.2pt}{0.6pt}}}
+\put(166,76){F0}\put(206,76){F1}\put(246,76){F2}\put(286,76){F3}\put(326,76){F4}\put(366,76){F5}
+\put(1,58){Store retires}\put(1,41){Cache accepts store}\put(1,24){Store queue empty}\put(1,7){Load forwarded}
+\linethickness{0.85pt}
+\put(153,56){\line(1,0){40}}
+\put(193,56){\line(1,0){40}}
+\put(233,56){\line(1,0){40}}
+\put(273,56){\line(0,1){5}}
+\put(273,61){\line(1,0){40}}
+\put(313,56){\line(0,1){5}}
+\put(313,56){\line(1,0){40}}
+\put(353,56){\line(1,0){40}}
+\put(153,39){\line(1,0){40}}
+\put(193,39){\line(1,0){40}}
+\put(233,39){\line(1,0){40}}
+\put(273,39){\line(1,0){40}}
+\put(313,39){\line(0,1){5}}
+\put(313,44){\line(1,0){40}}
+\put(353,39){\line(0,1){5}}
+\put(353,39){\line(1,0){40}}
+\put(153,27){\line(1,0){40}}
+\put(193,27){\line(1,0){40}}
+\put(233,22){\line(0,1){5}}
+\put(233,22){\line(1,0){40}}
+\put(273,22){\line(1,0){40}}
+\put(313,22){\line(1,0){40}}
+\put(353,22){\line(0,1){5}}
+\put(353,27){\line(1,0){40}}
+\put(153,5){\line(1,0){40}}
+\put(193,5){\line(1,0){40}}
+\put(233,5){\line(1,0){40}}
+\put(273,5){\line(1,0){40}}
+\put(313,5){\line(1,0){40}}
+\put(353,5){\line(0,1){5}}
+\put(353,10){\line(1,0){40}}
+\end{picture}
+\caption{Store handover in the Verilator replay of the SBY/ABC witness \texttt{v2\_FIND\_TX1.vcd}~\cite{trace}. The older store retires at F3 and the cache accepts it at F4. At F5 the store queue is empty and the younger load obtains \texttt{0x11223345} through forwarding. The preceding reference word was \texttt{0x11223344}.}\label{fig:handover}
+\end{figure}
+
+Figure~\ref{fig:handover} exercises the interval in which the store has left its queue entry and still supplies data through the in-flight store buffer.
+A second replay distinguishes three byte sources. Memory holds 0x44, an older byte store supplies 0x46, and a subsequent word store supplies 0x04 in the same lane. At F5 the load has two older overlaps and returns 0x04. Jasper reached both transaction covers at step 5. Each witness exercises a particular ordering. The independent data assertion remains undetermined beyond its finite bound.
+
+\Sub{Counterexample-Guided Environment Refinement}
+Before environment refinement, a frame-7 SBY counterexample let a younger byte store retire while an older halfword load was waiting for memory. The store changed byte 0x2081 to 0x73. The delayed load from 0x2080 returned its earlier value, 0x3344, while the reference model now expected 0x7344. The mismatch followed from the order of retirement events allowed at the isolated LSQ boundary~\cite{trace}.
+
+We refined the environment to forbid retirement of a store past an older live load. Under that assumption the byte-value assertion passed the earlier failing depth and reached bound 9. The remaining compositional obligation is to establish that the real ROB and retirement interface enforce this order across flush, index reuse, and simultaneous completion.
+
+A second boundary arises at cache acceptance: the LSQ reference updates memory at that event, whereas a nonblocking cache can retain a pending write. This timing difference matters if a younger load to the same line arrives after the forwarding buffer clears. A coupled LSQ/cache task must determine when the accepted store becomes visible to that load.
+
+
+\Sub{Further Problems Encountered}
+\textbf{Proof convergence.} The LSQ tasks ran under a 600-s task limit and a 180-s per-property limit. None of the seven LSQ safety assertions converged on the full 8 $\times$ 8 queue with its byte-level reference model, so they remain at bounds 9--18. The two P10 cache assertions stopped at bound 7. These bounds give confidence only up to the stated depth. The dedicated P8 run submitted only the eventual-drain assertion and its cover, so its other properties were left unprocessed by design.
+
+Both eventual-progress claims and the cache-checker abstractions (bus tags 1--4, one pending load) are discussed in Section~VI.
+
+\Sec{Capabilities, Limitations, and Updated Goals}
+\Sub{Memory Visibility and Eventual Progress (P7--P10)}
+The cache checker proved that in the cycle after a flush, with no store pending, the bus does not issue a load. This excludes one externally visible symptom of a stale miss-status entry (P9). The two P10 assertions, for load response data and backing-memory equality once stores have drained, reached bound 7. The checker restricts bus tags to 1--4 and permits at most one pending load to the watched line. Visibility of an accepted store to every subsequent same-line load still needs a joined LSQ--cache check.
+
+P8 distinguishes cache readiness from a store service opportunity. Loads have arbitration priority, so repeated ready cycles can still be consumed by loads. The safety assertion that the watched store waits fewer than eight open service slots reached search bound 18. Even assuming recurring drain opportunities, eventual acceptance of the watched store remains undetermined. We will check whether the finite ROB and dispatch backpressure guarantee such opportunities, and whether the store retains its identity until acceptance.
+
+\Sub{Issue Fairness and Precise Architectural State (P3, P4, P6)}
+For the watched instruction, the RS checker proved absence of double issue. The overtaking check reached bound 14. Eventual issue or cancellation by flush remains open under recurring execution-unit readiness. Jasper reached a trace in which the watched instruction waited and then issued (steps 6--9). That witness establishes one possible service sequence. Excluding starvation also requires ruling out an infinite execution in which younger requests continue to win.
+
+\Sub{Comparison with Simulation}
+The CSEE~4340 design passed its 34 simulation benchmarks, which covers only the executed programs. Simulation could not have produced the 26 unbounded proofs, which hold for every input sequence satisfying the interface contracts. Covers also reached rare orderings without hand-written stimulus (slot-1 target misprediction at step~1, RAS wraparound at step~18, store handover at step~5). The LSQ counterexample exposed a dependency on retirement order that full-core simulation can never violate and therefore never reveals. Conversely, our results are local, 12 assertions are only bounded, and several proofs are conditional, so end-to-end simulation remains necessary.
+
+\Sub{Final-Report Objectives and Acceptance Criteria}
+\textbf{Retirement order.} Bind the LSQ's ordering assumption as an assertion on the ROB/retirement producer. A satisfactory result must cover concurrent completion, flush, and reuse of a ROB tag. The P3/P4 reference model must observe both retirement slots and compare their effects in program order.
+
+\textbf{Memory composition.} Track one committed store from retirement through cache acceptance to visibility for a subsequent same-line load. Test whether finite ROB capacity and dispatch backpressure imply recurring store service opportunities despite load priority. A progress argument must justify this service assumption independently of the load-data invariant.
+
+\textbf{Method evaluation.} Use the RS age relation to bound the number of older eligible instructions. Compare full-size memory bounds with results on a reduced queue or a watched-byte model, documenting which conflicts and tag-reuse behaviors each abstraction preserves. We will distinguish local unbounded proofs, results conditional on an unproved producer contract, and finite bounds in the final report.
+
+\renewcommand{\refname}{\textbf{References}}
+\begin{thebibliography}{9}
+\bibitem{six} L. Wu, H. He, M. Zheng, C. Xu, C. Gao, and Y. Chen, \emph{A Two-Way Superscalar Out-of-Order RISC-V Processor with Non-Blocking D-Cache and RAS}, Columbia University, CSEE 4340 final report, May 2026.
+\bibitem{proposal} Y. Chen, J. Teng, and X. Xu, \emph{Compositional Formal Verification of a P6-Style Two-Way Superscalar Out-of-Order RISC-V Processor}, Columbia University, CSEE E6863 project proposal, Oct. 2026, Table I.
+\bibitem{archive} CSEE E6863 project team, JasperGold FPV checkers, Tcl scripts, and seven archived task reports, \texttt{CSEE6863\_OOO\_FV\_Project}, rev. \texttt{4eb94c6}, \texttt{p4.SIX/fv/jg/}, Nov. 29, 2026.
+\bibitem{trace} CSEE E6863 project team, SymbiYosys logs, integrated-fetch cover trace, and Verilator LSQ replays, same repository, \texttt{p4.SIX/fv/results\_2026\_11\_29/}.
+\end{thebibliography}
+\end{document}
