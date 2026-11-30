@@ -1,0 +1,394 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: micro31.ee.columbia.edu
+    User Name: yc4653
+    Printed on: Sunday, Nov29, 2026 06:15:04 PM EST
+    Working Directory: /homes/user/stud/fall25/yc4653/CSEE6863_Final_Project/CSEE6863_OOO_FV_Project/p4.SIX/fv/jg/lsq
+
+
+==============================================================
+DESIGN INFO
+==============================================================
+    Top Level Module     : LSQ
+    Clocks               : clock
+    Resets               : reset
+    Global Stopats       :     <none>
+    Global Assumptions   :     <none>
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 27
+          assumptions     : 5                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 5                   ( 100.0% )
+          assertions      : 7                   
+           - proven       : 0                   ( 0.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 7                   ( 100.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 15                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 15                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+--------------------------------------------------------------------------------------------------------------------
+       Name                                                        |    Result    |  Engine  |  Bound  |  Time    
+--------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]---------------------------------------------------------------------------------------------------
+[1]   LSQ.i_lsq.asm_dispatch_legal:precondition1                        covered         Bm            1    0.552 s      
+[2]   LSQ.i_lsq.asm_ex_legal:precondition1                              covered         Bm            2    0.678 s      
+[3]   LSQ.i_lsq.asm_retire_legal:precondition1                          covered         B             3    0.114 s      
+[4]   LSQ.i_lsq.asm_dcache_rsp_protocol:precondition1                   covered         Bm            3    0.778 s      
+[5]   LSQ.i_lsq.a_p7_load_comp_unique_live                              undetermined    AM        11 -     112.546 s    
+[6]   LSQ.i_lsq.a_p7_load_comp_unique_live:precondition1                covered         Bm            3    0.778 s      
+[7]   LSQ.i_lsq.a_p7_byte_lane_exact                                    undetermined    Bm         9 -     174.371 s    
+[8]   LSQ.i_lsq.a_p7_byte_lane_exact:precondition1                      covered         Bm            3    0.968 s      
+[9]   LSQ.i_lsq.a_l3_no_store_dup                                       undetermined    Bcustom2     13 -   81.706 s    
+[10]  LSQ.i_lsq.a_l3_no_store_dup:precondition1                         covered         Ht            4    1.187 s      
+[11]  LSQ.i_lsq.a_no_spec_store_to_dcache                               undetermined    Bm         9 -     181.072 s    
+[12]  LSQ.i_lsq.a_no_spec_store_to_dcache:precondition1                 covered         Ht            4    1.187 s      
+[13]  LSQ.i_lsq.a_p2_h4_committed_store_flag                            undetermined    Bm         9 -     181.072 s    
+[14]  LSQ.i_lsq.a_p8_watched_store_not_lost                             undetermined    Bm         9 -     181.072 s    
+[15]  LSQ.i_lsq.a_p8_watched_store_not_lost:precondition1               covered         Bm            4    1.071 s      
+[16]  LSQ.i_lsq.a_p8_bounded_drain_8_open_slots                         undetermined    Bcustom2     18 -   77.708 s    
+[17]  LSQ.i_lsq.a_p8_bounded_drain_8_open_slots:precondition1           covered         Bm            4    1.071 s      
+[18]  LSQ.i_lsq.c_tx1_handover_load                                     covered         Bm            5    2.603 s      
+[19]  LSQ.i_lsq.c_tx2a_two_stores_fwd                                   covered         Bm            5    2.658 s      
+[20]  LSQ.i_lsq.c_p8_blocked_then_drained                               covered         L         5 - 6    1.026 s      
+[21]  LSQ.i_lsq.c_flush_with_store_retire                               covered         B             3    0.114 s      
+[22]  LSQ.i_lsq.c_store_during_load_rsp                                 covered         Bm            5    2.694 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::LSQ.i_lsq.asm_watched_word_stable  i_lsq.asm_watched_word_stable  N/A temporary
+[2]   <embedded>::LSQ.i_lsq.asm_dispatch_legal  i_lsq.asm_dispatch_legal  N/A temporary       
+[3]   <embedded>::LSQ.i_lsq.asm_ex_legal  i_lsq.asm_ex_legal  N/A temporary                   
+[4]   <embedded>::LSQ.i_lsq.asm_retire_legal  i_lsq.asm_retire_legal  N/A temporary           
+[5]   <embedded>::LSQ.i_lsq.asm_dcache_rsp_protocol  i_lsq.asm_dcache_rsp_protocol  N/A temporary
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : LSQ.i_lsq.asm_watched_word_stable
+    Expression : i_lsq.asm_watched_word_stable
+    Type       : assume
+    Location   : ./v_lsq.sva, 333
+
+    Status     : temporary
+[2]
+    Name       : LSQ.i_lsq.asm_dispatch_legal
+    Expression : i_lsq.asm_dispatch_legal
+    Type       : assume
+    Location   : ./v_lsq.sva, 336
+
+    Status     : temporary
+[3]
+    Name       : LSQ.i_lsq.asm_dispatch_legal:precondition1
+    Expression : i_lsq.asm_dispatch_legal_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 336
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.552 s
+    Engine     : Bm
+
+
+[4]
+    Name       : LSQ.i_lsq.asm_ex_legal
+    Expression : i_lsq.asm_ex_legal
+    Type       : assume
+    Location   : ./v_lsq.sva, 346
+
+    Status     : temporary
+[5]
+    Name       : LSQ.i_lsq.asm_ex_legal:precondition1
+    Expression : i_lsq.asm_ex_legal_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 346
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.678 s
+    Engine     : Bm
+
+
+[6]
+    Name       : LSQ.i_lsq.asm_retire_legal
+    Expression : i_lsq.asm_retire_legal
+    Type       : assume
+    Location   : ./v_lsq.sva, 378
+
+    Status     : temporary
+[7]
+    Name       : LSQ.i_lsq.asm_retire_legal:precondition1
+    Expression : i_lsq.asm_retire_legal_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 378
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.114 s
+    Engine     : B
+
+
+[8]
+    Name       : LSQ.i_lsq.asm_dcache_rsp_protocol
+    Expression : i_lsq.asm_dcache_rsp_protocol
+    Type       : assume
+    Location   : ./v_lsq.sva, 387
+
+    Status     : temporary
+[9]
+    Name       : LSQ.i_lsq.asm_dcache_rsp_protocol:precondition1
+    Expression : i_lsq.asm_dcache_rsp_protocol_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 387
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.778 s
+    Engine     : Bm
+
+
+[10]
+    Name       : LSQ.i_lsq.a_p7_load_comp_unique_live
+    Expression : i_lsq.a_p7_load_comp_unique_live
+    Type       : assert
+    Location   : ./v_lsq.sva, 413
+
+    Result     : undetermined
+    Bound      : 11 - 
+    Time       : 112.546 s
+    Engine     : AM
+
+
+[11]
+    Name       : LSQ.i_lsq.a_p7_load_comp_unique_live:precondition1
+    Expression : i_lsq.a_p7_load_comp_unique_live_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 413
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.778 s
+    Engine     : Bm
+
+
+[12]
+    Name       : LSQ.i_lsq.a_p7_byte_lane_exact
+    Expression : i_lsq.a_p7_byte_lane_exact
+    Type       : assert
+    Location   : ./v_lsq.sva, 418
+
+    Result     : undetermined
+    Bound      : 9 - 
+    Time       : 174.371 s
+    Engine     : Bm
+
+
+[13]
+    Name       : LSQ.i_lsq.a_p7_byte_lane_exact:precondition1
+    Expression : i_lsq.a_p7_byte_lane_exact_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 418
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.968 s
+    Engine     : Bm
+
+
+[14]
+    Name       : LSQ.i_lsq.a_l3_no_store_dup
+    Expression : i_lsq.a_l3_no_store_dup
+    Type       : assert
+    Location   : ./v_lsq.sva, 424
+
+    Result     : undetermined
+    Bound      : 13 - 
+    Time       : 81.706 s
+    Engine     : Bcustom2
+
+
+[15]
+    Name       : LSQ.i_lsq.a_l3_no_store_dup:precondition1
+    Expression : i_lsq.a_l3_no_store_dup_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 424
+
+    Result     : covered
+    Bound      : 4
+    Time       : 1.187 s
+    Engine     : Ht
+
+
+[16]
+    Name       : LSQ.i_lsq.a_no_spec_store_to_dcache
+    Expression : i_lsq.a_no_spec_store_to_dcache
+    Type       : assert
+    Location   : ./v_lsq.sva, 429
+
+    Result     : undetermined
+    Bound      : 9 - 
+    Time       : 181.072 s
+    Engine     : Bm
+
+
+[17]
+    Name       : LSQ.i_lsq.a_no_spec_store_to_dcache:precondition1
+    Expression : i_lsq.a_no_spec_store_to_dcache_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 429
+
+    Result     : covered
+    Bound      : 4
+    Time       : 1.187 s
+    Engine     : Ht
+
+
+[18]
+    Name       : LSQ.i_lsq.a_p2_h4_committed_store_flag
+    Expression : i_lsq.a_p2_h4_committed_store_flag
+    Type       : assert
+    Location   : ./v_lsq.sva, 434
+
+    Result     : undetermined
+    Bound      : 9 - 
+    Time       : 181.072 s
+    Engine     : Bm
+
+
+[19]
+    Name       : LSQ.i_lsq.a_p8_watched_store_not_lost
+    Expression : i_lsq.a_p8_watched_store_not_lost
+    Type       : assert
+    Location   : ./v_lsq.sva, 439
+
+    Result     : undetermined
+    Bound      : 9 - 
+    Time       : 181.072 s
+    Engine     : Bm
+
+
+[20]
+    Name       : LSQ.i_lsq.a_p8_watched_store_not_lost:precondition1
+    Expression : i_lsq.a_p8_watched_store_not_lost_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 439
+
+    Result     : covered
+    Bound      : 4
+    Time       : 1.071 s
+    Engine     : Bm
+
+
+[21]
+    Name       : LSQ.i_lsq.a_p8_bounded_drain_8_open_slots
+    Expression : i_lsq.a_p8_bounded_drain_8_open_slots
+    Type       : assert
+    Location   : ./v_lsq.sva, 444
+
+    Result     : undetermined
+    Bound      : 18 - 
+    Time       : 77.708 s
+    Engine     : Bcustom2
+
+
+[22]
+    Name       : LSQ.i_lsq.a_p8_bounded_drain_8_open_slots:precondition1
+    Expression : i_lsq.a_p8_bounded_drain_8_open_slots_precondition1
+    Type       : cover
+    Location   : ./v_lsq.sva, 444
+
+    Result     : covered
+    Bound      : 4
+    Time       : 1.071 s
+    Engine     : Bm
+
+
+[23]
+    Name       : LSQ.i_lsq.c_tx1_handover_load
+    Expression : i_lsq.c_tx1_handover_load
+    Type       : cover
+    Location   : ./v_lsq.sva, 464
+
+    Result     : covered
+    Bound      : 5
+    Time       : 2.603 s
+    Engine     : Bm
+
+
+[24]
+    Name       : LSQ.i_lsq.c_tx2a_two_stores_fwd
+    Expression : i_lsq.c_tx2a_two_stores_fwd
+    Type       : cover
+    Location   : ./v_lsq.sva, 472
+
+    Result     : covered
+    Bound      : 5
+    Time       : 2.658 s
+    Engine     : Bm
+
+
+[25]
+    Name       : LSQ.i_lsq.c_p8_blocked_then_drained
+    Expression : i_lsq.c_p8_blocked_then_drained
+    Type       : cover
+    Location   : ./v_lsq.sva, 481
+
+    Result     : covered
+    Bound      : 5 - 6
+    Time       : 1.026 s
+    Engine     : L
+
+
+[26]
+    Name       : LSQ.i_lsq.c_flush_with_store_retire
+    Expression : i_lsq.c_flush_with_store_retire
+    Type       : cover
+    Location   : ./v_lsq.sva, 486
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.114 s
+    Engine     : B
+
+
+[27]
+    Name       : LSQ.i_lsq.c_store_during_load_rsp
+    Expression : i_lsq.c_store_during_load_rsp
+    Type       : cover
+    Location   : ./v_lsq.sva, 491
+
+    Result     : covered
+    Bound      : 5
+    Time       : 2.694 s
+    Engine     : Bm
+
+
+-------------------------------------------------------------------------------

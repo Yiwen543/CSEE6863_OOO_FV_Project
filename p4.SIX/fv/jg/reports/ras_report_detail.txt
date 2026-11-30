@@ -1,0 +1,370 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: micro31.ee.columbia.edu
+    User Name: yc4653
+    Printed on: Sunday, Nov29, 2026 06:04:39 PM EST
+    Working Directory: /homes/user/stud/fall25/yc4653/CSEE6863_Final_Project/CSEE6863_OOO_FV_Project/p4.SIX/fv/jg/ras
+
+
+==============================================================
+DESIGN INFO
+==============================================================
+    Top Level Module     : ras
+    Clocks               : clk
+    Resets               : reset
+    Global Stopats       :     <none>
+    Global Assumptions   :     <none>
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 24
+          assumptions     : 2                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 2                   ( 100.0% )
+          assertions      : 8                   
+           - proven       : 8                   ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 14                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 14                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+--------------------------------------------------------------------------------------------------------------
+       Name                                                  |    Result    |  Engine  |  Bound  |  Time    
+--------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]---------------------------------------------------------------------------------------------
+[1]   ras.i_ras.asm_update_tos_legal:precondition1                covered         PRE           1    0.000 s      
+[2]   ras.i_ras.asm_valid_in_order:precondition1                  covered         PRE           1    0.000 s      
+[3]   ras.i_ras.a_tos_in_range                                    proven          N      Infinite    0.000 s      
+[4]   ras.i_ras.a_reset_empty                                     proven          PRE    Infinite    0.000 s      
+[5]   ras.i_ras.a_reset_empty:precondition1                       covered         Hp            1    0.021 s      
+[6]   ras.i_ras.a_recovery_exact                                  proven          N      Infinite    0.001 s      
+[7]   ras.i_ras.a_recovery_exact:precondition1                    covered         PRE           1    0.000 s      
+[8]   ras.i_ras.a_call0_push_lifo                                 proven          N      Infinite    0.230 s      
+[9]   ras.i_ras.a_call0_push_lifo:precondition1                   covered         Hp            1    0.044 s      
+[10]  ras.i_ras.a_ret0_pop_dec                                    proven          Mpcustom4  Infinite  0.115 s    
+[11]  ras.i_ras.a_ret0_pop_dec:precondition1                      covered         Ht            2    0.001 s      
+[12]  ras.i_ras.a_ret0_empty_no_underflow                         proven          Mpcustom4  Infinite  0.116 s    
+[13]  ras.i_ras.a_ret0_empty_no_underflow:precondition1           covered         Hp            1    0.069 s      
+[14]  ras.i_ras.a_call_ret_swap_0                                 proven          Hp     Infinite    0.811 s      
+[15]  ras.i_ras.a_call_ret_swap_0:precondition1                   covered         Hp            1    0.149 s      
+[16]  ras.i_ras.a_dual_call_order                                 proven          Hp     Infinite    0.811 s      
+[17]  ras.i_ras.a_dual_call_order:precondition1                   covered         Hp            1    0.185 s      
+[18]  ras.i_ras.c_call_then_ret                                   covered         Mpcustom4         2  0.036 s    
+[19]  ras.i_ras.c_wraparound_full_real                            covered         AM           18    0.015 s      
+[20]  ras.i_ras.c_push_then_recover                               covered         L             3    0.002 s      
+[21]  ras.i_ras.c_dual_call                                       covered         Hp            1    0.185 s      
+[22]  ras.i_ras.c_call_ret_swap                                   covered         Hp            1    0.149 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::ras.i_ras.asm_update_tos_legal  i_ras.asm_update_tos_legal  N/A temporary   
+[2]   <embedded>::ras.i_ras.asm_valid_in_order  i_ras.asm_valid_in_order  N/A temporary       
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : ras.i_ras.asm_update_tos_legal
+    Expression : i_ras.asm_update_tos_legal
+    Type       : assume
+    Location   : ./v_ras.sva, 35
+
+    Status     : temporary
+[2]
+    Name       : ras.i_ras.asm_update_tos_legal:precondition1
+    Expression : i_ras.asm_update_tos_legal_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 35
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[3]
+    Name       : ras.i_ras.asm_valid_in_order
+    Expression : i_ras.asm_valid_in_order
+    Type       : assume
+    Location   : ./v_ras.sva, 40
+
+    Status     : temporary
+[4]
+    Name       : ras.i_ras.asm_valid_in_order:precondition1
+    Expression : i_ras.asm_valid_in_order_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 40
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[5]
+    Name       : ras.i_ras.a_tos_in_range
+    Expression : i_ras.a_tos_in_range
+    Type       : assert
+    Location   : ./v_ras.sva, 46
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : N
+
+
+[6]
+    Name       : ras.i_ras.a_reset_empty
+    Expression : i_ras.a_reset_empty
+    Type       : assert
+    Location   : ./v_ras.sva, 51
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[7]
+    Name       : ras.i_ras.a_reset_empty:precondition1
+    Expression : i_ras.a_reset_empty_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 51
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.021 s
+    Engine     : Hp
+
+
+[8]
+    Name       : ras.i_ras.a_recovery_exact
+    Expression : i_ras.a_recovery_exact
+    Type       : assert
+    Location   : ./v_ras.sva, 56
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[9]
+    Name       : ras.i_ras.a_recovery_exact:precondition1
+    Expression : i_ras.a_recovery_exact_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 56
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[10]
+    Name       : ras.i_ras.a_call0_push_lifo
+    Expression : i_ras.a_call0_push_lifo
+    Type       : assert
+    Location   : ./v_ras.sva, 61
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.230 s
+    Engine     : N
+
+
+[11]
+    Name       : ras.i_ras.a_call0_push_lifo:precondition1
+    Expression : i_ras.a_call0_push_lifo_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 61
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.044 s
+    Engine     : Hp
+
+
+[12]
+    Name       : ras.i_ras.a_ret0_pop_dec
+    Expression : i_ras.a_ret0_pop_dec
+    Type       : assert
+    Location   : ./v_ras.sva, 67
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.115 s
+    Engine     : Mpcustom4
+
+
+[13]
+    Name       : ras.i_ras.a_ret0_pop_dec:precondition1
+    Expression : i_ras.a_ret0_pop_dec_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 67
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.001 s
+    Engine     : Ht
+
+
+[14]
+    Name       : ras.i_ras.a_ret0_empty_no_underflow
+    Expression : i_ras.a_ret0_empty_no_underflow
+    Type       : assert
+    Location   : ./v_ras.sva, 73
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.116 s
+    Engine     : Mpcustom4
+
+
+[15]
+    Name       : ras.i_ras.a_ret0_empty_no_underflow:precondition1
+    Expression : i_ras.a_ret0_empty_no_underflow_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 73
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.069 s
+    Engine     : Hp
+
+
+[16]
+    Name       : ras.i_ras.a_call_ret_swap_0
+    Expression : i_ras.a_call_ret_swap_0
+    Type       : assert
+    Location   : ./v_ras.sva, 79
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.811 s
+    Engine     : Hp
+
+
+[17]
+    Name       : ras.i_ras.a_call_ret_swap_0:precondition1
+    Expression : i_ras.a_call_ret_swap_0_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 79
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.149 s
+    Engine     : Hp
+
+
+[18]
+    Name       : ras.i_ras.a_dual_call_order
+    Expression : i_ras.a_dual_call_order
+    Type       : assert
+    Location   : ./v_ras.sva, 87
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.811 s
+    Engine     : Hp
+
+
+[19]
+    Name       : ras.i_ras.a_dual_call_order:precondition1
+    Expression : i_ras.a_dual_call_order_precondition1
+    Type       : cover
+    Location   : ./v_ras.sva, 87
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.185 s
+    Engine     : Hp
+
+
+[20]
+    Name       : ras.i_ras.c_call_then_ret
+    Expression : i_ras.c_call_then_ret
+    Type       : cover
+    Location   : ./v_ras.sva, 94
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.036 s
+    Engine     : Mpcustom4
+
+
+[21]
+    Name       : ras.i_ras.c_wraparound_full_real
+    Expression : i_ras.c_wraparound_full_real
+    Type       : cover
+    Location   : ./v_ras.sva, 100
+
+    Result     : covered
+    Bound      : 18
+    Time       : 0.015 s
+    Engine     : AM
+
+
+[22]
+    Name       : ras.i_ras.c_push_then_recover
+    Expression : i_ras.c_push_then_recover
+    Type       : cover
+    Location   : ./v_ras.sva, 107
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.002 s
+    Engine     : L
+
+
+[23]
+    Name       : ras.i_ras.c_dual_call
+    Expression : i_ras.c_dual_call
+    Type       : cover
+    Location   : ./v_ras.sva, 114
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.185 s
+    Engine     : Hp
+
+
+[24]
+    Name       : ras.i_ras.c_call_ret_swap
+    Expression : i_ras.c_call_ret_swap
+    Type       : cover
+    Location   : ./v_ras.sva, 119
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.149 s
+    Engine     : Hp
+
+
+-------------------------------------------------------------------------------

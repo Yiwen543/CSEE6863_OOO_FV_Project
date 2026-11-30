@@ -1,0 +1,1531 @@
+Jasper Apps 2024.06p002 64 bits 2024.09.02 16:28:38 UTC
+
+Any disclosure about the Cadence Design Systems software or its use
+model to any third party violates the written Non-Disclosure Agreement
+between Cadence Design Systems, Inc. and the customer.
+
+THIS SOFTWARE CONTAINS CONFIDENTIAL INFORMATION AND TRADE SECRETS OF
+CADENCE DESIGN SYSTEMS, INC. USE, DISCLOSURE, OR REPRODUCTION IS
+PROHIBITED WITHOUT THE PRIOR EXPRESS WRITTEN PERMISSION OF CADENCE
+DESIGN SYSTEMS, INC.
+
+Copyright (C) 2000-2024 Cadence Design Systems, Inc. All Rights
+Reserved.  Unpublished -- rights reserved under the copyright laws of
+the United States.
+
+This product includes software developed by others and redistributed
+according to license agreement. See doc/third_party_readme.txt for
+further details.
+
+RESTRICTED RIGHTS LEGEND
+
+Use, duplication, or disclosure by the Government is subject to
+restrictions as set forth in subparagraph (c) (1) (ii) of the Rights in
+Technical Data and Computer Software clause at DFARS 252.227-7013 or
+subparagraphs (c) (1) and (2) of Commercial Computer Software -- Restricted
+Rights at 48 CFR 52.227-19, as applicable.
+
+
+                          Cadence Design Systems, Inc.
+                          2655 Seely Avenue
+                          San Jose, CA 95134
+                          Phone: 408.943.1234
+
+For technical assistance visit http://support.cadence.com.
+
+Jasper Apps Analysis Session - /homes/user/stud/fall25/yc4653/CSEE6863_Final_Project/CSEE6863_OOO_FV_Project/p4.SIX/fv/jg/lsq/jgproject/sessionLogs/session_0
+
+INFO: successfully checked out license "jasper_fao".
+INFO: reading configuration file "/user/stud/fall25/yc4653/.config/cadence/jasper.conf".
+% # JasperGold FPV Script — Task C: LSQ Safety + Discriminative Covers (LQ=8, SQ=8)
+% # (P7/H3, P2/H4, L3, P8 safety & bounded drain)
+% # Run from: p4.SIX/fv/jg/lsq
+% #   GUI:   jg -fpv lsq.tcl
+% #   Batch: jg -fpv -batch lsq.tcl
+% 
+% set ROOT_PATH ../../..
+../../..
+% set RTL_PATH  ${ROOT_PATH}/verilog
+../../../verilog
+% set PROP_PATH .
+.
+% 
+% analyze -sv12 +incdir+${ROOT_PATH} \
+    ${RTL_PATH}/sys_defs.svh \
+    ${RTL_PATH}/LSQ.sv
+[-- (VERI-1482)] Analyzing Verilog file '/tools/cadence/jasper_2024.06p002/lib/verilog/packages/std/std.sv' into library 'std'
+[-- (VERI-1482)] Analyzing Verilog file '../../../verilog/sys_defs.svh'
+[-- (VERI-1482)] Analyzing Verilog file '../../../verilog/LSQ.sv'
+[INFO (VERI-1328)] ../../../verilog/LSQ.sv(1): analyzing included file '../../../verilog/sys_defs.svh'
+% 
+% analyze -sv12 +incdir+${ROOT_PATH} \
+    ${PROP_PATH}/v_lsq.sva \
+    ${PROP_PATH}/bindings.sva
+[-- (VERI-1482)] Analyzing Verilog file './v_lsq.sva'
+[INFO (VERI-1328)] ./v_lsq.sva(1): analyzing included file '../../../verilog/sys_defs.svh'
+[-- (VERI-1482)] Analyzing Verilog file './bindings.sva'
+% 
+% elaborate -top LSQ
+INFO (ISW003): Top module name is "LSQ".
+[INFO (HIER-8002)] ../../../verilog/LSQ.sv(628): Disabling old hierarchical reference handler
+[INFO (VERI-1018)] ./v_lsq.sva(5): compiling module 'v_lsq'
+[WARN (VDB-1002)] ./v_lsq.sva(35): net 'watched_word[29]' does not have a driver
+[INFO (VERI-1018)] ../../../verilog/LSQ.sv(26): compiling module 'LSQ'
+[WARN (VERI-1209)] ../../../verilog/LSQ.sv(204): expression size 32 truncated to fit in target size 4
+[WARN (VERI-1899)] ../../../verilog/LSQ.sv(414): 'load_blocked' inside always_comb block does not represent combinational logic
+[WARN (VERI-1209)] ../../../verilog/LSQ.sv(457): expression size 32 truncated to fit in target size 4
+INFO (INL208): Elaboration synthesis summary:
+  Number of synthesized netlists          3 (1 packages)
+  Single run mode                         On
+  Pipeline                                On (2 pipelined netlists)
+  Late hierarchical reference connection  On
+  Number of analyzed Verilog modules      3 (3 synthesized)
+  Number of analyzed VHDL entities        0 (0 synthesized)
+INFO (INL003): Clearing all state information (assumes, stopats, and so forth).
+LSQ
+[<embedded>] % 
+[<embedded>] % clock clock
+[<embedded>] % reset reset
+INFO (IPM031): Clearing proof results of all properties.
+INFO (IRS006): Current reset condition is "reset".
+[<embedded>] % 
+[<embedded>] % set_prove_time_limit 600s
+[<embedded>] % set_prove_per_property_time_limit 120s
+[<embedded>] % 
+[<embedded>] % get_design_info
+Statistics [for instance "LSQ"]
+--------------------------
+# Flops:         245 (3431) (30 property flop bits)
+# Latches:       9 (86)
+# Gates:         6731 (104055)
+# Nets:          7385
+# Ports:         21
+# RTL Lines:     1093
+# RTL Instances: 2
+# Embedded Assumptions: 5
+# Embedded Assertions:  7
+# Embedded Covers:      15
+3517
+[<embedded>] % prove -all
+Ncustom1: Custom engine code is hT3Ng7hPPfiYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSl+CwjiTMAQA
+Bcustom2: Custom engine code is hT3Nm7hPr1Vp3Di1Ra2USNIGL4JypRnLKLAdF6JAyuavO2JfGCiY9OZJhcAcOUnLx5xwNdhILGrAWX9s+z2WDkKwNR7tAfClBEjRFVQeq6DU54boFgEA
+AMcustom3: Custom engine code is hT3Ng7hP/feYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSmmqwm7g9AQA
+Mpcustom4: Custom engine code is hT3NZbhP9fmY2AbBQnsjfOxn6c+6e6yL+/e8fZFmaQrnlgEA
+INFO (IPF036): Starting proof on task: "<embedded>", 22 properties to prove with 0 already proven/unreachable
+INFO (IRS029): Starting reset analysis: phase 1 of 4.
+INFO (IRS030): Running reset analysis: phase 2 of 4.
+INFO (IRS031): Running reset analysis: phase 3 of 4.
+INFO (IRS020): Starting the reset analysis simulation with a limit of 100 iterations (phase 4 of 4).
+INFO (IRS024): Reset iterations 0 to 4 analyzed.
+INFO (IRS018): Reset analysis simulation executed for 3 iterations. Assigned values for 3401 of 3401 design flops, 0 of 86 design latches, 27 of 57 internal elements.
+INFO (IRS039): Reset analysis complete.
+INFO (IPF031): Settings used for proof thread 0:
+    orchestration                 = on
+    time_limit                    = 600s
+    per_property_time_limit       = 120s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+AMcustom5: Custom engine code is hT3N1rhP11/52HrFRS21ROp2LOjVTgPvT8L8BGXHgLhaIuqtT4nARFjUqrBL+7pLmaTOzBepZW/Jm8SSrHDybSQtoNiO3y43wk+dEoWlsZizu97Fih6O6lPVG/LpWP5SsUPwlGagLNa1FKEFvwVXyX7//8prySbvSxIHXr5er+z4RAEA
+Ncustom6: Custom engine code is hT3OXrhPByJp3TrFSTLhUmMH4KVtJgmTCnNDF46yMXOKY48m4LS5nE7yBzFjA7kDuwO/GhGUpEPiky3p3wmPn3dJZHxFMsafSoObRzSC+tn7sEY0WbTdZ/FV4hL3MYH/b1CIUvXSWR4wqEoVLsmMOD4xIPT4lI1LO6ZCO7PnnWQuLwetnvKlrXx6wCW/A+x+enqslg1YPobi4wEF/EvbzOvcTYdJvl2s4H2yZg2b2ofAVN5WvhWk1HoBAA
+ADcustom7: Custom engine code is hT3Nv7hPv1752HrFRa2kROx2f/ECJeZB2AZsLdlO8VwmIuqtT4nIDFXclhg+O+o+DMmQCekbheGk0kK28laA9gaOFDXsQp29J3X615HY1IPHJWd6FUFvCHjO+p1k652b5JJvZlShNpGlGSXAiQe/mEAj6tEBAA
+Tricustom8: Custom engine code is hT3Nu7hPt1752DvFRa0kNDiyIV97VyejwM9C/jCLJjdPvusZONHY42VYUy0Q1ZotnhcVtNc56tJ5wbxv6V2+XpdsaSlHck5vfnbYjdwj1OECy9U+7oSQ0SZE3g5ayD+Phuh4odCJTjeKa2k4elM9ldQfkAEA
+Gcustom9: Custom engine code is hT3NibhPDfeYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncipMGcUXqAadachREE9F2PwhBUZUNw5kHnd4JdXkamORRgEA
+C2custom10: Custom engine code is hT3NirhPjfWYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncgkrYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuG86XYVV00BAA
+AGcustom11: Custom engine code is hT3NirhP/fmYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInnckcwYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuHEZnZByh0BAA
+Bcustom12: Custom engine code is hT3NjrhPDfiYQADBZnYcglOvK9PfWxFtenjIyBqfrgr7if/jL/yPOuK1BAflEcW0DxNH2eDIoezN2gxlQFg81RZtiWXh7aiTAidvAQA
+Ncustom13: Custom engine code is hT3NR7hPByFp3TrFSTLhUmMH4KWtJglTyV/c51BHEeZWamnJv767nE6PCak26bd3gf3XGN3rIRheufhDieCJQVISo+gNYUKhiUedBKGtsP/a18svAnlMJZudHxDFwK5ufsyoxsIyiAeSY2oi3tEuoDHr5gw42DFKAG3PqO3CEsl8Azzdt3pl5nGA1Ifv2H02eYsFzWb/nfp8PMb3F0krE/EgBcm8TD9Div8BAA
+Tricustom14: Custom engine code is hT3Nu7hP3fiYQADBZnYcglNHp9bfd7EOeniIqP/ji8sGLQu8yhsFO+wxJ+O+R0bU8g/IewXFomyos+viQnWc2xYNYmMqpo3i40O7DaZR7qfp4YqNx26KRvQ/qx0BAA
+0: Using multistage preprocessing
+0: Starting reduce
+0: Finished reduce in 0.196s
+0.0.PRE: Performing Proof Simplification...
+0.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Proof Simplification Iteration 1	[0.00 s]
+0.0.N: Proof Simplification Iteration 2	[0.10 s]
+0.0.N: Proof Simplification Iteration 3	[0.15 s]
+0.0.N: Proof Simplification Iteration 4	[0.20 s]
+0.0.N: Proof Simplification Iteration 5	[0.25 s]
+0.0.PRE: Proof Simplification completed in 0.41 s
+0.0.N: Identified and disabled 2 duplicated targets.
+0: About to start ProofGrid in its own thread with a limit of 10000 pending notifications and a limit of 10 traces.
+0: =============================== ProofGrid start ===============================
+0: ProofGrid usable level: 20
+0: Initial ProofGrid level: 1
+0: ProofGrid is starting event handling
+0.0.Hp: Proofgrid shell started at 910588@micro31(local) jg_910449_micro31_1
+0.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Proofgrid shell started at 910587@micro31(local) jg_910449_micro31_1
+0.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Next scan (0) will use per property time limit: 120s * 10 ^ 0 = 120s
+0.0.N: Starting proof for property "LSQ.i_lsq.asm_dispatch_legal:precondition1"	[0.00 s].
+0.0.Mpcustom4: Proofgrid shell started at 910621@micro31(local) jg_910449_micro31_1
+0.0.Oh: Proofgrid shell started at 910622@micro31(local) jg_910449_micro31_1
+0.0.Bm: Proofgrid shell started at 910620@micro31(local) jg_910449_micro31_1
+0.0.Ht: Proofgrid shell started at 910619@micro31(local) jg_910449_micro31_1
+0.0.Mpcustom4: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Oh: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Bm: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Ht: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Trace Attempt  1	[0.04 s]
+0.0.B: Proofgrid shell started at 910624@micro31(local) jg_910449_micro31_1
+0.0.L: Proofgrid shell started at 910623@micro31(local) jg_910449_micro31_1
+0.0.B: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.AM: Proofgrid shell started at 910625@micro31(local) jg_910449_micro31_1
+0.0.Bm: Trace Attempt  1	[0.06 s]
+0.0.L: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.AM: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Bm: A trace with 1 cycles was found. [0.06 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.asm_dispatch_legal:precondition1" was covered in 1 cycles in 0.55 s.
+0.0.B: Next scan (0) will use per property time limit: 120s * 10 ^ 0 = 120s
+0.0.B: Starting proof for property "LSQ.i_lsq.asm_ex_legal:precondition1"	[0.00 s].
+0.0.Bm: Trace Attempt  2	[0.08 s]
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.asm_dispatch_legal:precondition1"	[0.74 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.asm_ex_legal:precondition1"	[0.00 s].
+0.0.Bm: A trace with 2 cycles was found. [0.09 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.asm_ex_legal:precondition1" was covered in 2 cycles in 0.68 s.
+0.0.Mpcustom4: Trace Attempt  1	[0.10 s]
+0.0.L: Using trace diversification with seed 1 (0.05)
+0.0.L: Using LRU state removal heuristic
+0.0.L: Using states from traces to { (reset) }
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.AM: Next scan (0) will use per property time limit: 120s * 10 ^ 0 = 120s
+0.0.AM: Starting proof for property "LSQ.i_lsq.asm_retire_legal:precondition1"	[0.00 s].
+0.0.N: Stopped processing property "LSQ.i_lsq.asm_ex_legal:precondition1"	[0.09 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.asm_retire_legal:precondition1"	[0.00 s].
+0.0.B: Stopped processing property "LSQ.i_lsq.asm_ex_legal:precondition1"	[0.09 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.asm_retire_legal:precondition1"	[0.00 s].
+0.0.Ht: Trace Attempt  1	[0.10 s]
+0.0.Bm: Trace Attempt  3	[0.12 s]
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.AM: Trace Attempt  1	[0.04 s]
+0.0.Ht: Trace Attempt  2	[0.13 s]
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.N: Trace Attempt  1	[0.05 s]
+0.0.Mpcustom4: Trace Attempt  2	[0.17 s]
+0.0.Bm: A trace with 3 cycles was found. [0.17 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.asm_dcache_rsp_protocol:precondition1" was covered in 3 cycles in 0.78 s.
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.a_p7_load_comp_unique_live:precondition1" was covered in 3 cycles in 0.78 s.
+0.0.B: A trace with 3 cycles was found. [0.06 s]
+INFO (IPF047): 0.0.B: The cover property "LSQ.i_lsq.asm_retire_legal:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 0.0.B: The cover property "LSQ.i_lsq.c_flush_with_store_retire" was covered in 3 cycles in 0.11 s by the incidental trace "LSQ.i_lsq.asm_retire_legal:precondition1".
+0.0.B: Stopped processing property "LSQ.i_lsq.asm_retire_legal:precondition1"	[0.19 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p7_load_comp_unique_live"	[0.00 s].
+0.0.AM: Trace Attempt  2	[0.08 s]
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.Ht: Trace Attempt  3	[0.18 s]
+0.0.Bm: A trace with 3 cycles was found. [0.19 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.a_p7_byte_lane_exact:precondition1" was covered in 3 cycles in 0.97 s.
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.AM: Stopped processing property "LSQ.i_lsq.asm_retire_legal:precondition1"	[0.29 s].
+0.0.AM: Starting proof for property "LSQ.i_lsq.a_p7_load_comp_unique_live"	[0.00 s].
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.N: Trace Attempt  2	[0.13 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.asm_retire_legal:precondition1"	[0.29 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p7_load_comp_unique_live"	[0.00 s].
+0.0.Ht: Trace Attempt  4	[0.23 s]
+0.0.Bm: Trace Attempt  4	[0.24 s]
+0.0.AM: Trace Attempt  1	[0.03 s]
+0.0.B: Trace Attempt  4	[0.08 s]
+0.0.L: Trace Attempt  3	[0.21 s]
+0.0.N: Trace Attempt  1	[0.05 s]
+0.0.N: Trace Attempt  2	[0.10 s]
+0.0.B: Trace Attempt  5	[0.17 s]
+0.0.AM: Trace Attempt  2	[0.13 s]
+0: ProofGrid is temporarily paused because there are too many pending traces.
+0: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+0.0.Bm: A trace with 4 cycles was found. [0.36 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.a_p8_watched_store_not_lost:precondition1" was covered in 4 cycles in 1.07 s.
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots:precondition1" was covered in 4 cycles in 1.07 s.
+0: ProofGrid is temporarily paused because there are too many pending traces.
+0: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+0: ProofGrid usable level: 12
+0.0.L: Using states from traces to { LSQ.i_lsq.asm_ex_legal:precondition1 (2) }
+0.0.L: Trace Attempt  3	[0.69 s]
+0.0.L: Trace Attempt  4	[0.89 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.asm_retire_legal:precondition1 (4) }
+0.0.AM: Trace Attempt  3	[0.36 s]
+0.0.AM: Trace Attempt  4	[0.54 s]
+0.0.AM: Trace Attempt  5	[0.94 s]
+0.0.N: Trace Attempt  2	[0.21 s]
+0.0.N: Trace Attempt  3	[0.46 s]
+0.0.N: Trace Attempt  3	[0.66 s]
+0.0.Ht: A trace with 4 cycles was found. [0.64 s]
+INFO (IPF047): 0.0.Ht: The cover property "LSQ.i_lsq.a_l3_no_store_dup:precondition1" was covered in 4 cycles in 1.19 s.
+INFO (IPF047): 0.0.Ht: The cover property "LSQ.i_lsq.a_no_spec_store_to_dcache:precondition1" was covered in 4 cycles in 1.19 s.
+0.0.Ht: Trace Attempt  5	[0.70 s]
+0.0.Bm: Trace Attempt  5	[0.54 s]
+0.0.L: Trace Attempt  3	[1.21 s]
+0.0.N: Trace Attempt  4	[1.15 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.a_p8_watched_store_not_lost:precondition1 (5) }
+0.0.L: Trace Attempt  3	[1.54 s]
+0.0.N: Trace Attempt  4	[1.48 s]
+0.0.Oh: bwd trail(1): 1 1.61783s
+0.0.Oh: All properties either determined or skipped. [1.73 s]
+0.0.Oh: Exited with Success (@ 1.84 s)
+0.0.Oh: Completed, Restart ignored.
+0: ProofGrid usable level: 11
+0.0.L: A trace with 7 cycles was found. [1.77 s]
+INFO (IPF047): 0.0.L: The cover property "LSQ.i_lsq.c_p8_blocked_then_drained" was covered in 7 cycles in 1.03 s.
+0.0.L: Using states from traces to { LSQ.i_lsq.a_l3_no_store_dup:precondition1 (6) }
+0.0.L: Trace Attempt  3	[1.89 s]
+0.0.L: Trace Attempt  4	[2.14 s]
+0: ProofGrid usable level: 10
+0.0.L: Using states from traces to { LSQ.i_lsq.a_p7_byte_lane_exact:precondition1 (8) }
+0.0.L: Trace Attempt  3	[2.55 s]
+0.0.Bm: A trace with 5 cycles was found. [2.63 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.c_tx1_handover_load" was covered in 5 cycles in 2.60 s.
+0.0.Bm: A trace with 5 cycles was found. [2.69 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.c_tx2a_two_stores_fwd" was covered in 5 cycles in 2.66 s.
+0.0.Bm: A trace with 5 cycles was found. [2.71 s]
+INFO (IPF047): 0.0.Bm: The cover property "LSQ.i_lsq.c_store_during_load_rsp" was covered in 5 cycles in 2.69 s.
+0.0.N: Trace Attempt  5	[2.63 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_store_during_load_rsp (9) }
+0.0.L: Trace Attempt  3	[2.94 s]
+0.0.L: Trace Attempt  4	[3.17 s]
+0.0.N: Trace Attempt  5	[3.04 s]
+0.0.L: Trace Attempt  5	[3.45 s]
+0: ProofGrid usable level: 7
+0.0.B: Trace Attempt  8	[4.62 s]
+0.0.Mpcustom4: Trace Attempt  3	[5.15 s]
+0.0.Mpcustom4: Trace Attempt  3	[6.48 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_tx2a_two_stores_fwd (13) }
+0.0.L: Trace Attempt  3	[6.64 s]
+0.0.L: Trace Attempt  4	[6.93 s]
+0.0.AM: Trace Attempt  7	[7.10 s]
+0.0.N: Trace Attempt  6	[7.13 s]
+0.0.L: Trace Attempt  5	[7.34 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_tx1_handover_load (16) }
+0.0.L: Trace Attempt  3	[7.99 s]
+0.0.L: Trace Attempt  4	[8.27 s]
+0.0.Mpcustom4: Trace Attempt  3	[8.51 s]
+0.0.L: Trace Attempt  5	[8.71 s]
+0.0.Mpcustom4: Trace Attempt  3	[11.25 s]
+0.0.Bm: Trace Attempt  7	[11.89 s]
+0.0.AM: Trace Attempt  8	[13.66 s]
+0.0.L: Trace Attempt  7	[15.11 s]
+0.0.Mpcustom4: Trace Attempt  3	[15.56 s]
+0.0.Ht: Trace Attempt  7	[20.71 s]
+0.0.B: Trace Attempt  9	[21.70 s]
+0.0.Mpcustom4: Trace Attempt  4	[23.04 s]
+0.0.N: Trace Attempt  7	[24.48 s]
+0.0.N: Trace Attempt  1	[25.08 s]
+0.0.N: Trace Attempt  2	[25.42 s]
+0.0.N: Trace Attempt  3	[25.49 s]
+0.0.AM: Trace Attempt  9	[26.91 s]
+0.0.N: Trace Attempt  4	[29.17 s]
+0.0.Mpcustom4: Trace Attempt  3	[30.18 s]
+0.0.N: Trace Attempt  5	[36.18 s]
+0.0.L: Trace Attempt  8	[36.70 s]
+0.0.Mpcustom4: Trace Attempt  4	[40.17 s]
+0.0.Mpcustom4: Trace Attempt  5	[46.53 s]
+0.0.Bm: Trace Attempt  8	[50.21 s]
+0.0.Mpcustom4: Trace Attempt  6	[51.98 s]
+0.0.AM: Trace Attempt 10	[55.85 s]
+0.0.Mpcustom4: Trace Attempt  8	[56.76 s]
+0.0.N: Trace Attempt  6	[61.75 s]
+0.0.Mpcustom4: Trace Attempt  3	[64.89 s]
+0.0.Mpcustom4: Trace Attempt  4	[70.35 s]
+0.0.Ht: Trace Attempt  8	[72.34 s]
+0.0.Mpcustom4: Trace Attempt  5	[74.40 s]
+0.0.B: Trace Attempt 10	[76.28 s]
+0.0.Mpcustom4: Trace Attempt  6	[83.20 s]
+0.0.Mpcustom4: Trace Attempt  8	[87.84 s]
+0.0.Mpcustom4: Trace Attempt  3	[97.05 s]
+0.0.N: Trace Attempt  7	[101.32 s]
+0.0.Mpcustom4: Trace Attempt  4	[102.49 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_tx2a_two_stores_fwd (13) }
+0.0.L: Trace Attempt  3	[108.12 s]
+0.0.L: Trace Attempt  4	[108.41 s]
+0.0.L: Trace Attempt  5	[108.80 s]
+0.0.AM: Trace Attempt 11	[113.46 s]
+0.0.Mpcustom4: Trace Attempt  5	[113.69 s]
+0.0.L: Trace Attempt  7	[114.86 s]
+0.0.B: Per property time limit expired (120.00 s) [120.08 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p7_load_comp_unique_live"	[119.26 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.03 s]
+0.0.AM: Per property time limit expired (120.00 s) [120.09 s]
+0.0.AM: Stopped processing property "LSQ.i_lsq.a_p7_load_comp_unique_live"	[119.21 s].
+0.0.AM: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.B: Trace Attempt  3	[0.06 s]
+0.0.N: Per property time limit expired (120.00 s) [120.13 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p7_load_comp_unique_live"	[119.25 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.AM: Trace Attempt  1	[0.07 s]
+0.0.B: Trace Attempt  4	[0.15 s]
+0.0.N: Trace Attempt  1	[0.12 s]
+0.0.AM: Trace Attempt  2	[0.27 s]
+0.0.N: Trace Attempt  2	[0.23 s]
+0.0.B: Trace Attempt  5	[0.38 s]
+0.0.N: Trace Attempt  2	[0.51 s]
+0.0.Mpcustom4: Trace Attempt  6	[121.12 s]
+0.0.AM: Trace Attempt  3	[0.95 s]
+0.0.N: Trace Attempt  3	[1.08 s]
+0.0.N: Trace Attempt  3	[1.56 s]
+0.0.AM: Trace Attempt  4	[1.74 s]
+0.0.N: Trace Attempt  4	[3.06 s]
+0.0.N: Trace Attempt  4	[3.84 s]
+0.0.N: Trace Attempt  5	[8.97 s]
+0.0.N: Trace Attempt  5	[11.05 s]
+0.0.Mpcustom4: Trace Attempt  4	[135.62 s]
+0.0.B: Trace Attempt  7	[16.03 s]
+0.0.AM: Trace Attempt  5	[17.57 s]
+0.0.L: Trace Attempt  8	[148.48 s]
+0.0.Mpcustom4: Trace Attempt  5	[151.71 s]
+0.0.N: Trace Attempt  6	[42.25 s]
+0.0.Mpcustom4: Trace Attempt  6	[171.47 s]
+0.0.Mpcustom4: Trace Attempt  8	[176.34 s]
+0.0.B: Trace Attempt  8	[56.99 s]
+0.0.J: Proofgrid shell started at 911059@micro31(local) jg_910449_micro31_1
+0.0.J: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.L: Requesting engine job to terminate
+0.0.Hp: Requesting engine job to terminate
+0.0.Hp: Interrupted (multi)
+0.0.Hp: Interrupted. [180.86 s]
+0.0.L: Interrupted. [180.70 s]
+0.0.L: Exited with Success (@ 180.90 s)
+0.0.L: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.02 s ago
+   Last recorded RSS memory usage: 140.35 MiB, peak 206.03 MiB
+   Last recorded free memory: 22.36 GiB out of 30.84 GiB, nadir 22.36 GiB
+0.0.L: Restarting engine (local)
+0.0.U: Proofgrid shell started at 911075@micro31(local) jg_910449_micro31_1
+0.0.U2: Proofgrid shell started at 911076@micro31(local) jg_910449_micro31_1
+0.0.U: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.U2: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.J: Trace Attempt  1	[0.34 s]
+0.0.J: Trace Attempt  1	[0.34 s]
+0.0.J: Trace Attempt  2	[0.34 s]
+0.0.J: Trace Attempt  1	[0.34 s]
+0.0.J: Trace Attempt  3	[0.35 s]
+0.0.J: Trace Attempt  1	[0.35 s]
+0.0.J: Trace Attempt  4	[0.35 s]
+0.0.J: Trace Attempt  1	[0.35 s]
+0.0.J: Trace Attempt  1	[0.35 s]
+0.0.U2: Seed 1
+0.0.J: Trace Attempt  1	[0.35 s]
+0.0.J: Trace Attempt  1	[0.36 s]
+0.0.J: Trace Attempt  1	[0.37 s]
+0.0.J: Trace Attempt  1	[0.38 s]
+0.0.J: Trace Attempt  1	[0.40 s]
+0.0.J: Trace Attempt  1	[0.42 s]
+0.0.J: Trace Attempt  1	[0.46 s]
+0.0.U: Seed 1
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[60.78 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.AM: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[60.72 s].
+0.0.L: Proofgrid shell started at 911107@micro31(local) jg_910449_micro31_1
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.AM: Morphing to Ncustom1
+0.0.AM: All properties determined. [0.00 s]
+0.0.AM: Exited with Success (@ 0.00 s)
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.J: Trace Attempt  1	[0.52 s]
+0.0.L: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.Ncustom1: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.L: Using trace diversification with seed 1 (0.05)
+0.0.L: Using LRU state removal heuristic
+0.0.L: Using states from traces to { (reset) }
+0.0.B: Trace Attempt  4	[0.09 s]
+0.0.Hp: Exited with Success (@ 181.25 s)
+0.0.Hp: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.39 s ago
+   Last recorded RSS memory usage: 443.77 MiB, peak 551.88 MiB
+   Last recorded free memory: 22.36 GiB out of 30.84 GiB, nadir 22.36 GiB
+0.0.Hp: Restarting engine (local)
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.J: Trace Attempt  1	[0.61 s]
+0.0.Ncustom1: Trace Attempt  1	[0.03 s]
+0.0.Bm: Trace Attempt  9	[181.19 s]
+0.0.Ncustom1: Trace Attempt  2	[0.05 s]
+0.0.Ncustom1: Trace Attempt  3	[0.05 s]
+0.0.B: Trace Attempt  5	[0.17 s]
+0.0.Hts: Proofgrid shell started at 911113@micro31(local) jg_910449_micro31_1
+0.0.N: Trace Attempt  6	[43.74 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[60.92 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.Hts: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.L: Trace Attempt  3	[0.24 s]
+0.0.Ncustom1: Trace Attempt  3	[0.14 s]
+0.0.J: Trace Attempt  1	[0.76 s]
+0.0.Hts: Next scan (0) will use per property time limit: 120s * 10 ^ 0 = 120s
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.Ncustom1: Trace Attempt  4	[0.20 s]
+0.0.Hts: Trace Attempt  1	[0.07 s]
+0.0.Hts: Trace Attempt  2	[0.09 s]
+0.0.Hts: Trace Attempt  3	[0.12 s]
+0.0.Hts: Trace Attempt  4	[0.14 s]
+0.0.N: Trace Attempt  3	[0.20 s]
+0.0.Hts: Trace Attempt  5	[0.17 s]
+0.0.Ncustom1: Trace Attempt  4	[0.34 s]
+0.0.J: Trace Attempt  1	[0.99 s]
+0.0.N: Trace Attempt  4	[0.35 s]
+0.0.Ncustom1: Trace Attempt  5	[0.49 s]
+0.0.Hp: Proofgrid shell started at 911139@micro31(local) jg_910449_micro31_1
+0.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.L: Using states from traces to { LSQ.i_lsq.asm_ex_legal:precondition1 (2) }
+0.0.U2: Trace Attempt  1	[0.88 s]
+0.0.L: Trace Attempt  3	[0.79 s]
+0.0.J: Trace Attempt  1	[1.35 s]
+0.0.Ncustom1: Trace Attempt  5	[0.78 s]
+0.0.Hts: Trace Attempt 10	[0.69 s]
+0.0.Hts: Per property time limit expired (0.65 s) [0.69 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.70 s].
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.N: Trace Attempt  5	[0.76 s]
+0.0.L: Trace Attempt  4	[0.99 s]
+0.0.U2: Trace Attempt  3	[1.30 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.89 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.B: Trace Attempt 10	[0.94 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[1.13 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[1.02 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.N: Trace Attempt  1	[0.04 s]
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.Ncustom1: Trace Attempt  1	[0.05 s]
+0.0.B: Trace Attempt  4	[0.09 s]
+0.0.Ncustom1: Trace Attempt  2	[0.07 s]
+0.0.N: Trace Attempt  2	[0.10 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.asm_retire_legal:precondition1 (4) }
+0.0.Hts: Trace Attempt  1	[0.29 s]
+0.0.Ncustom1: Trace Attempt  2	[0.13 s]
+0.0.Hts: Trace Attempt  2	[0.31 s]
+0.0.Hts: Trace Attempt  3	[0.34 s]
+0.0.B: Trace Attempt  5	[0.19 s]
+0.0.N: Trace Attempt  2	[0.22 s]
+0.0.Hts: Trace Attempt  4	[0.37 s]
+0.0.L: Trace Attempt  3	[1.35 s]
+0.0.Ncustom1: Trace Attempt  3	[0.23 s]
+0.0.Hts: Trace Attempt  5	[0.40 s]
+0.0.J: Trace Attempt  1	[1.88 s]
+0.0.N: Trace Attempt  3	[0.33 s]
+0.0.Ncustom1: Trace Attempt  3	[0.42 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.a_p8_watched_store_not_lost:precondition1 (5) }
+0.0.N: Trace Attempt  3	[0.53 s]
+0.0.L: Trace Attempt  3	[1.71 s]
+0.0.Ncustom1: Trace Attempt  4	[0.72 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.a_l3_no_store_dup:precondition1 (6) }
+0.0.Hts: Trace Attempt  9	[0.73 s]
+0.0.Hts: Per property time limit expired (1.00 s) [1.06 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[1.06 s].
+0.0.N: Trace Attempt  4	[0.92 s]
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.N: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[0.94 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.L: Trace Attempt  3	[2.11 s]
+0.0.Ncustom1: Per property time limit expired (1.00 s) [1.02 s]
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[1.03 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.J: Trace Attempt  1	[2.67 s]
+0.0.B: Trace Attempt  8	[0.90 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[1.12 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.U: Trace Attempt  1	[2.47 s]
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.03 s]
+0.0.B: Trace Attempt  3	[0.06 s]
+0.0.Hts: Trace Attempt  1	[0.34 s]
+0.0.B: Trace Attempt  4	[0.16 s]
+0.0.L: Trace Attempt  4	[2.40 s]
+0.0.Hts: Trace Attempt  2	[0.38 s]
+0.0.U: Trace Attempt  2	[2.67 s]
+0.0.Hts: Trace Attempt  3	[0.45 s]
+0.0.Hts: Trace Attempt  4	[0.51 s]
+0.0.Hts: Trace Attempt  5	[0.56 s]
+0.0.B: Trace Attempt  5	[0.40 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.a_p7_byte_lane_exact:precondition1 (8) }
+0.0.U: Trace Attempt  3	[2.99 s]
+0.0.L: Trace Attempt  3	[2.84 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_store_during_load_rsp (9) }
+0.0.U: Trace Attempt  4	[3.47 s]
+0.0.L: Trace Attempt  3	[3.29 s]
+0.0.L: Trace Attempt  4	[3.57 s]
+0.0.U: Trace Attempt  5	[3.89 s]
+0.0.L: Trace Attempt  5	[3.90 s]
+0.0.J: Trace Attempt  1	[5.53 s]
+0.0.U2: Trace Attempt 135	[5.36 s]
+0.0.B: Trace Attempt  6	[2.82 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[3.95 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[0.00 s].
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.N: Trace Attempt  6	[0.60 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[4.20 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[0.00 s].
+0.0.B: Trace Attempt  4	[0.08 s]
+0.0.N: Trace Attempt  1	[0.03 s]
+0.0.Hts: Trace Attempt  9	[1.28 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[4.26 s].
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[0.00 s].
+0.0.N: Trace Attempt  2	[0.05 s]
+0.0.N: Trace Attempt  3	[0.05 s]
+0.0.B: Trace Attempt  5	[0.16 s]
+0.0.N: Trace Attempt  3	[0.15 s]
+0.0.Ncustom1: Trace Attempt  6	[0.70 s]
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[4.27 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[0.00 s].
+0.0.N: Trace Attempt  4	[0.23 s]
+0.0.N: Trace Attempt  4	[0.40 s]
+0.0.Hts: Trace Attempt  1	[0.46 s]
+0.0.Hts: Trace Attempt  2	[0.48 s]
+0.0.Hts: Trace Attempt  3	[0.52 s]
+0.0.Hts: Trace Attempt  4	[0.55 s]
+0.0.Ncustom1: Trace Attempt  4	[0.45 s]
+0.0.N: Trace Attempt  5	[0.62 s]
+0.0.Hts: Trace Attempt  5	[0.58 s]
+0.0.U2: Restart 1, Seed 12c5028ad
+0.0.N: Trace Attempt  5	[0.84 s]
+0.0.Ncustom1: Trace Attempt  5	[1.03 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_tx2a_two_stores_fwd (13) }
+0.0.U2: Trace Attempt  1	[7.80 s]
+0.0.L: Trace Attempt  3	[7.63 s]
+0.0.U: Trace Attempt 19	[7.99 s]
+0.0.L: Trace Attempt  4	[7.97 s]
+0.0.U2: Trace Attempt  3	[8.43 s]
+0.0.B: Trace Attempt  9	[1.32 s]
+0.0.B: Per property time limit expired (2.00 s) [2.08 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[2.08 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[0.00 s].
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.B: Trace Attempt  4	[0.09 s]
+0.0.N: Trace Attempt  6	[2.06 s]
+0.0.Hts: Trace Attempt  9	[0.96 s]
+0.0.Hts: Per property time limit expired (2.00 s) [2.06 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[2.07 s].
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[0.00 s].
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[2.13 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[0.00 s].
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_p8_watched_store_not_lost"	[1.96 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.03 s]
+0.0.L: Trace Attempt  5	[8.42 s]
+0.0.N: Trace Attempt  2	[0.06 s]
+0.0.Ncustom1: Trace Attempt  1	[0.05 s]
+0.0.B: Trace Attempt  5	[0.18 s]
+0.0.Ncustom1: Trace Attempt  2	[0.10 s]
+0.0.N: Trace Attempt  2	[0.13 s]
+0.0.N: Trace Attempt  3	[0.19 s]
+0.0.Ncustom1: Trace Attempt  2	[0.23 s]
+0.0.Hts: Trace Attempt  1	[0.27 s]
+0.0.N: Trace Attempt  3	[0.30 s]
+0.0.Hts: Trace Attempt  2	[0.29 s]
+0.0.Hts: Trace Attempt  3	[0.33 s]
+0.0.Hts: Trace Attempt  4	[0.36 s]
+0.0.Ncustom1: Trace Attempt  3	[0.35 s]
+0.0.Hts: Trace Attempt  5	[0.39 s]
+0.0.N: Trace Attempt  4	[0.46 s]
+0.0.Ncustom1: Trace Attempt  3	[0.54 s]
+0.0.N: Trace Attempt  4	[0.61 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_tx1_handover_load (16) }
+0.0.J: Trace Attempt 3597	[9.61 s]
+0.0.J: Trace Attempt  1	[9.61 s]
+0.0.L: Trace Attempt  3	[9.16 s]
+0.0.Ncustom1: Trace Attempt  4	[0.86 s]
+0.0.N: Trace Attempt  5	[0.96 s]
+0.0.L: Trace Attempt  4	[9.50 s]
+0.0.Ncustom1: Trace Attempt  5	[1.27 s]
+0.0.L: Trace Attempt  5	[9.99 s]
+0.0.Ncustom1: Trace Attempt  6	[1.62 s]
+0.0.Ncustom1: Per property time limit expired (2.00 s) [2.07 s]
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[2.06 s].
+0.0.B: Trace Attempt  9	[1.41 s]
+0.0.B: Per property time limit expired (2.00 s) [2.19 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[2.19 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.B: Trace Attempt  1	[0.04 s]
+0.0.B: Trace Attempt  2	[0.05 s]
+0.0.B: Trace Attempt  3	[0.10 s]
+0.0.N: Trace Attempt  6	[1.34 s]
+0.0.N: Per property time limit expired (2.00 s) [2.19 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[2.19 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.B: Trace Attempt  4	[0.19 s]
+0.0.Hts: Trace Attempt  9	[0.77 s]
+0.0.Hts: Per property time limit expired (2.00 s) [2.50 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_p2_h4_committed_store_flag"	[2.49 s].
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.Ncustom1: Trace Attempt  6	[0.56 s]
+0.0.B: Trace Attempt  5	[0.72 s]
+0.0.Hts: Trace Attempt  1	[0.32 s]
+0.0.Hts: Trace Attempt  2	[0.36 s]
+0.0.N: Trace Attempt  6	[0.73 s]
+0.0.Hts: Trace Attempt  3	[0.44 s]
+0.0.Hts: Trace Attempt  4	[0.49 s]
+0.0.Hts: Trace Attempt  5	[0.55 s]
+0.0.U: Trace Attempt 35	[12.28 s]
+0.0.U2: Trace Attempt 158	[12.44 s]
+0.0.Mpcustom4: Trace Attempt  4	[193.93 s]
+0.0.J: Trace Attempt 4096	[13.88 s]
+0.0.J: Trace Attempt  1	[15.51 s]
+0.0.U2: Restart 2, Seed 161972aac
+0.0.U: Trace Attempt 49	[16.36 s]
+0.0.U2: Trace Attempt  1	[16.70 s]
+0.0.U2: Trace Attempt  3	[17.18 s]
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[6.83 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[0.00 s].
+0.0.Ncustom1: Trace Attempt  1	[0.03 s]
+0.0.Ncustom1: Trace Attempt  2	[0.05 s]
+0.0.Hts: Trace Attempt  9	[1.21 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[6.50 s].
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[0.00 s].
+0.0.Ncustom1: Trace Attempt  2	[0.11 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[6.89 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[0.00 s].
+0.0.Ncustom1: Trace Attempt  3	[0.16 s]
+0.0.Ncustom1: Trace Attempt  3	[0.27 s]
+0.0.Ncustom1: Trace Attempt  4	[0.43 s]
+0.0.N: Trace Attempt  3	[0.28 s]
+0.0.Hts: Trace Attempt  1	[0.41 s]
+0.0.Hts: Trace Attempt  2	[0.43 s]
+0.0.B: Trace Attempt  6	[3.37 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[7.37 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[0.00 s].
+0.0.Hts: Trace Attempt  3	[0.47 s]
+0.0.B: Trace Attempt  1	[0.01 s]
+0.0.B: Trace Attempt  2	[0.02 s]
+0.0.Hts: Trace Attempt  4	[0.49 s]
+0.0.B: Trace Attempt  3	[0.04 s]
+0.0.Ncustom1: Trace Attempt  4	[0.58 s]
+0.0.Hts: Trace Attempt  5	[0.52 s]
+0.0.B: Trace Attempt  4	[0.08 s]
+0.0.N: Trace Attempt  4	[0.53 s]
+0.0.B: Trace Attempt  5	[0.17 s]
+0.0.N: Trace Attempt  5	[0.74 s]
+0.0.Ncustom1: Trace Attempt  5	[0.90 s]
+0.0.N: Trace Attempt  5	[0.93 s]
+0.0.Ncustom1: Trace Attempt  5	[1.20 s]
+0.0.J: Trace Attempt 4096	[19.64 s]
+0.0.L: Trace Attempt  7	[19.86 s]
+0.0.U: Trace Attempt 62	[20.64 s]
+0.0.U2: Trace Attempt 164	[21.28 s]
+0.0.Ncustom1: Trace Attempt  6	[2.05 s]
+0.0.Ncustom1: Per property time limit expired (4.00 s) [4.07 s]
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[4.07 s].
+0.0.Ncustom1: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.J: Trace Attempt  1	[21.89 s]
+0.0.Hts: Trace Attempt  9	[0.86 s]
+0.0.Hts: Per property time limit expired (4.00 s) [4.12 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[4.12 s].
+0.0.Hts: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.N: Trace Attempt  7	[4.02 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[4.08 s].
+0.0.N: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.B: Trace Attempt  9	[2.73 s]
+0.0.B: Stopped processing property "LSQ.i_lsq.a_no_spec_store_to_dcache"	[3.85 s].
+0.0.B: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.Ncustom1: Trace Attempt  6	[0.37 s]
+0.0.B: Trace Attempt  1	[0.07 s]
+0.0.B: Trace Attempt  2	[0.10 s]
+0.0.B: Trace Attempt  3	[0.21 s]
+0.0.Hts: Trace Attempt  1	[0.66 s]
+0.0.B: Trace Attempt  4	[0.49 s]
+0.0.Hts: Trace Attempt  2	[0.72 s]
+0.0.N: Trace Attempt  6	[0.75 s]
+0.0.Hts: Trace Attempt  3	[0.81 s]
+0.0.Hts: Trace Attempt  4	[0.86 s]
+0.0.Hts: Trace Attempt  5	[0.92 s]
+0.0.B: Trace Attempt  5	[1.08 s]
+0.0.U: Trace Attempt 72	[24.65 s]
+0.0.U2: Trace Attempt 315	[25.32 s]
+0.0.Mpcustom4: Trace Attempt  5	[206.21 s]
+0.0.J: Trace Attempt 6144	[27.53 s]
+0.0.U: Trace Attempt 81	[28.82 s]
+0.0.U2: Restart 3, Seed 144bd668d
+0.0.U2: Trace Attempt  1	[29.49 s]
+0.0.U2: Trace Attempt  3	[29.90 s]
+0.0.J: Trace Attempt  1	[30.41 s]
+0.0.U: Trace Attempt 90	[33.08 s]
+0.0.U2: Trace Attempt 139	[33.94 s]
+0.0.J: Trace Attempt 10240	[35.32 s]
+0.0.U: Trace Attempt 98	[37.16 s]
+0.0.Mpcustom4: Trace Attempt  6	[218.35 s]
+0.0.J: Trace Attempt  1	[38.92 s]
+0.0.U2: Trace Attempt 257	[38.92 s]
+0.0.U: Restart 1
+0.0.U: Trace Attempt  1	[39.75 s]
+0.0.U: Trace Attempt  2	[39.83 s]
+0.0.U: Trace Attempt  3	[39.96 s]
+0.0.U: Trace Attempt  4	[40.21 s]
+0.0.U: Trace Attempt  5	[40.31 s]
+0.0.U2: Trace Attempt 327	[42.98 s]
+0.0.J: Trace Attempt 10240	[43.52 s]
+0.0.B: Trace Attempt  7	[22.03 s]
+0.0.U: Trace Attempt 21	[44.33 s]
+0.0.L: Trace Attempt  8	[46.48 s]
+0.0.U2: Trace Attempt 432	[47.11 s]
+0.0.J: Trace Attempt 18432	[47.53 s]
+0.0.U: Trace Attempt 35	[48.51 s]
+0.0.J: Trace Attempt  1	[51.48 s]
+0.0.U2: Trace Attempt 563	[51.20 s]
+0.0.Mpcustom4: Trace Attempt  7	[232.12 s]
+0.0.U: Trace Attempt 49	[52.66 s]
+0.0.U2: Restart 4, Seed 15c5669a5
+0.0.U2: Trace Attempt  1	[55.07 s]
+0.0.U2: Trace Attempt  3	[55.52 s]
+0.0.J: Trace Attempt 8192	[55.89 s]
+0.0.U: Trace Attempt 61	[56.72 s]
+0.0.N: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[36.88 s].
+0.0.N: Morphing to Bcustom2
+0.0.N: All properties determined. [0.00 s]
+0.0.N: Exited with Success (@ 0.00 s)
+0.0.Hts: Trace Attempt  9	[1.58 s]
+0.0.Hts: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[36.97 s].
+0.0.Hts: Morphing to ADcustom7
+0.0.Hts: All properties determined. [0.00 s]
+0.0.Hts: Exited with Success (@ 0.00 s)
+0.0.Bcustom2: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.ADcustom7: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.B: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[36.81 s].
+0.0.Bcustom2: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.B: Morphing to I
+0.0.B: All properties determined. [0.00 s]
+0.0.B: Exited with Success (@ 0.00 s)
+0.0.Ncustom1: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[37.12 s].
+0.0.I: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Ncustom1: Morphing to AM
+0.0.Ncustom1: All properties determined. [0.00 s]
+0.0.Ncustom1: Exited with Success (@ 0.00 s)
+0.0.AM: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Bcustom2: Trace Attempt  1	[0.02 s]
+0.0.Bcustom2: Trace Attempt  2	[0.04 s]
+0.0.AM: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.ADcustom7: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.I: Starting proof for property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[0.00 s].
+0.0.Bcustom2: Trace Attempt  3	[0.06 s]
+0.0.ADcustom7: Trace Attempt  1	[0.01 s]
+0.0.AM: Trace Attempt  1	[0.03 s]
+0.0.Bcustom2: Trace Attempt  4	[0.10 s]
+0.0.ADcustom7: Trace Attempt  2	[0.06 s]
+0.0.AM: Trace Attempt  2	[0.07 s]
+0.0.Bcustom2: Trace Attempt  5	[0.16 s]
+0.0.AM: Trace Attempt  3	[0.12 s]
+0.0.ADcustom7: Trace Attempt  3	[0.13 s]
+0.0.I: Trace Attempt  5	[0.21 s]
+0.0.ADcustom7: Trace Attempt  4	[0.22 s]
+0.0.AM: Trace Attempt  4	[0.25 s]
+0.0.ADcustom7: Trace Attempt  5	[0.38 s]
+0.0.AM: Trace Attempt  5	[0.39 s]
+0.0.Ht: Requesting engine job to terminate
+0.0.Ht: Interrupted (multi)
+0.0.Ht: Interrupted. [240.22 s]
+0.0.Ht: Exited with Success (@ 240.36 s)
+0.0.Ht: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.02 s ago
+   Last recorded RSS memory usage: 118.92 MiB, peak 118.92 MiB
+   Last recorded free memory: 21.02 GiB out of 30.84 GiB, nadir 21.02 GiB
+0.0.Ht: Restarting engine (local)
+0.0.Mpcustom4: Requesting engine job to terminate
+0.0.U2: Trace Attempt 177	[59.66 s]
+0.0.AM: Trace Attempt  1	[1.02 s]
+0.0.Mpcustom4: Trace Attempt  8	[235.32 s]
+0.0.Mpcustom4: Interrupted. [240.93 s]
+0.0.Mpcustom4: Exited with Success (@ 241.07 s)
+0.0.Mpcustom4: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.02 s ago
+   Last recorded RSS memory usage: 455.59 MiB, peak 482.42 MiB
+   Last recorded free memory: 20.46 GiB out of 30.84 GiB, nadir 20.46 GiB
+0.0.Mpcustom4: Restarting engine (local)
+0.0.AM: Trace Attempt  2	[1.36 s]
+0.0.Ht: Proofgrid shell started at 911263@micro31(local) jg_910449_micro31_1
+0.0.AM: Trace Attempt  3	[1.44 s]
+0.0.Ht: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.J: Trace Attempt 16384	[60.55 s]
+0.0.ADcustom7: Trace Attempt  1	[1.59 s]
+0.0.Ht: Trace Attempt  1	[0.14 s]
+0.0.ADcustom7: Trace Attempt  2	[1.62 s]
+0.0.Ht: Trace Attempt  2	[0.17 s]
+0.0.Ht: Trace Attempt  3	[0.22 s]
+0.0.AM: Trace Attempt  5	[1.70 s]
+0.0.Ht: Trace Attempt  4	[0.31 s]
+0.0.Mpcustom4: Proofgrid shell started at 911279@micro31(local) jg_910449_micro31_1
+0.0.ADcustom7: Trace Attempt  4	[1.84 s]
+0.0.Ht: Trace Attempt  5	[0.39 s]
+0.0.Mpcustom4: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.U: Trace Attempt 71	[60.74 s]
+0.0.Mpcustom4: Trace Attempt  1	[0.21 s]
+0.0.Mpcustom4: Trace Attempt  2	[0.31 s]
+0.0.I: Trace Attempt 11	[4.57 s]
+0.0.U2: Trace Attempt 278	[63.76 s]
+0.0.Bm: Requesting engine job to terminate
+0.0.Bm: Interrupted. [245.43 s]
+0.0.Bm: Exited with Success (@ 245.55 s)
+0.0.Bm: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.01 s ago
+   Last recorded RSS memory usage: 119.16 MiB, peak 196.16 MiB
+   Last recorded free memory: 20.38 GiB out of 30.84 GiB, nadir 20.38 GiB
+0.0.Bm: Restarting engine (local)
+0.0.J: Trace Attempt 24576	[65.06 s]
+0.0.Bm: Proofgrid shell started at 911295@micro31(local) jg_910449_micro31_1
+0.0.Bm: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Bm: Trace Attempt  1	[0.08 s]
+0.0.Bm: Trace Attempt  2	[0.10 s]
+0.0.AM: Trace Attempt 12	[6.21 s]
+0.0.Bm: Trace Attempt  3	[0.15 s]
+0.0.U: Trace Attempt 81	[65.02 s]
+0.0.Bcustom2: Trace Attempt 15	[6.35 s]
+0.0.Bm: Trace Attempt  4	[0.26 s]
+0.0.ADcustom7: Trace Attempt 10	[6.50 s]
+0.0.Bm: Trace Attempt  5	[0.45 s]
+0.0.U2: Trace Attempt 442	[67.77 s]
+0.0.I: Trace Attempt 13	[9.01 s]
+0.0.Mpcustom4: Trace Attempt  3	[7.83 s]
+0.0.U: Trace Attempt 90	[69.48 s]
+0.0.Mpcustom4: Trace Attempt  3	[9.60 s]
+0.0.J: Trace Attempt 32768	[70.97 s]
+0.0.Mpcustom4: Trace Attempt  3	[11.45 s]
+0.0.U2: Trace Attempt 513	[72.35 s]
+0.0.I: Trace Attempt 14	[13.62 s]
+0.0.ADcustom7: Refinement: Adding 1 assumptions
+0.0.ADcustom7: Trace Attempt  1	[14.83 s]
+0.0.ADcustom7: Trace Attempt  2	[14.87 s]
+0.0.ADcustom7: Trace Attempt  3	[14.92 s]
+0.0.ADcustom7: Trace Attempt  4	[15.04 s]
+0.0.U: Trace Attempt 97	[73.87 s]
+0.0.ADcustom7: Trace Attempt  5	[15.17 s]
+0.0.ADcustom7: Trace Attempt  1	[15.80 s]
+0.0.ADcustom7: Trace Attempt  2	[15.85 s]
+0.0.ADcustom7: Trace Attempt  4	[16.30 s]
+0.0.AM: Trace Attempt 13	[16.38 s]
+0.0.Mpcustom4: Trace Attempt  3	[15.15 s]
+0.0.U2: Trace Attempt 606	[76.44 s]
+0.0.J: Trace Attempt 38912	[76.89 s]
+0.0.Bcustom2: Trace Attempt 16	[18.20 s]
+0.0.U: Restart 2
+0.0.U: Trace Attempt  1	[77.31 s]
+0.0.U: Trace Attempt  2	[77.36 s]
+0.0.U: Trace Attempt  3	[77.43 s]
+0.0.U: Trace Attempt  4	[77.55 s]
+0.0.U: Trace Attempt  5	[77.64 s]
+0.0.I: Trace Attempt 15	[20.05 s]
+0.0.J: Trace Attempt  1	[79.10 s]
+0.0.AM: Trace Attempt 14	[20.46 s]
+0.0.I: Trace Attempt  1	[20.91 s]
+0.0.I: Trace Attempt  2	[20.95 s]
+0.0.ADcustom7: Trace Attempt  9	[21.05 s]
+0.0.I: Trace Attempt  3	[21.11 s]
+0.0.U2: Trace Attempt 686	[80.46 s]
+0.0.Mpcustom4: Trace Attempt  4	[20.18 s]
+0.0.U: Trace Attempt 25	[81.75 s]
+0.0.Mpcustom4: Trace Attempt  5	[22.56 s]
+0.0.J: Trace Attempt 4096	[83.49 s]
+0.0.U2: Trace Attempt 815	[84.57 s]
+0.0.ADcustom7: Trace Attempt 12	[25.98 s]
+0.0.U: Trace Attempt 36	[86.05 s]
+0.0.I: Trace Attempt 14	[27.47 s]
+0.0.U2: Trace Attempt 961	[88.61 s]
+0.0.J: Trace Attempt 10240	[89.37 s]
+0.0.Mpcustom4: Trace Attempt  3	[29.37 s]
+0.0.U: Trace Attempt 49	[90.18 s]
+0.0.I: Trace Attempt 15	[32.62 s]
+0.0.U2: Restart 5, Seed 15951bee6
+0.0.Mpcustom4: Trace Attempt  4	[31.84 s]
+0.0.U2: Trace Attempt  1	[92.61 s]
+0.0.Bcustom2: Trace Attempt 17	[34.29 s]
+0.0.U2: Trace Attempt  3	[93.07 s]
+0.0.J: Trace Attempt 16384	[94.26 s]
+0.0.U: Trace Attempt 56	[94.28 s]
+0.0.U2: Trace Attempt 165	[97.11 s]
+0.0.U: Trace Attempt 66	[98.39 s]
+0.0.J: Trace Attempt 24576	[98.77 s]
+0.0.U2: Trace Attempt 305	[101.16 s]
+0.0.ADcustom7: Trace Attempt 13	[42.69 s]
+0.0.U: Trace Attempt 76	[102.67 s]
+0.0.AM: Trace Attempt 15	[45.40 s]
+0.0.J: Trace Attempt 32768	[104.90 s]
+0.0.U2: Trace Attempt 439	[105.17 s]
+0.0.Mpcustom4: Trace Attempt  5	[45.65 s]
+0.0.U: Trace Attempt 85	[107.10 s]
+0.0.ADcustom7: Trace Attempt 14	[49.86 s]
+0.0.J: Trace Attempt 36864	[109.06 s]
+0.0.U2: Trace Attempt 594	[109.23 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_tx2a_two_stores_fwd (13) }
+0.0.L: Trace Attempt  3	[109.48 s]
+0.0.L: Trace Attempt  4	[109.78 s]
+0.0.L: Trace Attempt  5	[110.22 s]
+0.0.Mpcustom4: Trace Attempt  6	[49.87 s]
+0.0.U: Trace Attempt 94	[111.43 s]
+0.0.U2: Trace Attempt 756	[114.22 s]
+0.0.J: Trace Attempt 40960	[114.62 s]
+0.0.AM: Trace Attempt 16	[57.07 s]
+0.0.Mpcustom4: Trace Attempt  3	[56.01 s]
+0.0.U: Restart 3
+0.0.U: Trace Attempt  1	[116.83 s]
+0.0.U: Trace Attempt  2	[116.87 s]
+0.0.U: Trace Attempt  3	[116.95 s]
+0.0.U: Trace Attempt  4	[117.05 s]
+0.0.U: Trace Attempt  5	[117.15 s]
+0.0.L: Trace Attempt  7	[117.22 s]
+0.0.U2: Trace Attempt 882	[118.22 s]
+0.0.J: Trace Attempt 49152	[119.10 s]
+0.0.Mpcustom4: Trace Attempt  4	[59.47 s]
+0.0.U: Trace Attempt 23	[121.26 s]
+0.0.U2: Trace Attempt 1025	[123.14 s]
+0.0.J: Trace Attempt 61440	[123.93 s]
+0.0.J: Trace Attempt  1	[123.93 s]
+0.0.U: Trace Attempt 34	[125.34 s]
+0.0.U2: Trace Attempt 1200	[127.19 s]
+0.0.J: Trace Attempt 10240	[128.48 s]
+0.0.ADcustom7: Trace Attempt 15	[70.42 s]
+0.0.I: Trace Attempt 16	[70.99 s]
+0.0.U: Trace Attempt 43	[129.84 s]
+0.0.I: Trace Attempt  1	[72.37 s]
+0.0.I: Trace Attempt  2	[72.41 s]
+0.0.U2: Trace Attempt 1329	[131.32 s]
+0.0.I: Trace Attempt  3	[72.58 s]
+0.0.J: Trace Attempt 18432	[133.03 s]
+0.0.U: Trace Attempt 54	[133.96 s]
+0.0.Mpcustom4: Trace Attempt  5	[74.09 s]
+0.0.U2: Trace Attempt 1421	[135.36 s]
+0.0.Bcustom2: Trace Attempt 18	[77.78 s]
+0.0.I: Trace Attempt 12	[78.47 s]
+0.0.J: Trace Attempt 26624	[137.57 s]
+0.0.U: Trace Attempt 62	[138.37 s]
+0.0.ADcustom7: Trace Attempt 16	[79.96 s]
+0.0.U2: Trace Attempt 1505	[139.40 s]
+0.0.Mpcustom4: Trace Attempt  6	[78.94 s]
+0.0.J: Trace Attempt 34816	[142.10 s]
+0.0.U: Trace Attempt 67	[142.80 s]
+0.0.U2: Restart 6, Seed 10fdeaced
+0.0.U2: Trace Attempt  1	[145.60 s]
+0.0.U2: Trace Attempt  3	[146.19 s]
+0.0.I: Trace Attempt 14	[87.48 s]
+0.0.U2: Trace Attempt  5	[146.31 s]
+0.0.J: Trace Attempt 45056	[146.70 s]
+0.0.U: Trace Attempt 71	[147.07 s]
+0.0.U2: Trace Attempt 156	[150.34 s]
+0.0.U: Trace Attempt 78	[151.07 s]
+0.0.J: Trace Attempt 53248	[152.97 s]
+0.0.U2: Trace Attempt 321	[154.40 s]
+0.0.U: Trace Attempt 85	[155.24 s]
+0.0.Mpcustom4: Trace Attempt  3	[94.69 s]
+0.0.Mpcustom4: Trace Attempt  4	[96.07 s]
+0.0.J: Trace Attempt 59392	[157.03 s]
+0.0.U2: Trace Attempt 497	[158.41 s]
+0.0.U: Trace Attempt 91	[159.89 s]
+0.0.J: Trace Attempt 65536	[161.11 s]
+0.0.U2: Trace Attempt 626	[162.50 s]
+0.0.I: Trace Attempt 16	[104.83 s]
+0.0.U: Trace Attempt 99	[164.01 s]
+0.0.Mpcustom4: Trace Attempt  5	[103.65 s]
+0.0.J: Trace Attempt 73728	[165.75 s]
+0.0.U2: Trace Attempt 754	[166.62 s]
+0.0.U: Restart 4
+0.0.U: Trace Attempt  1	[168.12 s]
+0.0.U: Trace Attempt  2	[168.17 s]
+0.0.U: Trace Attempt  3	[168.24 s]
+0.0.U: Trace Attempt  4	[168.35 s]
+0.0.U: Trace Attempt  5	[168.46 s]
+0.0.U: Trace Attempt  6	[168.57 s]
+0.0.U: A trace with 6 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.U: The cover property "LSQ.i_lsq.c_p8_blocked_then_drained" was covered in 6 cycles in 168.54 s.
+0.0.U: Trace Attempt  7	[168.76 s]
+0.0.J: Trace Attempt 83968	[170.06 s]
+0.0.U2: Trace Attempt 891	[170.71 s]
+0.0.U: Trace Attempt 28	[172.78 s]
+0.0.I: Trace Attempt 16	[114.54 s]
+0.0.J: Trace Attempt  1	[173.60 s]
+0.0.L: Trace Attempt  8	[173.43 s]
+0.0.U2: Trace Attempt 975	[174.72 s]
+0.0.U: Trace Attempt 44	[176.79 s]
+0.0.AM: Trace Attempt 17	[118.06 s]
+0.0.Mpcustom4: Trace Attempt  6	[116.87 s]
+0.0.J: Trace Attempt 10240	[178.07 s]
+0.0.U2: Trace Attempt 1011	[178.85 s]
+0.0.I: Per property time limit expired (119.94 s) [120.10 s]
+0.0.I: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[120.10 s].
+0.0.I: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.AM: Per property time limit expired (119.93 s) [120.25 s]
+0.0.I: Trace Attempt  4	[0.14 s]
+0.0.AM: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[120.26 s].
+0.0.AM: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.ADcustom7: Per property time limit expired (119.98 s) [120.26 s]
+0.0.ADcustom7: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[120.26 s].
+0.0.ADcustom7: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.ADcustom7: Trace Attempt  1	[0.05 s]
+0.0.AM: Trace Attempt  1	[0.07 s]
+0.0.AM: Trace Attempt  2	[0.17 s]
+0.0.ADcustom7: Trace Attempt  2	[0.16 s]
+0.0.Bcustom2: Per property time limit expired (120.00 s) [120.54 s]
+0.0.Bcustom2: Stopped processing property "LSQ.i_lsq.a_p8_bounded_drain_8_open_slots"	[120.53 s].
+0.0.Bcustom2: Starting proof for property "LSQ.i_lsq.a_l3_no_store_dup"	[0.00 s].
+0.0.I: Trace Attempt  5	[0.39 s]
+0.0.Bcustom2: Trace Attempt  1	[0.01 s]
+0.0.Bcustom2: Trace Attempt  2	[0.02 s]
+0.0.Bcustom2: Trace Attempt  3	[0.04 s]
+0.0.Bcustom2: Trace Attempt  4	[0.06 s]
+0.0.Bcustom2: Trace Attempt  5	[0.09 s]
+0.0.ADcustom7: Trace Attempt  3	[0.42 s]
+0.0.I: Trace Attempt  5	[0.59 s]
+0.0.AM: Trace Attempt  3	[0.50 s]
+0.0.ADcustom7: Trace Attempt  4	[0.55 s]
+0.0.ADcustom7: Trace Attempt  5	[0.72 s]
+0.0.AM: Trace Attempt  4	[0.90 s]
+0.0.AM: Trace Attempt  5	[1.12 s]
+0.0.U: Trace Attempt 56	[180.89 s]
+0.0.J: Trace Attempt 20480	[182.40 s]
+0.0.U2: Trace Attempt 1037	[182.87 s]
+0.0.U: Requesting engine job to terminate
+0.0.ADcustom7: Trace Attempt  7	[5.58 s]
+0.0.J: Requesting engine job to terminate
+0.0.J: Interrupted (multi)
+0.0.J: Trace Attempt 26384	[184.91 s]
+0.0.J: Interrupted. [184.91 s]
+0.0.J: Exited with Success (@ 365.57 s)
+0.0.U2: Requesting engine job to terminate
+0.0.U2: Trace Attempt 1079	[185.01 s]
+0.0.U2: Interrupted. [185.42 s]
+0.0.U: Trace Attempt 59	[183.18 s]
+0.0.U: Interrupted. [185.46 s]
+0.0.U2: Exited with Success (@ 366.45 s)
+0.0.U2: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.07 s ago
+   Last recorded RSS memory usage: 135.56 MiB, peak 167.17 MiB
+   Last recorded free memory: 18.91 GiB out of 30.84 GiB, nadir 18.91 GiB
+0.0.U2: Restarting engine (local)
+0.0.I: Trace Attempt  8	[6.63 s]
+0.0.U: Exited with Success (@ 366.84 s)
+0.0.U: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.45 s ago
+   Last recorded RSS memory usage: 596.09 MiB, peak 915.00 MiB
+   Last recorded free memory: 18.91 GiB out of 30.84 GiB, nadir 18.91 GiB
+0.0.U: Restarting engine (local)
+0.0.U2: Proofgrid shell started at 911533@micro31(local) jg_910449_micro31_1
+0.0.U2: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.U2: Seed 1
+0.0.U: Proofgrid shell started at 911549@micro31(local) jg_910449_micro31_1
+0.0.U: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.U: Seed 1
+0.0.U2: Trace Attempt  1	[1.03 s]
+0.0.I: Trace Attempt  1	[8.30 s]
+0.0.I: Trace Attempt  2	[8.35 s]
+0.0.AM: Trace Attempt  6	[8.28 s]
+0.0.U: Trace Attempt  1	[0.75 s]
+0.0.U: Trace Attempt  2	[0.81 s]
+0.0.U2: Trace Attempt  3	[1.47 s]
+0.0.U: Trace Attempt  3	[0.88 s]
+0.0.I: Trace Attempt  3	[8.61 s]
+0.0.U: Trace Attempt  4	[1.00 s]
+0.0.U: Trace Attempt  5	[1.11 s]
+0.0.I: Trace Attempt  4	[9.00 s]
+0.0.I: Trace Attempt  5	[9.55 s]
+0.0.U2: Trace Attempt 170	[5.49 s]
+0.0.U: Trace Attempt 26	[5.29 s]
+0.0.U2: Restart 1, Seed 12c5028ad
+0.0.U2: Trace Attempt  1	[7.04 s]
+0.0.U2: Trace Attempt  3	[7.49 s]
+0.0.Bcustom2: Trace Attempt 10	[14.22 s]
+0.0.I: Trace Attempt  8	[15.44 s]
+0.0.AM: Trace Attempt  8	[15.36 s]
+0.0.U: Trace Attempt 40	[9.44 s]
+0.0.Mpcustom4: Trace Attempt  4	[135.92 s]
+0.0.U2: Trace Attempt 136	[11.54 s]
+0.0.ADcustom7: Trace Attempt  9	[20.05 s]
+0.0.U: Trace Attempt 51	[13.49 s]
+0.0.Mpcustom4: Trace Attempt  5	[140.76 s]
+0.0.U2: Trace Attempt 252	[15.56 s]
+0.0.U2: Restart 2, Seed 161972aac
+0.0.U2: Trace Attempt  1	[17.74 s]
+0.0.U2: Trace Attempt  3	[18.22 s]
+0.0.Bcustom2: Trace Attempt 11	[25.13 s]
+0.0.U: Trace Attempt 58	[18.01 s]
+0.0.AM: Trace Attempt  9	[28.29 s]
+0.0.U2: Trace Attempt 159	[22.23 s]
+0.0.U: Trace Attempt 64	[22.62 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.c_store_during_load_rsp (9) }
+0.0.L: Trace Attempt  3	[209.61 s]
+0.0.L: Trace Attempt  4	[210.01 s]
+0.0.L: Trace Attempt  5	[210.32 s]
+0.0.U2: Trace Attempt 253	[26.30 s]
+0.0.Mpcustom4: Trace Attempt  6	[153.21 s]
+0.0.U: Trace Attempt 70	[27.25 s]
+0.0.I: Trace Attempt  9	[36.14 s]
+0.0.I: Trace Attempt  1	[36.95 s]
+0.0.I: Trace Attempt  2	[36.98 s]
+0.0.I: Trace Attempt  3	[37.13 s]
+0.0.I: Trace Attempt  4	[37.33 s]
+0.0.L: Trace Attempt  7	[216.09 s]
+0.0.U2: Trace Attempt 332	[30.39 s]
+0.0.I: Trace Attempt  5	[37.63 s]
+0.0.U: Trace Attempt 74	[31.65 s]
+0.0.Mpcustom4: Trace Attempt  9	[157.92 s]
+0.0.Bcustom2: Trace Attempt 12	[40.98 s]
+0.0.U2: Trace Attempt 407	[34.51 s]
+0.0.U2: Restart 3, Seed 144bd668d
+0.0.U: Trace Attempt 79	[35.81 s]
+0.0.ADcustom7: Trace Attempt 10	[43.36 s]
+0.0.U2: Trace Attempt  1	[36.49 s]
+0.0.U2: Trace Attempt  3	[36.90 s]
+0.0.I: Trace Attempt  9	[46.57 s]
+0.0.U: Trace Attempt 88	[39.84 s]
+0.0.U2: Trace Attempt 165	[40.95 s]
+0.0.U: Trace Attempt 96	[44.19 s]
+0.0.U2: Trace Attempt 327	[45.01 s]
+0.0.Mpcustom4: Trace Attempt  4	[172.53 s]
+0.0.U2: Trace Attempt 501	[49.11 s]
+0.0.U: Restart 1
+0.0.U: Trace Attempt  1	[49.26 s]
+0.0.U: Trace Attempt  2	[49.31 s]
+0.0.U: Trace Attempt  3	[49.39 s]
+0.0.U: Trace Attempt  4	[49.50 s]
+0.0.U: Trace Attempt  5	[49.60 s]
+0.0.AM: Trace Attempt 10	[58.43 s]
+0.0.U2: Trace Attempt 657	[53.16 s]
+0.0.U: Trace Attempt 24	[53.62 s]
+0.0.U2: Restart 4, Seed 15c5669a5
+0.0.L: Trace Attempt  8	[240.47 s]
+0.0.U2: Trace Attempt  1	[54.79 s]
+0.0.U2: Trace Attempt  3	[55.23 s]
+0.0.U: Trace Attempt 36	[57.85 s]
+0.0.ADcustom7: Trace Attempt 11	[65.47 s]
+0.0.U2: Trace Attempt 185	[59.32 s]
+0.0.Mpcustom4: Trace Attempt  5	[186.31 s]
+0.0.U: Trace Attempt 47	[62.20 s]
+0.0.U2: Trace Attempt 349	[63.41 s]
+0.0.U: Trace Attempt 59	[66.26 s]
+0.0.U2: Trace Attempt 505	[67.42 s]
+0.0.U: Trace Attempt 70	[70.55 s]
+0.0.U2: Trace Attempt 653	[71.44 s]
+0.0.Bcustom2: Trace Attempt 13	[81.76 s]
+0.0.U: Trace Attempt 79	[74.62 s]
+0.0.U2: Trace Attempt 831	[75.45 s]
+0.0.Mpcustom4: Trace Attempt  6	[202.20 s]
+0.0.U2: Trace Attempt 1005	[79.48 s]
+0.0.U: Trace Attempt 89	[79.05 s]
+0.0.U2: Restart 5, Seed 15951bee6
+0.0.U2: Trace Attempt  1	[81.29 s]
+0.0.U2: Trace Attempt  3	[81.74 s]
+0.0.U: Trace Attempt 99	[83.44 s]
+0.0.AM: Trace Attempt 11	[92.72 s]
+0.0.U2: Trace Attempt 171	[85.82 s]
+0.0.U: Restart 2
+0.0.U: Trace Attempt  1	[85.39 s]
+0.0.U: Trace Attempt  2	[85.44 s]
+0.0.U: Trace Attempt  3	[85.50 s]
+0.0.U: Trace Attempt  4	[85.59 s]
+0.0.U: Trace Attempt  5	[85.69 s]
+0.0.Mpcustom4: Trace Attempt  7	[212.94 s]
+0.0.U2: Trace Attempt 333	[89.90 s]
+0.0.U: Trace Attempt 23	[89.85 s]
+0.0.I: Trace Attempt 10	[100.58 s]
+0.0.U2: Trace Attempt 494	[93.94 s]
+0.0.I: Trace Attempt  1	[101.46 s]
+0.0.I: Trace Attempt  2	[101.50 s]
+0.0.U: Trace Attempt 38	[93.89 s]
+0.0.I: Trace Attempt  3	[101.67 s]
+0.0.I: Trace Attempt  4	[101.92 s]
+0.0.Mpcustom4: Trace Attempt  9	[220.47 s]
+0.0.I: Trace Attempt  5	[102.25 s]
+0.0.U2: Trace Attempt 635	[97.99 s]
+0.0.U: Trace Attempt 51	[98.23 s]
+0.0.U2: Trace Attempt 756	[102.08 s]
+0.0.U: Trace Attempt 61	[102.58 s]
+0.0.U2: Trace Attempt 932	[106.15 s]
+0.0.Mpcustom4: Trace Attempt  4	[231.95 s]
+0.0.U: Trace Attempt 71	[106.67 s]
+0.0.U2: Trace Attempt 1057	[110.20 s]
+0.0.U: Trace Attempt 81	[110.82 s]
+0.0.I: Trace Attempt  6	[102.69 s]
+0.0.I: Per property time limit expired (120.00 s) [120.05 s]
+0.0.I: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[120.04 s].
+0.0.I: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.ADcustom7: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[119.94 s].
+0.0.ADcustom7: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.ADcustom7: Trace Attempt  1	[0.06 s]
+0.0.ADcustom7: Trace Attempt  2	[0.31 s]
+0.0.I: Trace Attempt  6	[0.37 s]
+0.0.Bcustom2: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[120.74 s].
+0.0.Bcustom2: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.ADcustom7: Trace Attempt  3	[1.02 s]
+0.0.Bcustom2: Trace Attempt  1	[0.04 s]
+0.0.Bcustom2: Trace Attempt  2	[0.05 s]
+0.0.AM: Stopped processing property "LSQ.i_lsq.a_l3_no_store_dup"	[121.03 s].
+0.0.AM: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.Bcustom2: Trace Attempt  3	[0.08 s]
+0.0.Bcustom2: Trace Attempt  4	[0.17 s]
+0.0.AM: Trace Attempt  1	[0.11 s]
+0.0.U2: Trace Attempt 1229	[114.25 s]
+0.0.AM: Trace Attempt  2	[0.45 s]
+0.0.Bcustom2: Trace Attempt  5	[1.07 s]
+0.0.AM: Trace Attempt  3	[1.56 s]
+0.0.U: Trace Attempt 91	[115.12 s]
+0.0.Mpcustom4: Trace Attempt  5	[241.72 s]
+0.0.AM: Trace Attempt  4	[2.94 s]
+0.0.U2: Trace Attempt 1406	[118.31 s]
+0.0.I: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[6.87 s].
+0.0.I: Morphing to Tri
+0.0.I: All properties determined. [0.00 s]
+0.0.I: Exited with Success (@ 0.00 s)
+0.0.Tri: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.ADcustom7: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[6.90 s].
+0.0.ADcustom7: Morphing to D
+0.0.ADcustom7: All properties determined. [0.00 s]
+0.0.ADcustom7: Exited with Success (@ 0.00 s)
+0.0.D: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Bcustom2: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[5.93 s].
+0.0.Bcustom2: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.D: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.Bcustom2: Trace Attempt  1	[0.04 s]
+0.0.Bcustom2: Trace Attempt  2	[0.05 s]
+0.0.D: Trace Attempt  1	[0.04 s]
+0.0.Bcustom2: Trace Attempt  3	[0.09 s]
+0.0.AM: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[5.96 s].
+0.0.AM: Morphing to AMcustom3
+0.0.AM: All properties determined. [0.00 s]
+0.0.AM: Exited with Success (@ 0.00 s)
+0.0.AMcustom3: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Bcustom2: Trace Attempt  4	[0.19 s]
+0.0.D: Trace Attempt  2	[0.17 s]
+0.0.AMcustom3: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.U: Trace Attempt 100	[119.59 s]
+0.0.AMcustom3: Trace Attempt  1	[0.12 s]
+0.0.Tri: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.Tri: Trace Attempt  1	[0.00 s]
+0.0.M: Proofgrid shell started at 911784@micro31(local) jg_910449_micro31_1
+0.0.M: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.M: Next scan (0) will use per property time limit: 120s * 10 ^ 0 = 120s
+0.0.M: Starting proof for property "LSQ.i_lsq.a_p7_byte_lane_exact"	[0.00 s].
+0.0.M: Trace Attempt  1	[0.08 s]
+0.0.AMcustom3: Trace Attempt  2	[0.46 s]
+0.0.D: Trace Attempt  3	[0.75 s]
+0.0.Bcustom2: Trace Attempt  5	[1.09 s]
+0.0.U: Restart 3
+0.0.AMcustom3: Trace Attempt  3	[1.56 s]
+0.0.U: Trace Attempt  1	[121.16 s]
+0.0.U: Trace Attempt  2	[121.21 s]
+0.0.U: Trace Attempt  3	[121.29 s]
+0.0.U: Trace Attempt  4	[121.39 s]
+0.0.Tri:    0.05" ---- Launching main thread ----
+0.0.U: Trace Attempt  5	[121.50 s]
+0.0.D: Trace Attempt  4	[2.17 s]
+0.0.M: Trace Attempt  2	[1.64 s]
+0.0.Tri:    0.72" ---- Launching abstraction thread ----
+0.0.U2: Restart 6, Seed 10fdeaced
+0.0.Tri:    0.81" ---- Launching multi-phase simplification thread ----
+0.0.M: Trace Attempt  3	[2.37 s]
+0.0.AMcustom3: Trace Attempt  4	[2.97 s]
+0.0.U2: Trace Attempt  1	[123.29 s]
+0.0.U2: Trace Attempt  3	[123.75 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.a_p7_byte_lane_exact:precondition1 (8) }
+0.0.L: Trace Attempt  3	[309.78 s]
+0.0.L: Trace Attempt  4	[310.07 s]
+0.0.L: Trace Attempt  5	[310.46 s]
+0.0.Mpcustom4: Trace Attempt  6	[250.82 s]
+0.0.U: Trace Attempt 27	[125.50 s]
+0.0.Tri: Trace Attempt  2	[6.49 s]
+0.0.Bcustom2: Trace Attempt  6	[7.16 s]
+0.0.U2: Trace Attempt 165	[127.77 s]
+0.0.D: Trace Attempt  5	[8.93 s]
+0.0.U: Trace Attempt 40	[129.56 s]
+0.0.U2: Trace Attempt 341	[131.88 s]
+0.0.Tri: Trace Attempt  3	[13.75 s]
+0.0.U: Trace Attempt 52	[133.71 s]
+0.0.U2: Trace Attempt 513	[136.97 s]
+0.0.Tri: Trace Attempt  4	[17.65 s]
+0.0.Bcustom2: Trace Attempt  7	[18.23 s]
+0.0.L: Trace Attempt  7	[324.05 s]
+0.0.U: Trace Attempt 59	[138.39 s]
+0.0.Tri: Trace Attempt  5	[19.68 s]
+0.0.U2: Trace Attempt 660	[141.00 s]
+0.0.Mpcustom4: Trace Attempt  7	[268.48 s]
+0.0.U: Trace Attempt 67	[142.82 s]
+0.0.U2: Trace Attempt 821	[145.08 s]
+0.0.U: Trace Attempt 70	[147.01 s]
+0.0.Mpcustom4: Trace Attempt  9	[273.14 s]
+0.0.AMcustom3: Trace Attempt  5	[27.77 s]
+0.0.U2: Trace Attempt 1015	[149.15 s]
+0.0.U: Trace Attempt 76	[151.12 s]
+0.0.U2: Trace Attempt 1133	[154.48 s]
+0.0.U: Trace Attempt 84	[155.67 s]
+0.0.Mpcustom4: Trace Attempt  4	[282.25 s]
+0.0.U2: Trace Attempt 1298	[158.51 s]
+0.0.U: Trace Attempt 92	[160.17 s]
+0.0.U2: Trace Attempt 1469	[162.56 s]
+0.0.Mpcustom4: Trace Attempt  5	[287.91 s]
+0.0.M: Trace Attempt  4	[42.85 s]
+0.0.U: Restart 4
+0.0.U: Trace Attempt  1	[164.91 s]
+0.0.U: Trace Attempt  2	[164.95 s]
+0.0.U: Trace Attempt  3	[165.02 s]
+0.0.U: Trace Attempt  4	[165.13 s]
+0.0.U: Trace Attempt  5	[165.24 s]
+0.0.U2: Trace Attempt 1586	[166.56 s]
+0.0.Tri: Trace Attempt  6	[46.56 s]
+0.0.Mpcustom4: Trace Attempt  6	[294.67 s]
+0.0.U: Trace Attempt 27	[169.35 s]
+0.0.U2: Trace Attempt 1689	[170.63 s]
+0.0.U: Trace Attempt 44	[173.55 s]
+0.0.U2: Trace Attempt 1772	[174.67 s]
+0.0.U: Trace Attempt 55	[177.83 s]
+0.0.U2: Trace Attempt 1951	[178.67 s]
+0.0.U: Trace Attempt 68	[182.07 s]
+0.0.U2: Trace Attempt 2049	[184.09 s]
+0.0.U: Trace Attempt 78	[186.43 s]
+0.0.U2: Trace Attempt 2209	[188.10 s]
+0.0.Bcustom2: Trace Attempt  8	[69.11 s]
+0.0.U: Trace Attempt 87	[190.47 s]
+0.0.U2: Restart 7, Seed 149d830e3
+0.0.U2: Trace Attempt  1	[193.47 s]
+0.0.U2: Trace Attempt  3	[194.32 s]
+0.0.U: Trace Attempt 95	[194.59 s]
+0.0.L: Trace Attempt  8	[380.99 s]
+0.0.U2: Trace Attempt 143	[198.41 s]
+0.0.U: Restart 5
+0.0.U: Trace Attempt  1	[199.63 s]
+0.0.U: Trace Attempt  2	[199.68 s]
+0.0.U: Trace Attempt  3	[199.75 s]
+0.0.U: Trace Attempt  4	[199.85 s]
+0.0.U: Trace Attempt  5	[199.96 s]
+0.0.U2: Trace Attempt 286	[202.49 s]
+0.0.Mpcustom4: Trace Attempt  7	[328.15 s]
+0.0.Tri:   81.03" Simplification phase 1 complete
+0.0.U: Trace Attempt 27	[204.08 s]
+0.0.U2: Trace Attempt 425	[206.52 s]
+0.0.U: Trace Attempt 42	[208.13 s]
+0.0.U2: Trace Attempt 548	[210.55 s]
+0.0.Mpcustom4: Trace Attempt  8	[335.89 s]
+0.0.U: Trace Attempt 56	[212.50 s]
+0.0.U2: Trace Attempt 701	[214.59 s]
+0.0.U: Trace Attempt 64	[216.87 s]
+0.0.U2: Trace Attempt 849	[218.67 s]
+0.0.U: Trace Attempt 72	[221.17 s]
+0.0.AMcustom3: Trace Attempt  6	[101.92 s]
+0.0.U2: Trace Attempt 1021	[222.73 s]
+0.0.L: Using states from traces to { LSQ.i_lsq.a_l3_no_store_dup:precondition1 (6) }
+0.0.L: Trace Attempt  3	[409.90 s]
+0.0.L: Trace Attempt  4	[410.17 s]
+0.0.L: Trace Attempt  5	[410.51 s]
+0.0.U: Trace Attempt 82	[225.68 s]
+0.0.U2: Trace Attempt 1145	[226.79 s]
+0.0.U: Trace Attempt 91	[229.94 s]
+0.0.U2: Trace Attempt 1328	[230.83 s]
+INFO (IPF144): 0: Initiating shutdown of proof [600.09 s]
+0.0.Hp: Interrupted (multi)
+0.0.Hp: Time limit expired (600.00 s) [418.29 s]
+0.0.Bcustom2: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[113.31 s].
+0.0.Bcustom2: Time limit expired (600.00 s) [113.32 s]
+0.0.L: Trace Attempt  6	[411.79 s]
+0.0.L: Time limit expired (600.00 s) [419.03 s]
+0.0.L: Exited with Success (@ 600.20 s)
+0.0.Bcustom2: Exited with Success (@ 600.26 s)
+0.0.Bm: Trace Attempt  9	[1.79 s]
+0.0.Bm: Time limit expired (600.00 s) [354.46 s]
+0.0.Bm: Exited with Success (@ 600.27 s)
+0.0.D: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[113.38 s].
+0.0.Hp: Exited with Success (@ 600.28 s)
+0.0.Tri: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[112.96 s].
+0.0.AMcustom3: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[113.21 s].
+0.0.U2: Trace Attempt 1422	[233.22 s]
+0.0.U2: Time limit expired (600.00 s) [233.43 s]
+0.0.D: Time limit expired (600.00 s) [113.41 s]
+0.0.M: Stopped processing property "LSQ.i_lsq.a_p7_byte_lane_exact"	[112.85 s].
+0.0.AMcustom3: Time limit expired (600.00 s) [113.22 s]
+0.0.M: Time limit expired (600.00 s) [112.86 s]
+0.0.U2: Exited with Success (@ 600.32 s)
+0.0.AMcustom3: Exited with Success (@ 600.32 s)
+0.0.Tri: Time limit expired (600.00 s) [112.99 s]
+0.0.M: Exited with Success (@ 600.33 s)
+0.0.Tri: Exited with Success (@ 600.38 s)
+0.0.D: Exited with Success (@ 600.54 s)
+0: ProofGrid usable level: 1
+0.0.Ht: Interrupted (multi)
+0.0.Ht: Trace Attempt  9	[0.77 s]
+0.0.Ht: Time limit expired (600.00 s) [359.38 s]
+0.0.Mpcustom4: Trace Attempt  9	[338.12 s]
+0.0.Mpcustom4: Time limit expired (600.00 s) [359.00 s]
+0.0.Mpcustom4: Exited with Success (@ 600.84 s)
+0.0.Ht: Exited with Success (@ 600.87 s)
+0.0.U: Trace Attempt 95	[232.33 s]
+0.0.U: Time limit expired (600.00 s) [233.37 s]
+0.0.U: Exited with Success (@ 600.93 s)
+0: ProofGrid usable level: 0
+0: --------------------------------------------------------------
+ProofGrid Summary (utilization 99.90 %)
+--------------------------------------------------------------
+     engines started                               :    21
+     engine jobs started                           :    14
+
+    Average time in state (seconds)
+    ------------------------------------------------------
+    Engine  Pending     Running        Dead    Utilization
+    ------------------------------------------------------
+     Hp        0.61      599.13        0.00       99.90 %
+     Ht        0.87      599.60        0.00       99.86 %
+     Bm        0.33      599.74        0.00       99.94 %
+    Mpcustom4        0.56      599.41        0.00       99.91 %
+     Oh        0.09        1.73        0.00       95.00 %
+      L        0.40      599.53        0.00       99.93 %
+      J        0.12      184.91        0.00       99.93 %
+      U        0.91      417.94        0.00       99.78 %
+     U2        0.70      418.50        0.00       99.83 %
+    Bcustom2        0.13      599.98        0.00       99.98 %
+    AMcustom3        0.14      599.28        0.00       99.98 %
+    Tri        0.12      599.82        0.00       99.98 %
+      D        0.36      418.66        0.00       99.91 %
+      M        0.70      112.93        0.00       99.38 %
+    all        0.43      453.65        0.00       99.90 %
+
+    Total time in state (seconds)
+    -----------------------------------------
+            Pending     Running        Dead  
+    -----------------------------------------
+               6.05     6351.16        0.00
+
+    Data read    : 826.98 kiB
+    Data written : 65.78 kiB
+
+0: All pending notifications were processed.
+----------------------------------------
+| INFO (ICD005): 0: The proof thread was terminated because of a time_limit expiration.
+|     The current limit is 600 seconds.
+|     Modify it with the "-time_limit" switch or "set_prove_time_limit" command.
+----------------------------------------
+INFO (IPF059): 0: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 22
+                 assertions                   : 7
+                  - proven                    : 0 (0%)
+                  - bounded_proven (user)     : 0 (0%)
+                  - bounded_proven (auto)     : 0 (0%)
+                  - marked_proven             : 0 (0%)
+                  - cex                       : 0 (0%)
+                  - ar_cex                    : 0 (0%)
+                  - undetermined              : 7 (100%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+                 covers                       : 15
+                  - unreachable               : 0 (0%)
+                  - bounded_unreachable (user): 0 (0%)
+                  - covered                   : 15 (100%)
+                  - ar_covered                : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+time_limit
+[<embedded>] % report -summary -file lsq_report.txt -force
+[<embedded>] % report -all -file lsq_report_detail.txt -force
+[<embedded>] % exit -force
+[<embedded>] % INFO (IPL005): Received request to exit from the console.
+INFO (IPL014): Waiting for the Tcl-thread to exit.
+INFO: Waiting for proof threads to stop...
+INFO: Proof threads stopped.
+INFO (IPL018): The peak resident set memory use for this session was 6.683 GB.
+INFO (IPL015): The Tcl-thread exited with status 0.
+INFO (IPL016): Exiting the analysis session with status 0.

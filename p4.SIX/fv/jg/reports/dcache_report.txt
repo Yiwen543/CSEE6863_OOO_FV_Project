@@ -1,0 +1,42 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: micro31.ee.columbia.edu
+    User Name: yc4653
+    Printed on: Sunday, Nov29, 2026 07:33:06 PM EST
+    Working Directory: /homes/user/stud/fall25/yc4653/CSEE6863_Final_Project/CSEE6863_OOO_FV_Project/p4.SIX/fv/jg/dcache
+
+
+==============================================================
+RESULTS
+==============================================================
+
+--------------------------------------------------------------------------------------------------------------------------
+       Name                                                              |    Result    |  Engine  |  Bound  |  Time    
+--------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]---------------------------------------------------------------------------------------------------------
+[1]   dcache.i_dcache.asm_req_legal:precondition1                             covered         N             1    1.079 s      
+[2]   dcache.i_dcache.a_p10_load_rsp_coherent                                 undetermined    Hp         7 -     855.341 s    
+[3]   dcache.i_dcache.a_p10_load_rsp_coherent:precondition1                   covered         Ht            2    0.004 s      
+[4]   dcache.i_dcache.a_p10_mem_store_coherent                                undetermined    B          7 -     66.670 s     
+[5]   dcache.i_dcache.a_p10_mem_store_coherent:precondition1                  covered         Ht            2    0.004 s      
+[6]   dcache.i_dcache.a_p9_no_phantom_bus_after_flush                         proven          AM     Infinite    0.289 s      
+[7]   dcache.i_dcache.a_p9_no_phantom_bus_after_flush:precondition1           covered         Ht            2    0.004 s      
+[8]   dcache.i_dcache.c_load_hit                                              covered         AM            4    0.962 s      
+[9]   dcache.i_dcache.c_store_then_load_visible                               covered         AM            4    0.962 s      
+[10]  dcache.i_dcache.c_store_miss_drain                                      covered         AM            4    0.962 s      
+[11]  dcache.i_dcache.c_flush_with_inflight_load                              covered         Ht            2    0.268 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::dcache.i_dcache.asm_watched_key_stable  i_dcache.asm_watched_key_stable  N/A temporary
+[2]   <embedded>::dcache.i_dcache.asm_req_legal  i_dcache.asm_req_legal  N/A temporary        
+[3]   <embedded>::dcache.i_dcache.asm_mem_rsp_legal  i_dcache.asm_mem_rsp_legal  N/A temporary

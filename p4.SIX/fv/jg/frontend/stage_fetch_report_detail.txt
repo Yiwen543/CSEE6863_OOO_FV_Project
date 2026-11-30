@@ -1,0 +1,313 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: micro31.ee.columbia.edu
+    User Name: yc4653
+    Printed on: Sunday, Nov29, 2026 06:04:54 PM EST
+    Working Directory: /homes/user/stud/fall25/yc4653/CSEE6863_Final_Project/CSEE6863_OOO_FV_Project/p4.SIX/fv/jg/frontend
+
+
+==============================================================
+DESIGN INFO
+==============================================================
+    Top Level Module     : stage_fetch
+    Clocks               : clock
+    Resets               : reset
+    Global Stopats       :     <none>
+    Global Assumptions   :     <none>
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 20
+          assumptions     : 3                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 3                   ( 100.0% )
+          assertions      : 7                   
+           - proven       : 7                   ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 10                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 10                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                                     |    Result    |  Engine  |  Bound  |  Time    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]--------------------------------------------------------------------------------------------------------------------------------
+[1]   stage_fetch.i_stage_fetch.asm_ras_tos_legal:precondition1                                      covered         N             1    0.424 s      
+[2]   stage_fetch.i_stage_fetch.a_p5_h2_nonbranch_no_pred_taken                                      proven          Hp     Infinite    0.469 s      
+[3]   stage_fetch.i_stage_fetch.a_p5_h2_nonbranch_seq_pc                                             proven          Hp     Infinite    0.734 s      
+[4]   stage_fetch.i_stage_fetch.a_p5_h2_nonbranch_seq_pc:precondition1                               covered         Ht            3    0.005 s      
+[5]   stage_fetch.i_stage_fetch.a_p5_slot0_taken_squashes_slot1                                      proven          PRE    Infinite    0.000 s      
+[6]   stage_fetch.i_stage_fetch.a_p5_slot0_taken_squashes_slot1:precondition1                        covered         Ht            3    0.036 s      
+[7]   stage_fetch.i_stage_fetch.a_p5_stall_holds_pc_ghr_tos                                          proven          Hp     Infinite    0.735 s      
+[8]   stage_fetch.i_stage_fetch.a_p5_stall_holds_pc_ghr_tos:precondition1                            covered         Hp            1    0.474 s      
+[9]   stage_fetch.i_stage_fetch.a_p5_f2_target_only_mispred_recovery                                 proven          Hp     Infinite    0.735 s      
+[10]  stage_fetch.i_stage_fetch.a_p5_f2_target_only_mispred_recovery:precondition1                   covered         Hp            1    0.501 s      
+[11]  stage_fetch.i_stage_fetch.a_p5_f2_next_accepted_fetch_matches_redirect                         proven          AM     Infinite    1.763 s      
+[12]  stage_fetch.i_stage_fetch.a_p5_f2_next_accepted_fetch_matches_redirect:precondition1           covered         Ht            3    0.036 s      
+[13]  stage_fetch.i_stage_fetch.a_p5_f1_good_retire_preserves_ras                                    proven          Hp     Infinite    0.735 s      
+[14]  stage_fetch.i_stage_fetch.a_p5_f1_good_retire_preserves_ras:precondition1                      covered         Ht            3    0.069 s      
+[15]  stage_fetch.i_stage_fetch.c_true_btb_alias_blocked                                             covered         Bm            3    0.096 s      
+[16]  stage_fetch.i_stage_fetch.c_target_only_mispred_recover_fetch                                  covered         Ht            3    0.036 s      
+[17]  stage_fetch.i_stage_fetch.c_stall_freezes_history                                              covered         Bm            3    0.122 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::stage_fetch.i_stage_fetch.asm_addr_64kb_aligned  i_stage_fetch.asm_addr_64kb_aligned  N/A temporary
+[2]   <embedded>::stage_fetch.i_stage_fetch.asm_ras_tos_legal  i_stage_fetch.asm_ras_tos_legal  N/A temporary
+[3]   <embedded>::stage_fetch.i_stage_fetch.asm_imem_bus_legal  i_stage_fetch.asm_imem_bus_legal  N/A temporary
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : stage_fetch.i_stage_fetch.asm_addr_64kb_aligned
+    Expression : i_stage_fetch.asm_addr_64kb_aligned
+    Type       : assume
+    Location   : ./v_stage_fetch.sva, 73
+
+    Status     : temporary
+[2]
+    Name       : stage_fetch.i_stage_fetch.asm_ras_tos_legal
+    Expression : i_stage_fetch.asm_ras_tos_legal
+    Type       : assume
+    Location   : ./v_stage_fetch.sva, 80
+
+    Status     : temporary
+[3]
+    Name       : stage_fetch.i_stage_fetch.asm_ras_tos_legal:precondition1
+    Expression : i_stage_fetch.asm_ras_tos_legal_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 80
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.424 s
+    Engine     : N
+
+
+[4]
+    Name       : stage_fetch.i_stage_fetch.asm_imem_bus_legal
+    Expression : i_stage_fetch.asm_imem_bus_legal
+    Type       : assume
+    Location   : ./v_stage_fetch.sva, 85
+
+    Status     : temporary
+[5]
+    Name       : stage_fetch.i_stage_fetch.a_p5_h2_nonbranch_no_pred_taken
+    Expression : i_stage_fetch.a_p5_h2_nonbranch_no_pred_taken
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 94
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.469 s
+    Engine     : Hp
+
+
+[6]
+    Name       : stage_fetch.i_stage_fetch.a_p5_h2_nonbranch_seq_pc
+    Expression : i_stage_fetch.a_p5_h2_nonbranch_seq_pc
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 100
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.734 s
+    Engine     : Hp
+
+
+[7]
+    Name       : stage_fetch.i_stage_fetch.a_p5_h2_nonbranch_seq_pc:precondition1
+    Expression : i_stage_fetch.a_p5_h2_nonbranch_seq_pc_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 100
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.005 s
+    Engine     : Ht
+
+
+[8]
+    Name       : stage_fetch.i_stage_fetch.a_p5_slot0_taken_squashes_slot1
+    Expression : i_stage_fetch.a_p5_slot0_taken_squashes_slot1
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 109
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[9]
+    Name       : stage_fetch.i_stage_fetch.a_p5_slot0_taken_squashes_slot1:precondition1
+    Expression : i_stage_fetch.a_p5_slot0_taken_squashes_slot1_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 109
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.036 s
+    Engine     : Ht
+
+
+[10]
+    Name       : stage_fetch.i_stage_fetch.a_p5_stall_holds_pc_ghr_tos
+    Expression : i_stage_fetch.a_p5_stall_holds_pc_ghr_tos
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 114
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.735 s
+    Engine     : Hp
+
+
+[11]
+    Name       : stage_fetch.i_stage_fetch.a_p5_stall_holds_pc_ghr_tos:precondition1
+    Expression : i_stage_fetch.a_p5_stall_holds_pc_ghr_tos_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 114
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.474 s
+    Engine     : Hp
+
+
+[12]
+    Name       : stage_fetch.i_stage_fetch.a_p5_f2_target_only_mispred_recovery
+    Expression : i_stage_fetch.a_p5_f2_target_only_mispred_recovery
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 123
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.735 s
+    Engine     : Hp
+
+
+[13]
+    Name       : stage_fetch.i_stage_fetch.a_p5_f2_target_only_mispred_recovery:precondition1
+    Expression : i_stage_fetch.a_p5_f2_target_only_mispred_recovery_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 123
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.501 s
+    Engine     : Hp
+
+
+[14]
+    Name       : stage_fetch.i_stage_fetch.a_p5_f2_next_accepted_fetch_matches_redirect
+    Expression : i_stage_fetch.a_p5_f2_next_accepted_fetch_matches_redirect
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 132
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 1.763 s
+    Engine     : AM
+
+
+[15]
+    Name       : stage_fetch.i_stage_fetch.a_p5_f2_next_accepted_fetch_matches_redirect:precondition1
+    Expression : i_stage_fetch.a_p5_f2_next_accepted_fetch_matches_redirect_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 132
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.036 s
+    Engine     : Ht
+
+
+[16]
+    Name       : stage_fetch.i_stage_fetch.a_p5_f1_good_retire_preserves_ras
+    Expression : i_stage_fetch.a_p5_f1_good_retire_preserves_ras
+    Type       : assert
+    Location   : ./v_stage_fetch.sva, 137
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.735 s
+    Engine     : Hp
+
+
+[17]
+    Name       : stage_fetch.i_stage_fetch.a_p5_f1_good_retire_preserves_ras:precondition1
+    Expression : i_stage_fetch.a_p5_f1_good_retire_preserves_ras_precondition1
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 137
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.069 s
+    Engine     : Ht
+
+
+[18]
+    Name       : stage_fetch.i_stage_fetch.c_true_btb_alias_blocked
+    Expression : i_stage_fetch.c_true_btb_alias_blocked
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 146
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.096 s
+    Engine     : Bm
+
+
+[19]
+    Name       : stage_fetch.i_stage_fetch.c_target_only_mispred_recover_fetch
+    Expression : i_stage_fetch.c_target_only_mispred_recover_fetch
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 152
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.036 s
+    Engine     : Ht
+
+
+[20]
+    Name       : stage_fetch.i_stage_fetch.c_stall_freezes_history
+    Expression : i_stage_fetch.c_stall_freezes_history
+    Type       : cover
+    Location   : ./v_stage_fetch.sva, 158
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.122 s
+    Engine     : Bm
+
+
+-------------------------------------------------------------------------------

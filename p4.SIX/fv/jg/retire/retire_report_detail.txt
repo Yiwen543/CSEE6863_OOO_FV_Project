@@ -1,0 +1,373 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: micro31.ee.columbia.edu
+    User Name: yc4653
+    Printed on: Sunday, Nov29, 2026 06:04:44 PM EST
+    Working Directory: /homes/user/stud/fall25/yc4653/CSEE6863_Final_Project/CSEE6863_OOO_FV_Project/p4.SIX/fv/jg/retire
+
+
+==============================================================
+DESIGN INFO
+==============================================================
+    Top Level Module     : stage_retire
+    Clocks               : clock
+    Resets               : reset
+    Global Stopats       :     <none>
+    Global Assumptions   :     <none>
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 25
+          assumptions     : 4                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 4                   ( 100.0% )
+          assertions      : 9                   
+           - proven       : 9                   ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 12                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 12                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+--------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                          |    Result    |  Engine  |  Bound  |  Time    
+--------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]---------------------------------------------------------------------------------------------------------------------
+[1]   stage_retire.i_retire.a_p1_no_phantom_flush                                         proven          PRE    Infinite    0.000 s      
+[2]   stage_retire.i_retire.a_p1_no_phantom_flush:precondition1                           covered         N             1    0.106 s      
+[3]   stage_retire.i_retire.a_p1_in_order_retire                                          proven          N      Infinite    0.000 s      
+[4]   stage_retire.i_retire.a_p1_in_order_retire:precondition1                            covered         N             1    0.106 s      
+[5]   stage_retire.i_retire.a_p1_slot0_mispred_blocks_slot1                               proven          N      Infinite    0.000 s      
+[6]   stage_retire.i_retire.a_p1_slot0_mispred_blocks_slot1:precondition1                 covered         N             1    0.002 s      
+[7]   stage_retire.i_retire.a_p1_no_dual_store                                            proven          N      Infinite    0.001 s      
+[8]   stage_retire.i_retire.a_p1_x0_no_wb                                                 proven          PRE    Infinite    0.000 s      
+[9]   stage_retire.i_retire.a_p2_wfi_waits_committed                                      proven          N      Infinite    0.000 s      
+[10]  stage_retire.i_retire.a_p2_wfi_waits_committed:precondition1                        covered         N             1    0.001 s      
+[11]  stage_retire.i_retire.a_p2_wfi_unblocked_on_spec_sq                                 proven          N      Infinite    0.001 s      
+[12]  stage_retire.i_retire.a_p2_wfi_unblocked_on_spec_sq:precondition1                   covered         N             1    0.001 s      
+[13]  stage_retire.i_retire.a_r1_no_retire_after_halt_or_illegal0                         proven          N      Infinite    0.001 s      
+[14]  stage_retire.i_retire.a_r1_no_retire_after_halt_or_illegal0:precondition1           covered         N             1    0.001 s      
+[15]  stage_retire.i_retire.a_r2_slot1_mispred_recovery                                   proven          N      Infinite    0.000 s      
+[16]  stage_retire.i_retire.a_r2_slot1_mispred_recovery:precondition1                     covered         N             1    0.106 s      
+[17]  stage_retire.i_retire.c_dual_retire                                                 covered         N             1    0.001 s      
+[18]  stage_retire.i_retire.c_slot1_blocked_by_slot0                                      covered         N             1    0.002 s      
+[19]  stage_retire.i_retire.c_slot1_target_mispred_recovery                               covered         N             1    0.001 s      
+[20]  stage_retire.i_retire.c_wfi_blocked_then_released                                   covered         N             2    0.001 s      
+[21]  stage_retire.i_retire.c_wfi_spec_sq_ok                                              covered         N             1    0.001 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::stage_retire.i_retire.asm_rob_tag_consec  i_retire.asm_rob_tag_consec  N/A temporary
+[2]   <embedded>::stage_retire.i_retire.asm_decoder_mutex_0  i_retire.asm_decoder_mutex_0  N/A temporary
+[3]   <embedded>::stage_retire.i_retire.asm_decoder_mutex_1  i_retire.asm_decoder_mutex_1  N/A temporary
+[4]   <embedded>::stage_retire.i_retire.asm_sq_flags_consistent  i_retire.asm_sq_flags_consistent  N/A temporary
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : stage_retire.i_retire.asm_rob_tag_consec
+    Expression : i_retire.asm_rob_tag_consec
+    Type       : assume
+    Location   : ./v_retire.sva, 74
+
+    Status     : temporary
+[2]
+    Name       : stage_retire.i_retire.asm_decoder_mutex_0
+    Expression : i_retire.asm_decoder_mutex_0
+    Type       : assume
+    Location   : ./v_retire.sva, 79
+
+    Status     : temporary
+[3]
+    Name       : stage_retire.i_retire.asm_decoder_mutex_1
+    Expression : i_retire.asm_decoder_mutex_1
+    Type       : assume
+    Location   : ./v_retire.sva, 85
+
+    Status     : temporary
+[4]
+    Name       : stage_retire.i_retire.asm_sq_flags_consistent
+    Expression : i_retire.asm_sq_flags_consistent
+    Type       : assume
+    Location   : ./v_retire.sva, 91
+
+    Status     : temporary
+[5]
+    Name       : stage_retire.i_retire.a_p1_no_phantom_flush
+    Expression : i_retire.a_p1_no_phantom_flush
+    Type       : assert
+    Location   : ./v_retire.sva, 99
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[6]
+    Name       : stage_retire.i_retire.a_p1_no_phantom_flush:precondition1
+    Expression : i_retire.a_p1_no_phantom_flush_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 99
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.106 s
+    Engine     : N
+
+
+[7]
+    Name       : stage_retire.i_retire.a_p1_in_order_retire
+    Expression : i_retire.a_p1_in_order_retire
+    Type       : assert
+    Location   : ./v_retire.sva, 104
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : N
+
+
+[8]
+    Name       : stage_retire.i_retire.a_p1_in_order_retire:precondition1
+    Expression : i_retire.a_p1_in_order_retire_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 104
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.106 s
+    Engine     : N
+
+
+[9]
+    Name       : stage_retire.i_retire.a_p1_slot0_mispred_blocks_slot1
+    Expression : i_retire.a_p1_slot0_mispred_blocks_slot1
+    Type       : assert
+    Location   : ./v_retire.sva, 109
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : N
+
+
+[10]
+    Name       : stage_retire.i_retire.a_p1_slot0_mispred_blocks_slot1:precondition1
+    Expression : i_retire.a_p1_slot0_mispred_blocks_slot1_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 109
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.002 s
+    Engine     : N
+
+
+[11]
+    Name       : stage_retire.i_retire.a_p1_no_dual_store
+    Expression : i_retire.a_p1_no_dual_store
+    Type       : assert
+    Location   : ./v_retire.sva, 114
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[12]
+    Name       : stage_retire.i_retire.a_p1_x0_no_wb
+    Expression : i_retire.a_p1_x0_no_wb
+    Type       : assert
+    Location   : ./v_retire.sva, 119
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[13]
+    Name       : stage_retire.i_retire.a_p2_wfi_waits_committed
+    Expression : i_retire.a_p2_wfi_waits_committed
+    Type       : assert
+    Location   : ./v_retire.sva, 125
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : N
+
+
+[14]
+    Name       : stage_retire.i_retire.a_p2_wfi_waits_committed:precondition1
+    Expression : i_retire.a_p2_wfi_waits_committed_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 125
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.001 s
+    Engine     : N
+
+
+[15]
+    Name       : stage_retire.i_retire.a_p2_wfi_unblocked_on_spec_sq
+    Expression : i_retire.a_p2_wfi_unblocked_on_spec_sq
+    Type       : assert
+    Location   : ./v_retire.sva, 130
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[16]
+    Name       : stage_retire.i_retire.a_p2_wfi_unblocked_on_spec_sq:precondition1
+    Expression : i_retire.a_p2_wfi_unblocked_on_spec_sq_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 130
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.001 s
+    Engine     : N
+
+
+[17]
+    Name       : stage_retire.i_retire.a_r1_no_retire_after_halt_or_illegal0
+    Expression : i_retire.a_r1_no_retire_after_halt_or_illegal0
+    Type       : assert
+    Location   : ./v_retire.sva, 137
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[18]
+    Name       : stage_retire.i_retire.a_r1_no_retire_after_halt_or_illegal0:precondition1
+    Expression : i_retire.a_r1_no_retire_after_halt_or_illegal0_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 137
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.001 s
+    Engine     : N
+
+
+[19]
+    Name       : stage_retire.i_retire.a_r2_slot1_mispred_recovery
+    Expression : i_retire.a_r2_slot1_mispred_recovery
+    Type       : assert
+    Location   : ./v_retire.sva, 142
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : N
+
+
+[20]
+    Name       : stage_retire.i_retire.a_r2_slot1_mispred_recovery:precondition1
+    Expression : i_retire.a_r2_slot1_mispred_recovery_precondition1
+    Type       : cover
+    Location   : ./v_retire.sva, 142
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.106 s
+    Engine     : N
+
+
+[21]
+    Name       : stage_retire.i_retire.c_dual_retire
+    Expression : i_retire.c_dual_retire
+    Type       : cover
+    Location   : ./v_retire.sva, 158
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.001 s
+    Engine     : N
+
+
+[22]
+    Name       : stage_retire.i_retire.c_slot1_blocked_by_slot0
+    Expression : i_retire.c_slot1_blocked_by_slot0
+    Type       : cover
+    Location   : ./v_retire.sva, 163
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.002 s
+    Engine     : N
+
+
+[23]
+    Name       : stage_retire.i_retire.c_slot1_target_mispred_recovery
+    Expression : i_retire.c_slot1_target_mispred_recovery
+    Type       : cover
+    Location   : ./v_retire.sva, 170
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.001 s
+    Engine     : N
+
+
+[24]
+    Name       : stage_retire.i_retire.c_wfi_blocked_then_released
+    Expression : i_retire.c_wfi_blocked_then_released
+    Type       : cover
+    Location   : ./v_retire.sva, 180
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.001 s
+    Engine     : N
+
+
+[25]
+    Name       : stage_retire.i_retire.c_wfi_spec_sq_ok
+    Expression : i_retire.c_wfi_spec_sq_ok
+    Type       : cover
+    Location   : ./v_retire.sva, 187
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.001 s
+    Engine     : N
+
+
+-------------------------------------------------------------------------------
